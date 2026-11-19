@@ -46,6 +46,9 @@ def _register_fonts():
     _fonts_ready = True
 
 
+MAX_EXTRA_PHOTOS = 4
+
+
 def _styles():
     base = dict(fontName=BODY, fontSize=9.5, leading=13.5, textColor=TEXT)
     return {
@@ -210,6 +213,17 @@ def render_spec_sheet(product, images):
             ('VALIGN', (0, 0), (-1, 0), 'MIDDLE'),
         ]))
         story += [grid, Spacer(1, 4 * mm)]
+
+    # The other photos (colours, open lid, other angles) as a strip under the main one.
+    extra = [_image(p, (CONTENT_W - 3 * 4 * mm) / 4, 34 * mm)
+             for p in (_file_path(i.image) for i in images[1:1 + MAX_EXTRA_PHOTOS]) if p]
+    extra = [img for img in extra if img]
+    if extra:
+        strip = Table([extra + [''] * (MAX_EXTRA_PHOTOS - len(extra))],
+                      colWidths=[CONTENT_W / MAX_EXTRA_PHOTOS] * MAX_EXTRA_PHOTOS)
+        strip.setStyle(TableStyle([('ALIGN', (0, 0), (-1, -1), 'CENTER'),
+                                   ('VALIGN', (0, 0), (-1, -1), 'MIDDLE')]))
+        story += [strip, Spacer(1, 4 * mm)]
 
     if product.specifications:
         story += [_p('Технически данни', st['h2']), _spec_table(product, st)]
