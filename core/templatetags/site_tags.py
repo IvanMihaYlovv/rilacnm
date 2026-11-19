@@ -1,5 +1,6 @@
 from django import template
-from django.utils.html import format_html
+from django.utils.html import conditional_escape, format_html
+from django.utils.safestring import mark_safe
 
 from core import thumbs
 
@@ -30,3 +31,13 @@ def money(value):
     if value is None:
         return ''
     return f'{value:,.2f}'.replace(',', ' ').replace('.', ',')
+
+
+COLOUR_PHRASE = 'в цветова гама по избор.'
+
+
+@register.filter
+def emphasize_colours(text):
+    """Wrap the "colour range of your choice" phrase in <strong class="lead-em"> so it stands out."""
+    escaped = conditional_escape(text)
+    return mark_safe(escaped.replace(COLOUR_PHRASE, f'<strong class="lead-em">{COLOUR_PHRASE}</strong>'))

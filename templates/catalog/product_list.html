@@ -1,4 +1,5 @@
 {% extends 'base.html' %}
+{% load site_tags %}
 
 {% block content %}
 {% include 'partials/page_hero.html' %}
@@ -17,7 +18,7 @@
       <header class="section__head">
         <div>
           <h2 class="section__title" id="cat-{{ category.pk }}" data-reveal><a href="{{ category.get_absolute_url }}">{{ category.name }}</a></h2>
-          <p class="section__lead" data-reveal>{{ category.description }}</p>
+          <p class="section__lead" data-reveal>{{ category.description|emphasize_colours }}</p>
         </div>
       </header>
       <ul class="product-grid">

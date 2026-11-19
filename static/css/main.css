@@ -104,6 +104,12 @@ html.lenis, html.lenis body { height: auto; }
   text-wrap: balance;
   max-width: 22ch;
 }
+.lead-em {
+  color: var(--emerald-deep); font-weight: 800; font-size: 1.05em;
+  background: rgba(46, 160, 120, .38);
+  padding: .05em .3em; border-radius: .25em;
+  -webkit-box-decoration-break: clone; box-decoration-break: clone;
+}
 .section__lead { margin-top: 1.25rem; color: var(--muted); max-width: 46rem; font-size: 1.1em; }
 .eyebrow {
   display: inline-flex; align-items: center; gap: .6rem;
