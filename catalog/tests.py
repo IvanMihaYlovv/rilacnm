@@ -255,3 +255,33 @@ class ResponsiveImageTests(TestCase):
 
     def test_no_lightbox_without_photos(self):
         self.assertNotContains(self.client.get(self.product.get_absolute_url()), 'data-lightbox')
+
+
+class ProductVariantTests(TestCase):
+    @classmethod
+    def setUpTestData(cls):
+        call_command('seed_content', verbosity=0)
+        cls.product = Product.objects.select_related('category').get(slug='stomanen-konteyner-bitov')
+        cls.product.variants = '4 плоски капака\n6 плоски капака'
+        cls.product.save()
+        for name, variant in [('4', ''), ('6', '6 плоски капака')]:
+            cls.product.images.create(image=f'products/{cls.product.slug}/v{name}.jpg', width=10, height=10,
+                                      alt_text=f'вариант {name}', variant=variant, order=90)
+
+    def test_variant_picker_and_tagged_slides_render(self):
+        response = self.client.get(self.product.get_absolute_url())
+        self.assertContains(response, 'data-variant-picker')
+        self.assertContains(response, 'name="product-variant" value="6 плоски капака"')
+        self.assertContains(response, 'data-variant="6 плоски капака"')
+        # Photos with no variant belong to the first one.
+        self.assertContains(response, 'data-variant="4 плоски капака"')
+
+    def test_photos_narrow_to_the_default_variant(self):
+        photos = self.product.photos(self.product.images.all())
+        self.assertTrue(photos)
+        self.assertFalse([i for i in photos if i.variant])
+
+    def test_product_without_variants_keeps_every_photo(self):
+        product = Product.objects.get(slug='sad-za-pepel')
+        self.assertEqual(len(product.photos(product.images.all())), product.images.count())
+        self.assertNotContains(self.client.get(product.get_absolute_url()), 'data-variant-picker')

@@ -78,6 +78,10 @@ class Product(SluggedModel):
         'цветове', blank=True,
         help_text='По един на ред: име | #код | бележка, напр. „Син | #1f5aa6 | хартия“. '
                   'Бележката не е задължителна. Оставете празно, ако продуктът няма избор на цвят.')
+    variants = models.TextField(
+        'варианти на снимките', blank=True,
+        help_text='По един на ред, напр. „4 плоски капака“ и „6 плоски капака“. Първият е основният. '
+                  'При избор на вариант галерията показва само снимките му (полето „вариант“ на снимката).')
     drawing = models.ImageField(
         'чертеж с размери', upload_to=product_drawing_path, blank=True,
         validators=[validate_image_size],
@@ -131,6 +135,17 @@ class Product(SluggedModel):
         return result
 
     @property
+    def variant_list(self):
+        return [v.strip() for v in self.variants.splitlines() if v.strip()]
+
+    def photos(self, images):
+        """`images` narrowed to the default variant (all of them if the product has no variants)."""
+        variants = self.variant_list
+        if not variants:
+            return list(images)
+        return [i for i in images if i.variant in ('', variants[0])]
+
+    @property
     def color_on_request(self):
         """True when an option offers a colour of the customer's choice."""
         return any('цвят' in o.lower() for o in self.options_list)
@@ -171,6 +186,9 @@ class ProductImage(TimeStampedModel):
     color = models.CharField('цвят', max_length=60, blank=True,
                              help_text='Името на цвета от списъка на продукта, напр. „Сив“. '
                                        'При избор на този цвят галерията показва тази снимка.')
+    variant = models.CharField('вариант', max_length=60, blank=True,
+                               help_text='Името на варианта от списъка на продукта, напр. „6 плоски капака“. '
+                                         'Празно = основният вариант.')
     is_primary = models.BooleanField('основна', default=False)
     order = models.PositiveSmallIntegerField('подредба', default=0)
 

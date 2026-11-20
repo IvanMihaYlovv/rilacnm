@@ -186,17 +186,21 @@
       if (name) name.textContent = input.value;
       if (note) note.textContent = input.dataset.note ? `— ${input.dataset.note}` : '';
     });
-    $$('[data-color-quote]').forEach((link) => link.addEventListener('click', () => {
-      const input = chosen();
-      const message = $('#zapitvane textarea[name$="message"]');
-      if (!input || !message) return;
-      const label = picker.dataset.colorLabel || 'Цвят';
-      const line = `${label}: ${input.value}`;
-      const rest = message.value.split('\n').filter((l) => !l.startsWith(`${label}: `));
-      message.value = [line, ...rest].join('\n').trimEnd();
-      message.dispatchEvent(new Event('input', { bubbles: true }));
-    }));
   });
+
+  // "Поискайте оферта" copies the chosen colour and variant into the quote form's message.
+  $$('[data-color-quote]').forEach((link) => link.addEventListener('click', () => {
+    const message = $('#zapitvane textarea[name$="message"]');
+    if (!message) return;
+    $$('[data-color-picker], [data-variant-picker]').forEach((picker) => {
+      const input = $('input:checked', picker);
+      if (!input) return;
+      const label = picker.dataset.colorLabel || 'Цвят';
+      const rest = message.value.split('\n').filter((l) => !l.startsWith(`${label}: `));
+      message.value = [`${label}: ${input.value}`, ...rest].join('\n').trimEnd();
+    });
+    message.dispatchEvent(new Event('input', { bubbles: true }));
+  }));
 
   /* ------------------------------------------------------------------
      AJAX forms (fall back to a normal POST + redirect without JS)
@@ -327,21 +331,49 @@
       a11y: { prevSlideMessage: 'Предишна снимка', nextSlideMessage: 'Следваща снимка' },
     });
 
+    const key = (s) => (s || '').trim().toLowerCase();
+
+    // Variant (e.g. 4 or 6 lids): the gallery holds only that variant's photos.
+    // Every slide is kept as a clone, and the sliders are rebuilt on each switch.
+    const variantPicker = $('[data-variant-picker]');
+    const colorPicker = $('[data-color-picker]');
+    const spare = { main: gallery.slides.map((s) => s.cloneNode(true)), thumbs: thumbs.slides.map((s) => s.cloneNode(true)) };
+    const showVariant = (variant) => {
+      const pick = (list) => list.filter((s) => !s.dataset.variant || s.dataset.variant === variant).map((s) => s.cloneNode(true));
+      gallery.removeAllSlides();
+      thumbs.removeAllSlides();
+      gallery.appendSlide(pick(spare.main));
+      thumbs.appendSlide(pick(spare.thumbs));
+      thumbs.update();
+      gallery.update();
+      // Keep the chosen colour: land on its photo in the new variant, else on the first one.
+      const color = colorPicker && $('input:checked', colorPicker)?.value;
+      const index = color ? gallery.slides.findIndex((s) => key(s.dataset.color) === key(color)) : -1;
+      gallery.slideTo(Math.max(index, 0), 0);
+    };
+    if (variantPicker) {
+      const name = $('[data-variant-name]', variantPicker);
+      const apply = () => {
+        const input = $('input:checked', variantPicker);
+        if (name) name.textContent = input.value;
+        showVariant(input.value);
+      };
+      variantPicker.addEventListener('change', apply);
+      apply();
+    }
+
     // Colour swatches <-> photos: picking a colour shows its photo, and
     // swiping to a photo of a colour selects that swatch.
-    const picker = $('[data-color-picker]');
-    if (picker) {
-      const key = (s) => (s || '').trim().toLowerCase();
-      const slides = gallery.slides;
-      const slideFor = (color) => slides.findIndex((s) => key(s.dataset.color) === key(color));
-      picker.addEventListener('change', (e) => {
+    if (colorPicker) {
+      const slideFor = (color) => gallery.slides.findIndex((s) => key(s.dataset.color) === key(color));
+      colorPicker.addEventListener('change', (e) => {
         const index = slideFor(e.target.value);
         if (index >= 0 && index !== gallery.activeIndex) gallery.slideTo(index);
       });
       gallery.on('slideChange', () => {
-        const color = key(slides[gallery.activeIndex]?.dataset.color);
+        const color = key(gallery.slides[gallery.activeIndex]?.dataset.color);
         if (!color) return;
-        const input = $$('input[type="radio"]', picker).find((i) => key(i.value) === color);
+        const input = $$('input[type="radio"]', colorPicker).find((i) => key(i.value) === color);
         if (input && !input.checked) {
           input.checked = true;
           input.dispatchEvent(new Event('change', { bubbles: true }));
@@ -357,7 +389,8 @@
   const zoomRoot = $('[data-zoom]');
   const lightbox = $('[data-lightbox]');
   if (zoomRoot && lightbox && typeof lightbox.showModal === 'function') {
-    const photos = $$('img[data-zoom-src]', zoomRoot);
+    const photoList = () => $$('img[data-zoom-src]', zoomRoot);  // live: a variant switch rebuilds the gallery
+    let photos = photoList();
     const view = $('[data-lightbox-img]', lightbox);
     const caption = $('[data-lightbox-caption]', lightbox);
     const count = $('[data-lightbox-count]', lightbox);
@@ -365,6 +398,7 @@
     let current = 0;
 
     const show = (index) => {
+      photos = photoList();
       current = (index + photos.length) % photos.length;
       const photo = photos[current];
       view.src = photo.dataset.zoomSrc;
@@ -382,7 +416,10 @@
       swiper()?.slideTo(current, 0);  // the page gallery follows, so closing lands on the same photo
     };
 
-    photos.forEach((photo, index) => photo.addEventListener('click', () => open(index)));
+    zoomRoot.addEventListener('click', (e) => {
+      const photo = e.target.closest('img[data-zoom-src]');
+      if (photo) open(photoList().indexOf(photo));
+    });
     const opener = $('[data-zoom-open]', zoomRoot);
     if (opener) {
       opener.hidden = false;

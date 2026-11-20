@@ -22,7 +22,7 @@ class CategoryAdmin(admin.ModelAdmin):
 class ProductImageInline(admin.TabularInline):
     model = ProductImage
     extra = 1
-    fields = ['image', 'alt_text', 'color', 'is_primary', 'order']
+    fields = ['image', 'alt_text', 'color', 'variant', 'is_primary', 'order']
 
 
 @admin.register(Product)
@@ -36,7 +36,7 @@ class ProductAdmin(admin.ModelAdmin):
     fieldsets = [
         (None, {'fields': ['category', 'name', 'slug', 'short_description', 'description',
                            'highlight', 'specifications', 'standards', 'options']}),
-        ('Цветове и чертеж', {'fields': ['colors', 'drawing']}),
+        ('Цветове, варианти и чертеж', {'fields': ['colors', 'variants', 'drawing']}),
         ('Видимост', {'fields': ['is_active', 'is_featured', 'order']}),
         ('SEO', {'fields': ['meta_title', 'meta_description'], 'classes': ['collapse']}),
     ]

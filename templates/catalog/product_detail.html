@@ -24,7 +24,7 @@
           <div class="swiper gallery__main" data-gallery>
             <ul class="swiper-wrapper">
               {% for image in images %}
-                <li class="swiper-slide"{% if image.color %} data-color="{{ image.color }}"{% endif %}>
+                <li class="swiper-slide"{% if image.color %} data-color="{{ image.color }}"{% endif %}{% if product.variant_list %} data-variant="{{ image.variant|default:product.variant_list.0 }}"{% endif %}>
                   <img src="{{ image.image.url }}"{% responsive image 'gallery' %} alt="{{ image.alt_text }}" width="{{ image.width }}" height="{{ image.height }}"
                        data-zoom-src="{{ image.image.url }}"
                        {% if forloop.first %}fetchpriority="high"{% else %}loading="lazy"{% endif %} decoding="async">
@@ -36,7 +36,7 @@
           <div class="swiper gallery__thumbs" data-gallery-thumbs>
             <ul class="swiper-wrapper">
               {% for image in images %}
-                <li class="swiper-slide"><img src="{{ image.image.url }}"{% responsive image 'thumb' %} alt="" width="{{ image.width }}" height="{{ image.height }}" loading="lazy" decoding="async"></li>
+                <li class="swiper-slide"{% if product.variant_list %} data-variant="{{ image.variant|default:product.variant_list.0 }}"{% endif %}><img src="{{ image.image.url }}"{% responsive image 'thumb' %} alt="" width="{{ image.width }}" height="{{ image.height }}" loading="lazy" decoding="async"></li>
               {% endfor %}
             </ul>
           </div>
@@ -67,6 +67,20 @@
               <div class="spec-tile"><dt>{{ key }}</dt><dd>{{ value }}</dd></div>
             {% endfor %}
           </dl>
+        {% endif %}
+
+        {% if product.variant_list %}
+          <fieldset class="colors" data-variant-picker data-color-label="Капаци">
+            <legend class="colors__legend">Капаци: <strong data-variant-name>{{ product.variant_list.0 }}</strong></legend>
+            <div class="colors__list">
+              {% for v in product.variant_list %}
+                <label class="swatch swatch--text">
+                  <input class="visually-hidden" type="radio" name="product-variant" value="{{ v }}" {% if forloop.first %}checked{% endif %}>
+                  <span class="swatch__chip">{{ v }}</span>
+                </label>
+              {% endfor %}
+            </div>
+          </fieldset>
         {% endif %}
 
         {% if product.color_list or product.color_on_request %}

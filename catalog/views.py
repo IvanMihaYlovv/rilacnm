@@ -91,7 +91,7 @@ class CategoryView(SeoPageMixin, DetailView):
 @cache_control(public=True, max_age=3600)
 def spec_sheet(request, category, slug):
     product = get_object_or_404(Product.objects.for_listing(), category__slug=category, slug=slug)
-    response = HttpResponse(render_spec_sheet(product, list(product.images.all())),
+    response = HttpResponse(render_spec_sheet(product, product.photos(product.images.all())),
                             content_type='application/pdf')
     # inline: opens in the browser's PDF viewer, which also offers download and print.
     response['Content-Disposition'] = f'inline; filename="{product.slug}-specifikaciya.pdf"'
