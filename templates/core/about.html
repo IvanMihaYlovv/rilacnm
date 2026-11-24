@@ -7,7 +7,7 @@
   <div class="container">
     <dl class="stats stats--flat">
       {% for stat in stats %}
-        <div class="stat" data-reveal>
+        <div class="stat">
           <dt class="stat__label">{{ stat.label }}</dt>
           <dd class="stat__value">{{ stat.value }}{{ stat.suffix }}</dd>
         </div>
@@ -19,29 +19,29 @@
 <section class="section about" aria-labelledby="story-title">
   <div class="container about__grid">
     <div class="about__intro">
-      <p class="eyebrow" data-reveal>Историята ни</p>
-      <h2 class="section__title" id="story-title" data-reveal>От завод на „Кремиковци“ до семейно предприятие</h2>
-      <div class="prose" data-reveal>
+      <p class="eyebrow">Историята ни</p>
+      <h2 class="section__title" id="story-title">От завод на „Кремиковци“ до семейно предприятие</h2>
+      <div class="prose">
         {% for paragraph in about_text %}<p>{{ paragraph }}</p>{% endfor %}
       </div>
       <ol class="timeline" aria-label="Основни моменти от историята">
-        {% for event in history %}
-          <li data-reveal><span class="timeline__year">{{ event.year }}</span><p>{{ event.text }}</p></li>
-        {% endfor %}
+        {# An entry whose year is still a [placeholder] stays off the page until the client confirms it. #}
+        {% for event in history %}{% if '[' not in event.year %}
+          <li><span class="timeline__year">{{ event.year }}</span><p>{{ event.text }}</p></li>
+        {% endif %}{% endfor %}
       </ol>
     </div>
 
     <div class="about__side">
-      {# TODO: replace the bracketed placeholders below with real client names, figures and one testimonial. #}
-      <div class="clients" data-reveal>
-        <p class="eyebrow">Нашите клиенти</p>
-        <h3 class="clients__title">Работим с общини и фирми, които разчитат на нас от години</h3>
-        <p><strong>Сред клиентите ни:</strong> [ИМЕНА НА КЛИЕНТИ]</p>
-        <p><strong>В числа:</strong> [ЧИСЛА: брой контейнери на година, брой общини]</p>
-        <blockquote class="clients__quote">[ЕДНА ПРЕПОРЪКА]</blockquote>
-      </div>
+      {% comment %}
+      Hidden until the client supplies real names, figures and a testimonial (nothing is invented):
+      <p><strong>Сред клиентите ни:</strong> [ИМЕНА НА КЛИЕНТИ]</p>
+      <p><strong>В числа:</strong> [ЧИСЛА: брой контейнери на година, брой общини]</p>
+      <blockquote class="clients__quote">[ЕДНА ПРЕПОРЪКА]</blockquote>
+      under the heading "Работим с общини и фирми, които разчитат на нас от години" (class "clients").
+      {% endcomment %}
 
-      <div class="mission" data-reveal>
+      <div class="mission">
         <h3>В какво вярваме</h3>
         <p>{{ mission }}</p>
         <ul class="badges" aria-label="Сертификати">

@@ -5,11 +5,11 @@
 
 <section class="section section--flush" aria-labelledby="service-details-title">
   <div class="container split">
-    <div class="prose" data-reveal>
+    <div class="prose">
       <h2 class="section__title" id="service-details-title">Как работим</h2>
       {% for paragraph in service.body %}<p>{{ paragraph }}</p>{% endfor %}
     </div>
-    <aside class="panel" data-reveal aria-label="Параметри на услугата">
+    <aside class="panel" aria-label="Параметри на услугата">
       <h2 class="panel__title">Параметри</h2>
       <dl class="specs specs--lg">
         {% for key, value in service.facts %}<div><dt>{{ key }}</dt><dd>{{ value }}</dd></div>{% endfor %}
@@ -21,8 +21,8 @@
 
 <section class="section section--flush" aria-labelledby="other-services-title">
   <div class="container">
-    <h2 class="section__title" id="other-services-title" data-reveal>Други услуги</h2>
-    <ul class="link-grid" data-reveal>
+    <h2 class="section__title" id="other-services-title">Други услуги</h2>
+    <ul class="link-grid">
       {% for other in other_services %}
         <li><a href="{% url 'core:service' other.slug %}"><strong>{{ other.title }}</strong><span>{{ other.spec }}</span></a></li>
       {% endfor %}

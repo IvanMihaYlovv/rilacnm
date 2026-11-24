@@ -6,7 +6,7 @@
 <section class="section section--flush" aria-label="Списък с услуги">
   <ol class="services__track services__track--grid">
     {% for service in services %}
-      <li class="service{% if service.featured %} service--featured{% endif %}" data-reveal>
+      <li class="service{% if service.featured %} service--featured{% endif %}">
         <div class="service__top">
           <span class="service__num">{{ forloop.counter|stringformat:"02d" }}</span>
           {% if service.featured %}<span class="service__badge">По поръчка</span>{% endif %}

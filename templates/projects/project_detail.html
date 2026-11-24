@@ -7,7 +7,7 @@
 {% if project.programme_logos %}
 <section class="section section--tight" aria-label="Финансиране от Европейския съюз">
   <div class="container">
-    <div class="eu-logos" data-reveal>
+    <div class="eu-logos">
       {% for logo in project.programme_logos %}
         <img{% if logo.square %} class="eu-logos__square"{% endif %} src="{% static logo.src %}" alt="{{ logo.alt }}" width="{{ logo.width }}" height="{{ logo.height }}" decoding="async">
       {% endfor %}
@@ -22,12 +22,12 @@
       {% if project.image %}
         <img class="prose__image" src="{{ project.image.url }}" alt="{{ project.image_alt }}" loading="lazy" decoding="async">
       {% endif %}
-      <h2 class="section__title" id="project-about-title" data-reveal>За проекта</h2>
-      <div data-reveal>{{ project.body|default:project.summary|linebreaks }}</div>
+      <h2 class="section__title" id="project-about-title">За проекта</h2>
+      <div>{{ project.body|default:project.summary|linebreaks }}</div>
 
       {% if project.documents %}
-        <h2 class="section__title" data-reveal>Документи</h2>
-        <ul class="doc-list" data-reveal>
+        <h2 class="section__title">Документи</h2>
+        <ul class="doc-list">
           {% for doc in project.documents %}
             <li><a href="{{ doc.url }}" target="_blank" rel="noopener">{{ doc.title }} ↗</a></li>
           {% endfor %}
@@ -35,7 +35,7 @@
       {% endif %}
     </div>
 
-    <aside class="panel" data-reveal aria-label="Данни за проекта">
+    <aside class="panel" aria-label="Данни за проекта">
       <h2 class="panel__title">Данни за проекта</h2>
       <dl class="specs specs--lg">
         <div><dt>Статус</dt><dd>{% if project.is_finished %}Приключил{% else %}В изпълнение{% endif %}</dd></div>
@@ -63,7 +63,7 @@
 {% if project.funding_statement %}
 <section class="section section--tight" aria-label="Информация за финансирането">
   <div class="container">
-    <p class="eu-note" data-reveal>
+    <p class="eu-note">
       <img src="{% static 'img/eu-flag.svg' %}" alt="Флаг на Европейския съюз" width="54" height="36" loading="lazy">
       <span>{{ project.funding_statement }} <a class="link" href="https://www.eufunds.bg" target="_blank" rel="noopener">www.eufunds.bg</a></span>
     </p>
@@ -74,13 +74,13 @@
 {% if others %}
 <section class="section section--flush" aria-labelledby="other-projects-title">
   <div class="container">
-    <h2 class="section__title" id="other-projects-title" data-reveal>Други проекти</h2>
-    <ul class="link-grid" data-reveal>
+    <h2 class="section__title" id="other-projects-title">Други проекти</h2>
+    <ul class="link-grid">
       {% for other in others %}
         <li><a href="{{ other.get_absolute_url }}"><strong>{{ other.title }}</strong><span>{% if other.start_date %}{{ other.start_date|date:"Y" }}{% endif %}{% if other.client %} · {{ other.client }}{% endif %}</span></a></li>
       {% endfor %}
     </ul>
-    <p class="split__more" data-reveal><a class="link" href="{{ list_url }}">← {{ list_heading }}</a></p>
+    <p class="split__more"><a class="link" href="{{ list_url }}">← {{ list_heading }}</a></p>
   </div>
 </section>
 {% endif %}
