@@ -107,7 +107,7 @@ class EveryPageTests(SeededTestCase):
         menu = html[html.index('id="projects-menu"'):]
         menu = menu[:menu.index('</ul>')]
         self.assertIn('Проекти с Европейско финансиране', menu)
-        self.assertIn('Реализирани Проекти', menu)
+        self.assertIn('Реализирани проекти', menu)
         self.assertEqual(menu.count('<li>'), 2)
 
     def test_home_is_not_the_whole_site_any_more(self):

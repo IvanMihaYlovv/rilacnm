@@ -4,15 +4,11 @@
 (() => {
   'use strict';
 
-  const root = document.documentElement;
   const $ = (sel, ctx = document) => ctx.querySelector(sel);
   const $$ = (sel, ctx = document) => [...ctx.querySelectorAll(sel)];
 
   const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const finePointer = matchMedia('(hover: hover) and (pointer: fine)').matches;
-  const animate = !reduceMotion && 'gsap' in window;
-
-  if (!animate) root.classList.remove('js-anim');
 
   const header = $('[data-header]');
   
@@ -106,7 +102,10 @@
       t.tabIndex = on ? 0 : -1;
       document.getElementById(t.getAttribute('aria-controls')).hidden = !on;
     });
-    if (animate) gsap.fromTo(`#${tab.getAttribute('aria-controls')}`, { autoAlpha: 0, y: 12 }, { autoAlpha: 1, y: 0, duration: 0.5, ease: 'power3.out' });
+    const panel = document.getElementById(tab.getAttribute('aria-controls'));
+    panel.classList.remove('is-entering');
+    void panel.offsetWidth;  // restart the CSS entrance
+    panel.classList.add('is-entering');
   }
   tabs.forEach((tab, i) => {
     tab.addEventListener('click', () => activateTab(tab));
@@ -209,7 +208,6 @@
           form.reset();
           status.textContent = data.message;
           status.classList.add('is-ok');
-          if (animate) gsap.fromTo(status, { y: 10, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: 0.5 });
           return;
         }
 
@@ -236,54 +234,6 @@
       }
     });
   });
-
-  /* ------------------------------------------------------------------
-     Product slider (Swiper) + category filter
-  ------------------------------------------------------------------ */
-  const sliderEl = $('[data-products-slider]');
-  if (sliderEl && 'Swiper' in window) {
-    const swiper = new Swiper(sliderEl, {
-      slidesPerView: 1.08,
-      spaceBetween: 16,
-      speed: 750,
-      grabCursor: true,
-      watchSlidesProgress: true,
-      keyboard: { enabled: true, onlyInViewport: true },
-      mousewheel: { forceToAxis: true },
-      navigation: { prevEl: '[data-slider-prev]', nextEl: '[data-slider-next]' },
-      pagination: { el: '[data-slider-progress]', type: 'progressbar' },
-      a11y: {
-        prevSlideMessage: 'Предишен продукт',
-        nextSlideMessage: 'Следващ продукт',
-        firstSlideMessage: 'Това е първият продукт',
-        lastSlideMessage: 'Това е последният продукт',
-      },
-      breakpoints: {
-        640: { slidesPerView: 2.1, spaceBetween: 20 },
-        1024: { slidesPerView: 3.15, spaceBetween: 24 },
-        1440: { slidesPerView: 3.6, spaceBetween: 24 },
-      },
-    });
-
-    const chips = $$('[data-filter]');
-    chips.forEach((chip) => chip.addEventListener('click', () => {
-      const filter = chip.dataset.filter;
-      chips.forEach((c) => {
-        c.classList.toggle('is-active', c === chip);
-        c.setAttribute('aria-pressed', String(c === chip));
-      });
-      // Swiper skips slides whose computed display is "none".
-      swiper.slides.forEach((slide) => {
-        slide.style.display = filter === 'all' || slide.dataset.category === filter ? '' : 'none';
-      });
-      swiper.update();
-      swiper.slideTo(0, 0);
-      if (animate) {
-        gsap.fromTo(swiper.slides.filter((s) => s.style.display !== 'none'),
-          { autoAlpha: 0, y: 30 }, { autoAlpha: 1, y: 0, duration: 0.6, stagger: 0.06, ease: 'power3.out' });
-      }
-    }));
-  }
 
   /* ------------------------------------------------------------------
      Product gallery (Swiper)
@@ -426,17 +376,4 @@
       iframe.addEventListener('load', () => $('.map__facade', map)?.remove(), { once: true });
     }, { once: true });
   });
-
-  /* ------------------------------------------------------------------
-     Motion (GSAP): the hero entrance only
-  ------------------------------------------------------------------ */
-  if (!animate) return;
-
-  // The hero enters once on load; nothing else moves because the page scrolled.
-  const hero = $('[data-hero]');
-  if (hero) {
-    gsap.fromTo('[data-hero-fade]', { opacity: 0, y: 18 },
-      { opacity: 1, y: 0, duration: 0.9, stagger: 0.1, ease: 'power3.out', clearProps: 'transform' });
-  }
-
 })();

@@ -10,20 +10,20 @@
   <div class="container">
     <div class="hero__head">
       <div class="hero__text">
-        <p class="eyebrow" data-hero-fade>Завод в гр. Рила · от {{ company.founded }}&nbsp;г.</p>
         <h1 class="hero__title" id="hero-title" data-hero-fade>Метални контейнери и конструкции от завода в Рила</h1>
       </div>
       <div class="hero__side">
         <p class="hero__lead" data-hero-fade>
-          Контейнери за отпадъци, метални кофи, паркови кошчета и изделия по ваш проект
-          за общини, строителни обекти, фирми и домове.
+          От {{ company.founded }}&nbsp;г. произвеждаме контейнери за отпадъци, метални кофи, паркови кошчета
+          и изделия по ваш проект за общини, строителни обекти, фирми и домове.
         </p>
-        <div class="hero__actions" data-hero-fade>
-          <a class="btn btn--accent" href="{{ contact_url }}#formulyar" data-inquire="">Поискайте оферта</a>
-          <a class="btn btn--ghost" href="{{ catalog_url }}">Разгледайте продуктите</a>
-          <a class="btn btn--ghost" href="{% url 'core:services' %}">Разгледайте услугите</a>
-        </div>
+        <p class="hero__phone" data-hero-fade>Или се обадете: <a href="tel:{{ company.phones.0.tel }}">{{ company.phones.0.display }}</a></p>
       </div>
+    </div>
+    <div class="hero__actions" data-hero-fade>
+      <a class="btn btn--accent" href="{{ contact_url }}#formulyar" data-inquire="">Поискайте оферта</a>
+      <a class="btn btn--ghost" href="{{ catalog_url }}">Разгледайте продуктите</a>
+      <a class="btn btn--ghost" href="{% url 'core:services' %}">Разгледайте услугите</a>
     </div>
 
     {% if hero_shots %}
@@ -44,7 +44,6 @@
 <section class="section" id="kategorii" aria-labelledby="categories-title">
   <div class="container">
     <header class="section__head section__head--stack">
-      <p class="eyebrow">Каталог</p>
       <h2 class="section__title" id="categories-title">Какво произвеждаме</h2>
     </header>
     <ul class="tiles tiles--catalog">
@@ -89,7 +88,6 @@
   <div class="container">
     <header class="section__head">
       <div>
-        <p class="eyebrow">Продукти</p>
         <h2 class="section__title" id="products-title">Избрани продукти от каталога</h2>
       </div>
       <a class="btn btn--ghost btn--sm" href="{{ catalog_url }}">Вижте целия каталог</a>
@@ -103,11 +101,10 @@
 </section>
 {% endif %}
 
-{# ───────────────────────── ABOUT: the company in facts ───────────────────────── #}
+{# ───────────────────────── ABOUT: the company and what the shop can do ───────────────────────── #}
 <section class="section about" aria-labelledby="about-title">
   <div class="container about__grid">
     <div class="about__intro">
-      <p class="eyebrow">За нас</p>
       <h2 class="section__title" id="about-title">Семейен завод в подножието на Рила от {{ company.founded }}&nbsp;г.</h2>
       <p class="about__statement">
         Започнахме като завод „Рила-ЗСНМ“, част от металургичния комбинат „Кремиковци“.
@@ -115,14 +112,12 @@
       </p>
       <p class="about__more"><a class="btn btn--accent" href="{% url 'core:about' %}">Прочетете за завода</a></p>
     </div>
-    <dl class="facts">
-      {% for stat in stats %}
-        <div class="fact">
-          <dt class="fact__label">{{ stat.label }}</dt>
-          <dd class="fact__value">{{ stat.value }}{{ stat.suffix }}</dd>
-        </div>
-      {% endfor %}
-    </dl>
+    <div class="about__capacity">
+      <h3 class="about__capacity-title">Какво може цехът</h3>
+      <ul class="checklist">
+        {% for item in capacity %}<li>{{ item }}</li>{% endfor %}
+      </ul>
+    </div>
   </div>
 </section>
 
@@ -130,7 +125,6 @@
 <section class="section services" aria-labelledby="services-title">
   <div class="container">
     <header class="section__head section__head--stack">
-      <p class="eyebrow">Услуги</p>
       <h2 class="section__title" id="services-title">Услуги от нашия цех</h2>
       <p class="section__lead">
         Цехът работи и на ишлеме — от рулона ламарина до боядисаното изделие.
@@ -140,7 +134,6 @@
     <ol class="services__track">
       {% for service in services %}
         <li class="service">
-          <span class="service__num">{{ forloop.counter|stringformat:"02d" }}</span>
           <h3 class="service__title"><a class="service__link" href="{% url 'core:service' service.slug %}">{{ service.title }}</a></h3>
           <p class="service__spec">{{ service.spec }}</p>
           <p class="service__text">{{ service.text }}</p>
@@ -154,7 +147,6 @@
 <section class="section" aria-labelledby="projects-title">
   <div class="container">
     <header class="section__head section__head--stack">
-      <p class="eyebrow">Проекти</p>
       <h2 class="section__title" id="projects-title">Проекти и европейско финансиране</h2>
     </header>
     <ul class="tiles tiles--two">
@@ -185,7 +177,6 @@
 <section class="section how-to" aria-labelledby="how-to-title">
   <div class="container split">
     <div>
-      <p class="eyebrow">Поръчка</p>
       <h2 class="section__title" id="how-to-title">Как се поръчва</h2>
       <p class="section__lead">Четири стъпки от запитването до готовото изделие.</p>
       <p class="split__more"><a class="btn btn--accent" href="{{ contact_url }}#formulyar" data-inquire="">Поискайте оферта</a></p>
@@ -205,7 +196,6 @@
   <div class="container">
     <header class="section__head">
       <div>
-        <p class="eyebrow">Новини</p>
         <h2 class="section__title" id="news-title">Какво ново при нас</h2>
       </div>
       <a class="btn btn--ghost btn--sm" href="{% url 'news:list' %}">Всички новини</a>

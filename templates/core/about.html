@@ -3,23 +3,18 @@
 {% block content %}
 {% include 'partials/page_hero.html' %}
 
-<section class="section section--flush" aria-label="Завод РИЛА-СНМ в цифри">
-  <div class="container">
-    <dl class="stats stats--flat">
-      {% for stat in stats %}
-        <div class="stat">
-          <dt class="stat__label">{{ stat.label }}</dt>
-          <dd class="stat__value">{{ stat.value }}{{ stat.suffix }}</dd>
-        </div>
-      {% endfor %}
-    </dl>
+<section class="section section--flush" aria-labelledby="capacity-title">
+  <div class="container prose">
+    <h2 class="section__title" id="capacity-title">Какво може цехът</h2>
+    <ul class="checklist capacity-list">
+      {% for item in capacity %}<li>{{ item }}</li>{% endfor %}
+    </ul>
   </div>
 </section>
 
 <section class="section about" aria-labelledby="story-title">
   <div class="container about__grid">
     <div class="about__intro">
-      <p class="eyebrow">Историята ни</p>
       <h2 class="section__title" id="story-title">От завод на „Кремиковци“ до семейно предприятие</h2>
       <div class="prose">
         {% for paragraph in about_text %}<p>{{ paragraph }}</p>{% endfor %}

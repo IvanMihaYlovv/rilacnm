@@ -91,7 +91,7 @@ class HomeView(SitePageView):
             news=recent_news,
             custom_project_count=Project.objects.custom_examples().count(),
             services=SERVICES,
-            stats=STATS,
+            capacity=CAPACITY,
         )
         return ctx
 
@@ -100,7 +100,7 @@ class AboutView(SitePageView):
     template_name = 'core/about.html'
     page_type = 'AboutPage'
     page_title = 'За нас — завод за метални изделия в гр. Рила от 1971 г.'
-    page_heading = 'Повече от 50 години занаят. Същата грижа за всеки детайл.'
+    page_heading = 'Завод за метални изделия в Рила от 1971 г.'
     page_eyebrow = 'За нас'
     page_description = ('Семейно предприятие и завод за метални изделия в подножието на Рила, основан '
                         'през 1971 г. Вижте историята, капацитета и мисията на РИЛА-СНМ.')
