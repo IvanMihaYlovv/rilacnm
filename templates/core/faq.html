@@ -6,7 +6,7 @@
 <section class="section section--flush" aria-label="Въпроси и отговори">
   <div class="container faq__list faq__list--page">
     {% for item in faq %}
-      <details class="faq__item" data-reveal{% if forloop.first %} open{% endif %}>
+      <details class="faq__item"{% if forloop.first %} open{% endif %}>
         <summary><h2>{{ item.q }}</h2><span class="faq__icon" aria-hidden="true"></span></summary>
         <div class="faq__answer"><p>{{ item.a }}</p></div>
       </details>

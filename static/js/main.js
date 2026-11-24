@@ -10,59 +10,32 @@
 
   const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const finePointer = matchMedia('(hover: hover) and (pointer: fine)').matches;
-  const animate = !reduceMotion && 'gsap' in window && 'ScrollTrigger' in window;
+  const animate = !reduceMotion && 'gsap' in window;
 
   if (!animate) root.classList.remove('js-anim');
-  else gsap.registerPlugin(ScrollTrigger);
 
   const header = $('[data-header]');
-  const headerOffset = () => -(header ? header.offsetHeight : 0);
-
-  /* ------------------------------------------------------------------
-     Smooth scroll (Lenis) — driven by GSAP's ticker so ScrollTrigger
-     and Lenis never disagree about the scroll position.
-  ------------------------------------------------------------------ */
-  let lenis = null;
-  if (!reduceMotion && 'Lenis' in window) {
-    lenis = new Lenis({ lerp: 0.1, wheelMultiplier: 1, smoothWheel: true });
-    if (animate) {
-      lenis.on('scroll', ScrollTrigger.update);
-      gsap.ticker.add((time) => lenis.raf(time * 1000));
-      gsap.ticker.lagSmoothing(0);
-    } else {
-      const raf = (t) => { lenis.raf(t); requestAnimationFrame(raf); };
-      requestAnimationFrame(raf);
-    }
-  }
-
+  
   const scrollToEl = (el, onComplete) => {
-    if (lenis) {
-      lenis.scrollTo(el, { offset: headerOffset(), duration: 1.4, onComplete });
-    } else {
-      el.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth' });
-      if (onComplete) setTimeout(onComplete, reduceMotion ? 0 : 700);
-    }
+    el.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth' });
+    if (onComplete) setTimeout(onComplete, reduceMotion ? 0 : 700);
   };
 
   /* ------------------------------------------------------------------
-     Header: mobile menu, scrolled state, progress bar
+     Header: mobile menu and scrolled state
   ------------------------------------------------------------------ */
   const burger = $('[data-burger]');
   const setMenu = (open) => {
     document.body.classList.toggle('nav-open', open);
     burger?.setAttribute('aria-expanded', String(open));
-    if (lenis) open ? lenis.stop() : lenis.start();
   };
   burger?.addEventListener('click', () => setMenu(!document.body.classList.contains('nav-open')));
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape') setMenu(false); });
 
-  const progress = $('[data-progress]');
   let ticking = false;
   const onScroll = () => {
     const y = window.scrollY;
-    const max = document.documentElement.scrollHeight - innerHeight;
     header?.classList.toggle('is-scrolled', y > 20);
-    if (progress) progress.style.transform = `scaleX(${max > 0 ? y / max : 0})`;
     ticking = false;
   };
   addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }, { passive: true });
@@ -409,7 +382,6 @@
     const open = (index) => {
       show(index);
       lightbox.showModal();
-      lenis?.stop();
     };
     const step = (by) => {
       show(current + by);
@@ -435,7 +407,7 @@
       e.stopPropagation();  // the page gallery listens for arrows too; step() already moves it
       step(e.key === 'ArrowLeft' ? -1 : 1);
     });
-    lightbox.addEventListener('close', () => { lenis?.start(); view.removeAttribute('src'); });
+    lightbox.addEventListener('close', () => { view.removeAttribute('src'); });
     zoomRoot.classList.add('gallery--zoomable');
   }
 
@@ -456,129 +428,15 @@
   });
 
   /* ------------------------------------------------------------------
-     Motion (GSAP + ScrollTrigger)
+     Motion (GSAP): the hero entrance only
   ------------------------------------------------------------------ */
   if (!animate) return;
 
-  // Hero (home page only)
+  // The hero enters once on load; nothing else moves because the page scrolled.
   const hero = $('[data-hero]');
   if (hero) {
-    const intro = gsap.timeline({ defaults: { ease: 'expo.out' } });
-    // On phones the headline is already in place (see CSS), so only the rest fades in.
-    const phone = matchMedia('(max-width: 700px)').matches;
-    if (!phone) intro.to('.hero__line > span', { y: 0, duration: 1.4, stagger: 0.12 });
-    intro.fromTo('[data-hero-fade]', { opacity: 0, y: 24 },
-      { opacity: 1, y: 0, duration: 1.2, stagger: 0.08, clearProps: 'transform' }, phone ? 0 : '-=1.0');
-
-    const path = $('[data-draw]');
-    if (path) {
-      const len = path.getTotalLength();
-      gsap.fromTo(path, { strokeDasharray: len, strokeDashoffset: len },
-        { strokeDashoffset: 0, duration: 2.6, ease: 'power2.inOut', delay: 0.3 });
-    }
-
-    // Parallax on the way out
-    gsap.to('[data-hero-year]', {
-      yPercent: -35, ease: 'none',
-      scrollTrigger: { trigger: hero, start: 'top top', end: 'bottom top', scrub: true },
-    });
-    gsap.to('.hero__content', {
-      y: -80, opacity: 0.2, ease: 'none',
-      scrollTrigger: { trigger: hero, start: 'center top', end: 'bottom top', scrub: true },
-    });
-
-    // Glow follows the cursor (CSS transition does the easing)
-    if (finePointer) {
-      hero.addEventListener('pointermove', (e) => {
-        const r = hero.getBoundingClientRect();
-        hero.style.setProperty('--mx', `${((e.clientX - r.left) / r.width) * 100}%`);
-        hero.style.setProperty('--my', `${((e.clientY - r.top) / r.height) * 100}%`);
-      });
-    }
+    gsap.fromTo('[data-hero-fade]', { opacity: 0, y: 18 },
+      { opacity: 1, y: 0, duration: 0.9, stagger: 0.1, ease: 'power3.out', clearProps: 'transform' });
   }
 
-  // Counters
-  $$('[data-count]').forEach((el) => {
-    const end = Number(el.dataset.count);
-    const counter = { v: end > 1000 ? end - 60 : 0 };
-    gsap.to(counter, {
-      v: end, duration: 2, ease: 'power2.out', delay: 0.6,
-      onUpdate: () => { el.textContent = Math.round(counter.v); },
-      scrollTrigger: { trigger: el, start: 'top 95%', once: true },
-    });
-  });
-
-  // Generic reveals, batched so items entering together stagger nicely
-  ScrollTrigger.batch('[data-reveal]', {
-    start: 'top 88%',
-    once: true,
-    onEnter: (els) => gsap.to(els, { opacity: 1, y: 0, duration: 1, stagger: 0.08, ease: 'power3.out', overwrite: true }),
-  });
-
-  // Marquee: endless loop that speeds up and flips with scroll direction
-  const marquee = $('[data-marquee]');
-  if (marquee) {
-    const loop = gsap.to(marquee, { xPercent: -50, duration: 40, ease: 'none', repeat: -1 });
-    loop.totalTime(loop.duration() * 1000); // headroom so negative timeScale can run "backwards" forever
-    ScrollTrigger.create({
-      trigger: marquee, start: 'top bottom', end: 'bottom top',
-      onUpdate: (self) => {
-        const boost = gsap.utils.clamp(1, 6, Math.abs(self.getVelocity()) / 300);
-        gsap.to(loop, { timeScale: boost * self.direction, duration: 0.2, overwrite: true });
-        gsap.to(loop, { timeScale: self.direction, duration: 1.2, delay: 0.2, ease: 'power2.out' });
-      },
-    });
-  }
-
-  // About statement: words light up as you read
-  $$('[data-split-words]').forEach((p) => {
-    const words = p.textContent.trim().split(/\s+/);
-    p.textContent = '';
-    words.forEach((w, i) => {
-      const span = document.createElement('span');
-      span.className = 'word';
-      span.textContent = w;
-      p.append(span, i < words.length - 1 ? ' ' : '');
-    });
-    gsap.fromTo($$('.word', p), { opacity: 0.15 }, {
-      opacity: 1, stagger: 0.05, ease: 'none',
-      scrollTrigger: { trigger: p, start: 'top 80%', end: 'bottom 45%', scrub: true },
-    });
-  });
-
-  // Services: pinned horizontal scroll on wide screens only
-  const mm = gsap.matchMedia();
-  mm.add('(min-width: 1024px)', () => {
-    const section = $('[data-services]');
-    const track = $('[data-services-track]');
-    if (!section || !track) return;
-    section.classList.add('is-horizontal');
-    gsap.set($$('.service', track), { opacity: 1, y: 0 });
-    const distance = () => Math.max(0, track.scrollWidth - innerWidth);
-    const tween = gsap.to(track, {
-      x: () => -distance(), ease: 'none',
-      scrollTrigger: {
-        trigger: section, pin: '[data-services-pin]', start: 'top top',
-        end: () => `+=${distance()}`, scrub: 1, invalidateOnRefresh: true,
-      },
-    });
-    return () => { tween.scrollTrigger?.kill(); tween.kill(); section.classList.remove('is-horizontal'); gsap.set(track, { clearProps: 'transform' }); };
-  });
-
-  // Magnetic buttons
-  if (finePointer) {
-    $$('[data-magnetic]').forEach((el) => {
-      const xTo = gsap.quickTo(el, 'x', { duration: 0.6, ease: 'elastic.out(1, 0.4)' });
-      const yTo = gsap.quickTo(el, 'y', { duration: 0.6, ease: 'elastic.out(1, 0.4)' });
-      el.addEventListener('pointermove', (e) => {
-        const r = el.getBoundingClientRect();
-        xTo((e.clientX - r.left - r.width / 2) * 0.25);
-        yTo((e.clientY - r.top - r.height / 2) * 0.35);
-      });
-      el.addEventListener('pointerleave', () => { xTo(0); yTo(0); });
-    });
-  }
-
-  // Fonts change layout metrics; recompute trigger positions once they're in.
-  document.fonts?.ready.then(() => ScrollTrigger.refresh());
 })();
