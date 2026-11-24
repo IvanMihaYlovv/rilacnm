@@ -5,199 +5,202 @@
 {% url 'contacts:page' as contact_url %}
 {% url 'catalog:list' as catalog_url %}
 
-{# ───────────────────────── HERO: what we make, where, since when, with the real products ───────────────────────── #}
-<section class="hero" aria-labelledby="hero-title" data-hero>
-  <div class="container">
-    <div class="hero__head">
-      <div class="hero__text">
-        <h1 class="hero__title" id="hero-title" data-hero-fade>Метални контейнери и конструкции от завода в Рила</h1>
-      </div>
-      <div class="hero__side">
-        <p class="hero__lead" data-hero-fade>
-          От {{ company.founded }}&nbsp;г. произвеждаме контейнери за отпадъци, метални кофи, паркови кошчета
-          и изделия по ваш проект за общини, строителни обекти, фирми и домове.
-        </p>
-        <p class="hero__phone" data-hero-fade>Или се обадете: <a href="tel:{{ company.phones.0.tel }}">{{ company.phones.0.display }}</a></p>
+{# ───────────────────────── HERO: the line-up on a grey stage ───────────────────────── #}
+<section class="h-hero" aria-labelledby="hero-title" data-hero>
+  <div class="container h-hero__top">
+    <div class="h-hero__main">
+      <h1 class="h-hero__title" id="hero-title" data-hero-fade>Метални контейнери и конструкции от завода в Рила</h1>
+      <div class="h-hero__actions" data-hero-fade>
+        <a class="btn btn--accent" href="{{ contact_url }}#formulyar" data-inquire="">Поискайте оферта</a>
+        <a class="btn btn--ghost" href="{{ catalog_url }}">Разгледайте продуктите</a>
+        <a class="btn btn--ghost" href="{% url 'core:services' %}">Разгледайте услугите</a>
       </div>
     </div>
-    <div class="hero__actions" data-hero-fade>
-      <a class="btn btn--accent" href="{{ contact_url }}#formulyar" data-inquire="">Поискайте оферта</a>
-      <a class="btn btn--ghost" href="{{ catalog_url }}">Разгледайте продуктите</a>
-      <a class="btn btn--ghost" href="{% url 'core:services' %}">Разгледайте услугите</a>
+    <div class="h-hero__intro">
+      <p class="h-hero__lead" data-hero-fade>
+        От {{ company.founded }}&nbsp;г. произвеждаме контейнери за отпадъци, метални кофи, паркови кошчета
+        и изделия по ваш проект за общини, строителни обекти, фирми и домове.
+      </p>
+      <p class="h-hero__phone" data-hero-fade>Или се обадете: <a href="tel:{{ company.phones.0.tel }}">{{ company.phones.0.display }}</a></p>
     </div>
+  </div>
 
-    {% if hero_shots %}
-    <ul class="hero__shots" data-hero-fade>
+  {% if hero_shots %}
+  <div class="h-hero__stage" data-hero-fade>
+    <ul class="container h-hero__shots">
       {% for shot in hero_shots %}
         <li>
-          <a class="hero__shot" href="{{ shot.product.get_absolute_url }}" aria-label="{{ shot.product.name }}">
+          <a class="h-hero__shot" href="{{ shot.product.get_absolute_url }}" aria-label="{{ shot.product.name }}">
             <img src="{{ shot.image.url }}"{% responsive shot 'hero' %} alt="{{ shot.alt_text }}" width="{{ shot.width }}" height="{{ shot.height }}"{% if forloop.first %} fetchpriority="high"{% else %} loading="lazy"{% endif %} decoding="async">
           </a>
         </li>
       {% endfor %}
     </ul>
-    {% endif %}
   </div>
+  {% endif %}
 </section>
 
-{# ───────────────────────── CATEGORIES ───────────────────────── #}
-<section class="section" id="kategorii" aria-labelledby="categories-title">
+{# ───────────────────────── CATEGORIES: one large, the rest beside it, made-to-order below ───────────────────────── #}
+<section class="h-sec h-cats" id="kategorii" aria-labelledby="categories-title">
   <div class="container">
-    <header class="section__head section__head--stack">
-      <h2 class="section__title" id="categories-title">Какво произвеждаме</h2>
-    </header>
-    <ul class="tiles tiles--catalog">
+    <h2 class="h-title" id="categories-title">Какво произвеждаме</h2>
+    <div class="h-cats__grid">
       {% for category in category_cards %}
-        <li>
-          <a class="tile" href="{{ category.get_absolute_url }}">
-            {% if category.cover %}
-              <span class="tile__media">
-                <img src="{{ category.cover.image.url }}"{% responsive category.cover 'card' %} alt="{{ category.cover.alt_text }}" width="{{ category.cover.width }}" height="{{ category.cover.height }}" loading="lazy" decoding="async">
-              </span>
-            {% endif %}
-            <span class="tile__body">
-              <span class="tile__count">{{ category.product_count }} {% if category.product_count == 1 %}продукт{% else %}продукта{% endif %}</span>
-              <h3 class="tile__title">{{ category.name }}</h3>
-              <p class="tile__text">{{ category.description }}</p>
-              <span class="card__cta">Вижте категорията <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+        <a class="h-cat{% if forloop.first %} h-cat--lead{% endif %}" href="{{ category.get_absolute_url }}">
+          {% if category.cover %}
+            <span class="h-cat__media">
+              <img src="{{ category.cover.image.url }}"{% responsive category.cover 'card' %} alt="{{ category.cover.alt_text }}" width="{{ category.cover.width }}" height="{{ category.cover.height }}" loading="lazy" decoding="async">
             </span>
-          </a>
-        </li>
-      {% endfor %}
-      {# Made to order: the examples when there are some, otherwise how a custom order works. #}
-      <li>
-        <a class="tile tile--custom" href="{% if custom_project_count %}{% url 'projects:realized' %}?vid=po-porachka{% else %}{% url 'projects:realized' %}#po-porachka{% endif %}">
-          <span class="tile__body">
-            <span class="tile__top">
-              {% if custom_project_count %}<span class="tile__count">{{ custom_project_count }} {% if custom_project_count == 1 %}проект{% else %}проекта{% endif %}</span>{% endif %}
-              <span class="tile__badge">По поръчка</span>
-            </span>
-            <h3 class="tile__title">Примери за индивидуални проекти</h3>
-            <p class="tile__text">Изделия и конструкции по ваш чертеж, скица или идея — от единични бройки до серии.</p>
-            <span class="card__cta">Вижте примерите <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+          {% endif %}
+          <span class="h-cat__body">
+            <span class="h-cat__count">{{ category.product_count }} {% if category.product_count == 1 %}продукт{% else %}продукта{% endif %}</span>
+            <h3 class="h-cat__title">{{ category.name }}</h3>
+            <p class="h-cat__text">{{ category.description }}</p>
+            <span class="h-link">Вижте категорията <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
           </span>
         </a>
-      </li>
-    </ul>
+      {% endfor %}
+      {# Made to order: the examples when there are some, otherwise how a custom order works. #}
+      <a class="h-cat h-cat--custom" href="{% if custom_project_count %}{% url 'projects:realized' %}?vid=po-porachka{% else %}{% url 'projects:realized' %}#po-porachka{% endif %}">
+        <span class="h-cat__body">
+          <span class="h-cat__top">
+            {% if custom_project_count %}<span class="h-cat__count">{{ custom_project_count }} {% if custom_project_count == 1 %}проект{% else %}проекта{% endif %}</span>{% endif %}
+            <span class="tile__badge">По поръчка</span>
+          </span>
+          <h3 class="h-cat__title">Примери за индивидуални проекти</h3>
+          <p class="h-cat__text">Изделия и конструкции по ваш чертеж, скица или идея — от единични бройки до серии.</p>
+        </span>
+        <span class="h-link">Вижте примерите <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+      </a>
+    </div>
   </div>
 </section>
 
-{# ───────────────────────── FEATURED PRODUCTS ───────────────────────── #}
+{# ───────────────────────── FEATURED PRODUCTS: a spec list, one row per product ───────────────────────── #}
 {% if products %}
-<section class="section section--flush products" aria-labelledby="products-title">
+<section class="h-sec h-prods" aria-labelledby="products-title">
   <div class="container">
-    <header class="section__head">
-      <div>
-        <h2 class="section__title" id="products-title">Избрани продукти от каталога</h2>
-      </div>
+    <header class="h-head">
+      <h2 class="h-title" id="products-title">Избрани продукти от каталога</h2>
       <a class="btn btn--ghost btn--sm" href="{{ catalog_url }}">Вижте целия каталог</a>
     </header>
-    <ul class="product-grid">
+    <ul class="h-rows">
       {% for product in products %}
-        <li>{% include 'partials/product_card.html' with index=forloop.counter %}</li>
+        {% with image=product.primary_image %}
+        <li class="h-row">
+          {% if image %}
+            <a class="h-row__media" href="{{ product.get_absolute_url }}" tabindex="-1" aria-hidden="true">
+              <img src="{{ image.image.url }}"{% responsive image 'thumb' %} alt="" width="{{ image.width }}" height="{{ image.height }}" loading="lazy" decoding="async">
+            </a>
+          {% endif %}
+          <div class="h-row__main">
+            <h3 class="h-row__title"><a href="{{ product.get_absolute_url }}">{{ product.name }}</a></h3>
+            <p class="h-row__text">{{ product.short_description }}</p>
+          </div>
+          {% if product.key_specs %}
+            <dl class="h-row__specs">
+              {% for key, value in product.key_specs %}
+                <div><dt>{{ key }}</dt><dd>{{ value }}</dd></div>
+              {% endfor %}
+            </dl>
+          {% endif %}
+          <div class="h-row__links">
+            <a class="h-link" href="{{ product.get_absolute_url }}">Характеристики <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+            <a class="h-row__quote" href="{{ product.get_absolute_url }}#zapitvane">Запитване</a>
+          </div>
+        </li>
+        {% endwith %}
       {% endfor %}
     </ul>
   </div>
 </section>
 {% endif %}
 
-{# ───────────────────────── ABOUT: the company and what the shop can do ───────────────────────── #}
-<section class="section about" aria-labelledby="about-title">
-  <div class="container about__grid">
-    <div class="about__intro">
-      <h2 class="section__title" id="about-title">Семейен завод в подножието на Рила от {{ company.founded }}&nbsp;г.</h2>
-      <p class="about__statement">
+{# ───────────────────────── ABOUT: the one green band ───────────────────────── #}
+<section class="h-sec h-about" aria-labelledby="about-title">
+  <div class="container h-about__grid">
+    <div class="h-about__intro">
+      <h2 class="h-title" id="about-title">Семейен завод в подножието на Рила от {{ company.founded }}&nbsp;г.</h2>
+      <p class="h-about__statement">
         Започнахме като завод „Рила-ЗСНМ“, част от металургичния комбинат „Кремиковци“.
         Днес сме семейно предприятие на същото място — по пътя към Рилския манастир.
       </p>
-      <p class="about__more"><a class="btn btn--accent" href="{% url 'core:about' %}">Прочетете за завода</a></p>
+      <p><a class="btn btn--accent" href="{% url 'core:about' %}">Прочетете за завода</a></p>
     </div>
-    <div class="about__capacity">
-      <h3 class="about__capacity-title">Какво може цехът</h3>
-      <ul class="checklist">
+    <div class="h-about__capacity">
+      <h3 class="h-about__subtitle">Какво може цехът</h3>
+      <ul class="h-about__list">
         {% for item in capacity %}<li>{{ item }}</li>{% endfor %}
       </ul>
     </div>
   </div>
 </section>
 
-{# ───────────────────────── SERVICES ───────────────────────── #}
-<section class="section services" aria-labelledby="services-title">
+{# ───────────────────────── SERVICES: a ruled list, not cards ───────────────────────── #}
+<section class="h-sec h-svc" aria-labelledby="services-title">
   <div class="container">
-    <header class="section__head section__head--stack">
-      <h2 class="section__title" id="services-title">Услуги от нашия цех</h2>
-      <p class="section__lead">
+    <header class="h-head h-head--stack">
+      <h2 class="h-title" id="services-title">Услуги от нашия цех</h2>
+      <p class="h-lead">
         Цехът работи и на ишлеме — от рулона ламарина до боядисаното изделие.
         <a class="link" href="{% url 'core:services' %}">Вижте всички услуги</a>.
       </p>
     </header>
-    <ol class="services__track">
+    <ol class="h-svc__list">
       {% for service in services %}
-        <li class="service">
-          <h3 class="service__title"><a class="service__link" href="{% url 'core:service' service.slug %}">{{ service.title }}</a></h3>
-          <p class="service__spec">{{ service.spec }}</p>
-          <p class="service__text">{{ service.text }}</p>
+        <li class="h-svc__item">
+          <h3 class="h-svc__title"><a class="h-svc__link" href="{% url 'core:service' service.slug %}">{{ service.title }}</a></h3>
+          <p class="h-svc__spec">{{ service.spec }}</p>
+          <p class="h-svc__text">{{ service.text }}</p>
         </li>
       {% endfor %}
     </ol>
   </div>
 </section>
 
-{# ───────────────────────── PROJECTS TEASER ───────────────────────── #}
-<section class="section" aria-labelledby="projects-title">
-  <div class="container">
-    <header class="section__head section__head--stack">
-      <h2 class="section__title" id="projects-title">Проекти и европейско финансиране</h2>
-    </header>
-    <ul class="tiles tiles--two">
-      <li>
-        <a class="tile" href="{% url 'projects:eu' %}">
-          <span class="tile__body">
-            <h3 class="tile__title">Проекти с Европейско финансиране</h3>
-            <p class="tile__text">Как обновихме машинния парк и увеличихме капацитета си с подкрепата на европейските програми.</p>
-            <span class="card__cta">Вижте проектите <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
-          </span>
-        </a>
-      </li>
-      <li>
-        <a class="tile" href="{% url 'projects:realized' %}">
-          <span class="tile__body">
-            <h3 class="tile__title">Реализирани проекти</h3>
-            <p class="tile__text">Метални конструкции и изделия, произведени в завода за общини и фирми.</p>
-            <span class="card__cta">Вижте проектите <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
-          </span>
-        </a>
-      </li>
-    </ul>
-  </div>
-</section>
-
-{# ───────────────────────── HOW TO ORDER ───────────────────────── #}
+{# ───────────────────────── PROJECTS and HOW TO ORDER, side by side ───────────────────────── #}
 {# TODO: no turnaround times, prices or delivery terms are stated on purpose - add them here once confirmed. #}
-<section class="section how-to" aria-labelledby="how-to-title">
-  <div class="container split">
-    <div>
-      <h2 class="section__title" id="how-to-title">Как се поръчва</h2>
-      <p class="section__lead">Четири стъпки от запитването до готовото изделие.</p>
-      <p class="split__more"><a class="btn btn--accent" href="{{ contact_url }}#formulyar" data-inquire="">Поискайте оферта</a></p>
+<section class="h-sec h-end">
+  <div class="container h-end__grid">
+    <div class="h-end__projects" role="group" aria-labelledby="projects-title">
+      <h2 class="h-title h-title--sm" id="projects-title">Проекти и европейско финансиране</h2>
+      <ul class="h-links">
+        <li>
+          <a class="h-links__item" href="{% url 'projects:eu' %}">
+            <h3 class="h-links__title">Проекти с Европейско финансиране</h3>
+            <p class="h-links__text">Как обновихме машинния парк и увеличихме капацитета си с подкрепата на европейските програми.</p>
+            <span class="h-link">Вижте проектите <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+          </a>
+        </li>
+        <li>
+          <a class="h-links__item" href="{% url 'projects:realized' %}">
+            <h3 class="h-links__title">Реализирани проекти</h3>
+            <p class="h-links__text">Метални конструкции и изделия, произведени в завода за общини и фирми.</p>
+            <span class="h-link">Вижте проектите <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+          </a>
+        </li>
+      </ul>
     </div>
-    <ol class="steps">
-      <li class="steps__item"><h3 class="steps__title">Запитване</h3><p>Изпратете ни чертеж, скица или описание на това, което търсите.</p></li>
-      <li class="steps__item"><h3 class="steps__title">Оферта с цена и срок</h3><p>Връщаме ви оферта с цена и срок за изпълнение.</p></li>
-      <li class="steps__item"><h3 class="steps__title">Производство</h3><p>Изработваме поръчката в собствения си цех.</p></li>
-      <li class="steps__item"><h3 class="steps__title">Доставка</h3><p>Уговаряме заедно как изделието да стигне до вас.</p></li>
-    </ol>
+    <div class="h-end__order" role="group" aria-labelledby="how-to-title">
+      <h2 class="h-title h-title--sm" id="how-to-title">Как се поръчва</h2>
+      <p class="h-lead">Четири стъпки от запитването до готовото изделие.</p>
+      <ol class="h-steps">
+        <li><h3>Запитване</h3><p>Изпратете ни чертеж, скица или описание на това, което търсите.</p></li>
+        <li><h3>Оферта с цена и срок</h3><p>Връщаме ви оферта с цена и срок за изпълнение.</p></li>
+        <li><h3>Производство</h3><p>Изработваме поръчката в собствения си цех.</p></li>
+        <li><h3>Доставка</h3><p>Уговаряме заедно как изделието да стигне до вас.</p></li>
+      </ol>
+      <p><a class="btn btn--accent" href="{{ contact_url }}#formulyar" data-inquire="">Поискайте оферта</a></p>
+    </div>
   </div>
 </section>
 
 {# ───────────────────────── NEWS (only when there is any) ───────────────────────── #}
 {% if news %}
-<section class="section section--flush news" aria-labelledby="news-title">
+<section class="h-sec h-news news" aria-labelledby="news-title">
   <div class="container">
-    <header class="section__head">
-      <div>
-        <h2 class="section__title" id="news-title">Какво ново при нас</h2>
-      </div>
+    <header class="h-head">
+      <h2 class="h-title" id="news-title">Какво ново при нас</h2>
       <a class="btn btn--ghost btn--sm" href="{% url 'news:list' %}">Всички новини</a>
     </header>
     <div class="news__grid">
