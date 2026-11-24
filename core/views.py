@@ -1,7 +1,10 @@
+from datetime import timedelta
+
 from django.conf import settings
 from django.db.models import Count, Q
 from django.http import Http404, HttpResponse
 from django.urls import reverse
+from django.utils import timezone
 from django.views.decorators.cache import cache_control
 from django.views.decorators.http import require_GET
 from django.views.generic import RedirectView, TemplateView
@@ -38,12 +41,15 @@ class HomeView(SitePageView):
         categories = list(Category.objects.active()
                           .annotate(product_count=Count('products', filter=Q(products__is_active=True)))
                           .filter(product_count__gt=0))
+        # The news block only shows while the newest item is at most 12 months old.
+        news = list(News.objects.published()[:3])
+        recent_news = news if news and news[0].published_at >= timezone.now() - timedelta(days=365) else []
         ctx.update(
             category_cards=categories,
             # Only categories that actually have something to show in the slider.
             slider_categories=[c for c in categories if c.pk in category_ids],
             products=products,
-            news=list(News.objects.published()[:3]),
+            news=recent_news,
             custom_project_count=Project.objects.custom_examples().count(),
             services=SERVICES,
             stats=STATS,

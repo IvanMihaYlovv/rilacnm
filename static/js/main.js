@@ -464,10 +464,11 @@
   const hero = $('[data-hero]');
   if (hero) {
     const intro = gsap.timeline({ defaults: { ease: 'expo.out' } });
-    intro
-      .to('.hero__line > span', { y: 0, duration: 1.4, stagger: 0.12 })
-      .fromTo('[data-hero-fade]', { opacity: 0, y: 24 },
-        { opacity: 1, y: 0, duration: 1.2, stagger: 0.08, clearProps: 'transform' }, '-=1.0');
+    // On phones the headline is already in place (see CSS), so only the rest fades in.
+    const phone = matchMedia('(max-width: 700px)').matches;
+    if (!phone) intro.to('.hero__line > span', { y: 0, duration: 1.4, stagger: 0.12 });
+    intro.fromTo('[data-hero-fade]', { opacity: 0, y: 24 },
+      { opacity: 1, y: 0, duration: 1.2, stagger: 0.08, clearProps: 'transform' }, phone ? 0 : '-=1.0');
 
     const path = $('[data-draw]');
     if (path) {

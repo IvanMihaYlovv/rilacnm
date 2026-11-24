@@ -247,6 +247,7 @@ html.lenis, html.lenis body { height: auto; }
 .hero__line { display: block; overflow: hidden; padding: .04em 0 .14em; margin-bottom: -.14em; }
 .hero__line > span { display: inline-block; }
 .hero__line--accent > span { padding-right: .08em; font-style: italic; font-weight: 500; background: var(--heat); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.hero__audience { margin-bottom: .9rem; font-weight: 600; letter-spacing: .02em; color: var(--accent-2); }
 .hero__lead { max-width: 40rem; color: var(--muted); font-size: clamp(1.05rem, 1rem + .35vw, 1.25rem); }
 .hero__actions { display: flex; flex-wrap: wrap; gap: 1rem; margin-top: 1.9rem; }
 .hero__actions .btn--ghost { background: var(--surface); }
@@ -465,6 +466,9 @@ a.chip { display: inline-flex; align-items: center; gap: .5rem; }
 .project__kind--custom { background: var(--accent); color: var(--on-accent); }
 
 /* Custom-work section on the realized projects page */
+/* Sits right under the list so the first screen already hints at more below */
+.projects:has(+ .custom-work) { padding-bottom: clamp(1.5rem, 3vw, 2.5rem); }
+.projects + .custom-work { padding-top: clamp(1.5rem, 3vw, 2.5rem); }
 .custom-work .split { grid-template-columns: 1fr 1.25fr; }
 @media (max-width: 900px) { .custom-work .split { grid-template-columns: 1fr; } }
 .steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 1rem; counter-reset: step; }
@@ -988,3 +992,17 @@ a.tile.tile--custom:hover { border-color: var(--emerald-glint); }
 .sheet__download { display: flex; flex-wrap: wrap; align-items: center; gap: .8rem 1.2rem; margin-top: clamp(2rem, 4vw, 3rem); }
 .sheet__download span { color: var(--muted); font-size: .9rem; }
 @media print { .sheet__download, .colors__list { display: none; } }
+
+/* "Нашите клиенти" block on the about page */
+.clients .eyebrow { margin-bottom: .8rem; }
+.clients__title { font: 600 clamp(1.3rem, 1.1rem + .8vw, 1.7rem)/1.25 var(--font-display); margin-bottom: .8rem; text-wrap: balance; }
+.clients p { margin-top: .6rem; }
+.clients strong { font-weight: 600; }
+.clients__quote { margin: 1.1rem 0 0; padding-left: 1rem; border-left: 2px solid var(--accent); font-style: italic; }
+/* Small text on the dark green card: lighter and a bit larger so it reads easily */
+.about__side .clients p, .about__side .clients__quote, .about__side .mission p { color: #e6f0eb; font-size: 1.05rem; }
+.about__side .badges li { font-size: .88rem; }
+.about__intro .timeline { margin-top: 2.5rem; }
+/* Phones: the headline is visible at once, it does not wait for the intro animation */
+@media (max-width: 700px) { .js-anim .hero__line > span { transform: none; } }
+@media (max-width: 900px) { .how-to .split { grid-template-columns: 1fr; } }

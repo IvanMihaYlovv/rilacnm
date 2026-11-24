@@ -20,12 +20,13 @@
   </div>
 
   <div class="container hero__content">
-    <p class="eyebrow" data-hero-fade>Завод за метални изделия · гр. Рила · от {{ company.founded }} г.</p>
+    <p class="eyebrow" data-hero-fade>Завод за метални изделия · гр. Рила · от {{ company.founded }}&nbsp;г.</p>
     <h1 class="hero__title" id="hero-title">
       <span class="hero__line"><span>Метални контейнери</span></span>
       <span class="hero__line"><span>и конструкции,</span></span>
       <span class="hero__line hero__line--accent"><span>направени да издържат.</span></span>
     </h1>
+    <p class="hero__audience" data-hero-fade>За общини, строителни обекти, фирми и домове</p>
     <p class="hero__lead" data-hero-fade>
       Повече от половин век в подножието на Рила произвеждаме контейнери за отпадъци,
       парково обзавеждане и метални конструкции по ваш проект. Собствен цех,
@@ -34,7 +35,6 @@
     <div class="hero__actions" data-hero-fade>
       <a class="btn btn--accent" href="{{ contact_url }}#formulyar" data-inquire="" data-magnetic>Поискайте оферта</a>
       <a class="btn btn--ghost" href="{{ catalog_url }}" data-magnetic>Разгледайте продуктите</a>
-      <a class="btn btn--ghost" href="{% url 'core:services' %}" data-magnetic>Разгледайте услугите</a>
     </div>
 
     <dl class="stats">
@@ -150,7 +150,7 @@
     </div>
     <div class="about__side">
       <p class="about__statement" data-split-words>
-        Започнахме през 1971 г. като завод „Рила-ЗСНМ“, част от металургичния комбинат
+        Започнахме през 1971&nbsp;г. като завод „Рила-ЗСНМ“, част от металургичния комбинат
         „Кремиковци“. Днес сме семейно предприятие, но сме на същото място — в подножието
         на Рила, по пътя към Рилския манастир.
       </p>
@@ -206,6 +206,25 @@
         </a>
       </li>
     </ul>
+  </div>
+</section>
+
+{# ───────────────────────── HOW TO ORDER ───────────────────────── #}
+{# TODO: no turnaround times, prices or delivery terms are stated on purpose - add them here once confirmed. #}
+<section class="section how-to" aria-labelledby="how-to-title">
+  <div class="container split">
+    <div>
+      <p class="eyebrow" data-reveal>Поръчка</p>
+      <h2 class="section__title" id="how-to-title" data-reveal>Как се поръчва</h2>
+      <p class="section__lead" data-reveal>Четири стъпки от запитването до готовото изделие.</p>
+      <p class="split__more" data-reveal><a class="btn btn--accent" href="{{ contact_url }}#formulyar" data-inquire="">Поискайте оферта</a></p>
+    </div>
+    <ol class="steps" data-reveal>
+      <li class="steps__item"><h3 class="steps__title">Запитване</h3><p>Изпратете ни чертеж, скица или описание на това, което търсите.</p></li>
+      <li class="steps__item"><h3 class="steps__title">Оферта с цена и срок</h3><p>Връщаме ви оферта с цена и срок за изпълнение.</p></li>
+      <li class="steps__item"><h3 class="steps__title">Производство</h3><p>Изработваме поръчката в собствения си цех.</p></li>
+      <li class="steps__item"><h3 class="steps__title">Доставка</h3><p>Уговаряме заедно как изделието да стигне до вас.</p></li>
+    </ol>
   </div>
 </section>
 
