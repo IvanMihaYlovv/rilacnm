@@ -26,40 +26,6 @@ class SitePageView(SeoPageMixin, TemplateView):
     pass
 
 
-# Whole-product photos for the home hero: (product slug, file name), widest product first.
-HERO_SHOTS = [
-    ('podvizhen-konteyner-tip-rakla', 'studio-zelen-kapak.jpg'),
-    ('stomanen-konteyner-stroitelen', 'obsht-izgled.jpg'),
-    ('parkovo-koshche-rila-ii', 'rila2-chetiri-tsvyata.jpg'),
-]
-
-
-def hero_shots(products):
-    """The hero photos that exist among the (already loaded) featured products, in order.
-
-    A missing one is skipped, never an empty frame; no extra queries.
-    """
-    by_slug = {p.slug: p for p in products}
-    shots = []
-    for slug, filename in HERO_SHOTS:
-        product = by_slug.get(slug)
-        image = next((i for i in product.images.all() if i.image.name.endswith(filename)), None) if product else None
-        if image:
-            image.product = product
-            shots.append(image)
-    return shots
-
-
-def spread_across_categories(products, per_category):
-    """Featured products with at most `per_category` from each category, so the home grid shows the whole range."""
-    taken, picked = {}, []
-    for product in products:
-        if taken.get(product.category_id, 0) < per_category:
-            taken[product.category_id] = taken.get(product.category_id, 0) + 1
-            picked.append(product)
-    return picked
-
-
 class HomeView(SitePageView):
     template_name = 'core/home.html'
     page_description = ('Производител на контейнери за отпадъци, метални кофи, паркови кошчета и метални '
@@ -71,27 +37,22 @@ class HomeView(SitePageView):
     def get_context_data(self, **kwargs):
         ctx = super().get_context_data(**kwargs)
         products = list(Product.objects.for_listing().filter(is_featured=True))
+        category_ids = {p.category_id for p in products}
         categories = list(Category.objects.active()
                           .annotate(product_count=Count('products', filter=Q(products__is_active=True)))
                           .filter(product_count__gt=0))
-        # Each category tile shows a real product: its first featured product that has a photo.
-        covers = {}
-        for product in products:
-            if product.primary_image and product.category_id not in covers:
-                covers[product.category_id] = product.primary_image
-        for category in categories:
-            category.cover = covers.get(category.pk)
         # The news block only shows while the newest item is at most 12 months old.
         news = list(News.objects.published()[:3])
         recent_news = news if news and news[0].published_at >= timezone.now() - timedelta(days=365) else []
         ctx.update(
             category_cards=categories,
-            hero_shots=hero_shots(products),
-            products=spread_across_categories(products, per_category=2),
+            # Only categories that actually have something to show in the slider.
+            slider_categories=[c for c in categories if c.pk in category_ids],
+            products=products,
             news=recent_news,
             custom_project_count=Project.objects.custom_examples().count(),
             services=SERVICES,
-            capacity=CAPACITY,
+            stats=STATS,
         )
         return ctx
 
@@ -100,7 +61,7 @@ class AboutView(SitePageView):
     template_name = 'core/about.html'
     page_type = 'AboutPage'
     page_title = 'За нас — завод за метални изделия в гр. Рила от 1971 г.'
-    page_heading = 'Завод за метални изделия в Рила от 1971 г.'
+    page_heading = 'Повече от 50 години занаят. Същата грижа за всеки детайл.'
     page_eyebrow = 'За нас'
     page_description = ('Семейно предприятие и завод за метални изделия в подножието на Рила, основан '
                         'през 1971 г. Вижте историята, капацитета и мисията на РИЛА-СНМ.')

@@ -251,13 +251,13 @@ SESSION_COOKIE_HTTPONLY = True
 CSRF_COOKIE_HTTPONLY = True  # the forms send the token from the page, not from the cookie
 SESSION_COOKIE_AGE = 60 * 60 * 8  # admin sessions end after a working day
 
-# Scripts, styles and fonts all come from this site; the only outside origin is the click-to-load map; extend it when embedding something new.
+# Every outside origin the pages use; extend it when embedding something new.
 # '{nonce}' becomes the per-request nonce (core.middleware.SecurityHeadersMiddleware).
 CONTENT_SECURITY_POLICY = {
     'default-src': ["'self'"],
-    'script-src': ["'self'", '{nonce}'],
-    'style-src': ["'self'", "'unsafe-inline'"],
-    'font-src': ["'self'"],
+    'script-src': ["'self'", '{nonce}', 'https://cdn.jsdelivr.net'],
+    'style-src': ["'self'", "'unsafe-inline'", 'https://fonts.googleapis.com', 'https://cdn.jsdelivr.net'],
+    'font-src': ["'self'", 'https://fonts.gstatic.com'],
     'img-src': ["'self'", 'data:'],
     'frame-src': ['https://www.google.com'],
     'connect-src': ["'self'"],

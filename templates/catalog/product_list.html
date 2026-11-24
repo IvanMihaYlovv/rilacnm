@@ -17,13 +17,13 @@
     <div class="container">
       <header class="section__head">
         <div>
-          <h2 class="section__title" id="cat-{{ category.pk }}"><a href="{{ category.get_absolute_url }}">{{ category.name }}</a></h2>
-          <p class="section__lead">{{ category.description|emphasize_colours }}</p>
+          <h2 class="section__title" id="cat-{{ category.pk }}" data-reveal><a href="{{ category.get_absolute_url }}">{{ category.name }}</a></h2>
+          <p class="section__lead" data-reveal>{{ category.description|emphasize_colours }}</p>
         </div>
       </header>
       <ul class="product-grid">
         {% for product in category.listed %}
-          <li>{% include 'partials/product_card.html' with index=forloop.counter %}</li>
+          <li data-reveal>{% include 'partials/product_card.html' with index=forloop.counter %}</li>
         {% endfor %}
       </ul>
     </div>
@@ -35,11 +35,12 @@
   <div class="container">
     <header class="section__head">
       <div>
-        <h2 class="section__title" id="custom-examples-title">Примери за индивидуални проекти</h2>
-        <p class="section__lead">Изделия и конструкции, които сме произвели по чертеж или идея на клиента.</p>
+        <p class="eyebrow" data-reveal>По поръчка</p>
+        <h2 class="section__title" id="custom-examples-title" data-reveal>Примери за индивидуални проекти</h2>
+        <p class="section__lead" data-reveal>Изделия и конструкции, които сме произвели по чертеж или идея на клиента.</p>
       </div>
       {% if more_custom_examples %}
-        <a class="btn btn--ghost btn--sm" href="{% url 'projects:realized' %}?vid=po-porachka">Всички индивидуални проекти</a>
+        <a class="btn btn--ghost btn--sm" href="{% url 'projects:realized' %}?vid=po-porachka" data-reveal>Всички индивидуални проекти</a>
       {% endif %}
     </header>
     <div class="projects__list">

@@ -49,7 +49,7 @@ class RealizedProjectListView(ProjectListView):
     kind = Project.Kind.CLIENT
     list_url_name = 'projects:realized'
     page_title = 'Реализирани проекти — метални конструкции и изделия'
-    page_heading = 'Реализирани проекти'
+    page_heading = 'Реализирани Проекти'
     page_lead = ('Метални конструкции и изделия, които сме произвели за общини, фирми и '
                  'строителни обекти — от чертежа до готовото изделие.')
     page_description = ('Реализирани проекти на РИЛА-СНМ: метални конструкции и изделия, '
