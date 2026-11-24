@@ -10,7 +10,6 @@ register = template.Library()
 IMAGE_SIZES = {
     'card': ((400, 800), '(min-width: 1100px) 320px, (min-width: 640px) 46vw, 92vw'),
     'gallery': ((800, 1400), '(min-width: 1000px) 660px, 100vw'),
-    'hero': ((640, 1000), '(min-width: 1100px) 420px, (min-width: 640px) 33vw, 92vw'),
     'thumb': ((160, 320), '140px'),
 }
 

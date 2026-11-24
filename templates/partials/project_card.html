@@ -1,4 +1,4 @@
-{% load site_tags %}<article class="project" aria-labelledby="project-{{ project.pk }}">
+{% load site_tags %}<article class="project" data-reveal aria-labelledby="project-{{ project.pk }}">
   <div class="project__meta">
     <span class="project__kind">{{ project.get_kind_display }}</span>
     {% if project.is_custom and project.kind == 'client' %}<span class="project__kind project__kind--custom">По поръчка</span>{% endif %}
