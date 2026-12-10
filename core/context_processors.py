@@ -9,6 +9,7 @@ from .content import COMPANY, SERVICES
 _NAV_SECTIONS = {
     'core:home': 'home',
     'core:about': 'about',
+    'core:certificates': 'certificates',
     'core:services': 'services',
     'core:service': 'services',
     'catalog': 'products',

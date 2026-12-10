@@ -22,6 +22,8 @@
                 <div><dt>Сертификат №</dt><dd>{{ cert.number }}</dd></div>
                 <div><dt>Издаден от</dt><dd>{{ cert.issuer }}</dd></div>
                 <div><dt>Валидност</dt><dd>{{ cert.valid }}</dd></div>
+                {% if cert.first_issued %}<div><dt>Първи сертификат</dt><dd>{{ cert.first_issued }}</dd></div>{% endif %}
+                {% if cert.scope %}<div><dt>Обхват</dt><dd>{{ cert.scope }}</dd></div>{% endif %}
               </dl>
             </div>
           </article>

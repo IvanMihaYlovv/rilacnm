@@ -90,8 +90,9 @@ class EveryPageTests(SeededTestCase):
     def test_footer_has_contacts_everywhere(self):
         for url, html in self.pages():
             footer = html[html.index('<footer'):]
-            for needle in ['2630 гр. Рила', 'tel:+35970542024', 'tel:+359896808086', 'tel:+359896629334',
-                           'mailto:cnm_rila@abv.bg', '+359 7054 2028', '8:00']:
+            for needle in ['2630 гр. Рила', 'tel:+35970542024', 'tel:+359896808086', 'tel:+359885896666',
+                           'mailto:rila.cnm.office@gmail.com', 'mailto:rila_eng@abv.bg',
+                           '+359 7054 2028', '8:00']:
                 self.assertIn(needle, footer, url)
 
     def test_navbar_links_to_separate_pages(self):
@@ -208,7 +209,7 @@ class NotFoundPageTests(SeededTestCase):
             response = self.client.get('/nyama-takava-stranitsa/')
         self.assertEqual(response.status_code, 404)
         self.assertContains(response, 'noindex', status_code=404)
-        self.assertContains(response, 'mailto:cnm_rila@abv.bg', status_code=404)
+        self.assertContains(response, 'mailto:rila.cnm.office@gmail.com', status_code=404)
 
 
 class HomeCustomTileTests(SeededTestCase):
@@ -245,3 +246,11 @@ class CertificateLinkTests(SeededTestCase):
         for slug in ['iso-9001', 'iso-14001', 'iso-45001']:
             self.assertContains(about, f'href="/sertifikati/#{slug}"')
             self.assertContains(certificates, f'id="{slug}"')
+
+    def test_nav_and_home_link_to_certificates(self):
+        for name in ['core:home', 'core:about', 'core:certificates']:
+            self.assertContains(self.client.get(reverse(name)), 'href="/sertifikati/"')
+        page = self.client.get(reverse('core:certificates'))
+        self.assertContains(page, '3592986')
+        self.assertContains(page, 'SHM-24-000-010')
+        self.assertContains(page, 'is-active')

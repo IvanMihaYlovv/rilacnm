@@ -6,6 +6,9 @@ in the database. Move any of it to a model once someone needs to edit it from
 the admin.
 """
 
+OFFICE_EMAIL = 'rila.cnm.office@gmail.com'
+ENGINEERING_EMAIL = 'rila_eng@abv.bg'
+
 COMPANY = {
     'name': 'РИЛА-СНМ',
     'legal_name': 'РИЛА-СНМ ЕООД',
@@ -27,10 +30,17 @@ COMPANY = {
     'phones': [
         {'label': 'Офис', 'display': '+359 7054 2024', 'tel': '+35970542024'},
         {'label': 'Офис асистент', 'display': '+359 896 80 80 86', 'tel': '+359896808086'},
-        {'label': 'Инженерен отдел', 'display': '+359 896 62 93 34', 'tel': '+359896629334'},
+        {'label': 'Инженерен отдел', 'display': '+359 885 89 66 66', 'tel': '+359885896666',
+         'email': ENGINEERING_EMAIL},
     ],
     'fax': '+359 7054 2028',
-    'email': 'cnm_rila@abv.bg',
+    # The main address is used for the PDF catalogue, the structured data and the privacy page;
+    # `emails` lists every address with its department for the footer and the contact page.
+    'email': OFFICE_EMAIL,
+    'emails': [
+        {'label': 'Офис', 'address': OFFICE_EMAIL},
+        {'label': 'Инженерен отдел', 'address': ENGINEERING_EMAIL},
+    ],
     # TODO: fill in the company ID; shown in the footer and privacy policy once set.
     'eik': '',
     # TODO: confirm with the client — the current site does not list working hours.
@@ -48,15 +58,17 @@ COMPANY = {
             'name': 'ISO 14001', 'edition': 'ISO 14001:2015', 'title': 'Управление на околната среда',
             'text': 'Следим въздействието на производството, намаляваме отпадъците и използваме '
                     'разумно вода, енергия и суровини.',
-            'image': 'img/certificates/iso-14001.jpg', 'number': '3591606', 'issuer': 'LL-C (Certification)',
-            'valid': '25.06.2020 – 24.06.2023',
+            'image': 'img/certificates/iso-14001.jpg', 'number': '3592986', 'issuer': 'LL-C (Certification)',
+            'valid': '18.05.2026 – 17.05.2029', 'first_issued': '25.06.2020',
+            'scope': 'Разработка, производство, продажба и сервис на метални съдове за смет и други метални изделия; търговия с пластмасови съдове за смет.',
         },
         {
             'name': 'ISO 45001', 'edition': 'ISO 45001:2018', 'title': 'Здраве и безопасност при работа',
             'text': 'Оценяваме рисковете на работното място и обучаваме екипа, за да предотвратяваме '
                     'инциденти и професионални заболявания.',
-            'image': 'img/certificates/iso-45001.jpg', 'number': '3591606', 'issuer': 'LL-C (Certification)',
-            'valid': '25.06.2020 – 24.06.2023',
+            'image': 'img/certificates/iso-45001.jpg', 'number': '3592986', 'issuer': 'LL-C (Certification)',
+            'valid': '18.05.2026 – 17.05.2029', 'first_issued': '25.06.2020',
+            'scope': 'Разработка, производство, продажба и сервис на метални съдове за смет и други метални изделия; търговия с пластмасови съдове за смет.',
         },
     ],
 }
@@ -64,12 +76,13 @@ COMPANY = {
 # Product certificates shown as scans on the Сертификати page (copied from the old Google Sites page).
 PRODUCT_CERTIFICATES = [
     {
-        'title': 'Сертификат за шумови емисии — контейнер „Бобър“',
-        'subject': 'Подвижен контейнер за отпадъци „Бобър“, тип 1100-А-А-440',
-        'standard': 'Директива 2000/14/ЕО и БДС EN 3744:2001 — гарантирано ниво на звукова мощност 85 dB',
-        'number': 'SHM-20-000-(2Ш-20-344)-050',
-        'issuer': 'ЦИЕС ЕООД — Център за изпитване и европейска сертификация',
-        'valid': '22.06.2020 – 22.06.2023',
+        'title': 'Сертификат за шумови емисии — подвижен контейнер 1100 л',
+        'subject': 'Подвижен контейнер за смет, модел 1100-А-А-440, обем 1100 л, номинално тегло 440 кг. '
+                   'Гарантирано ниво на акустична мощност 87 dB',
+        'standard': 'Директива 2000/14/ЕО (приложение III, част Б, точка 39) и БДС EN ISO 3744',
+        'number': 'SHM-24-000-010',
+        'issuer': 'ЦИЕС ЕООД — Център за изпитване и европейска сертификация, гр. Стара Загора',
+        'valid': '25.01.2024 – 25.01.2027',
         'image': 'img/certificates/cies-noise-bobar.jpg',
     },
     {

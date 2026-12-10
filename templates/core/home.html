@@ -1,4 +1,5 @@
 {% extends 'base.html' %}
+{% load static %}
 
 {% block slider_css %}{% include 'partials/slider_css.html' %}{% endblock %}
 {% block slider_js %}{% include 'partials/slider_js.html' %}{% endblock %}
@@ -12,7 +13,6 @@
   <div class="hero__bg" aria-hidden="true">
     <div class="hero__grid"></div>
     <div class="hero__glow"></div>
-    <span class="hero__year" data-hero-year>1971</span>
     <svg class="hero__mountains" viewBox="0 0 1440 320" preserveAspectRatio="none">
       <polygon points="0,300 120,230 0,306" fill="#187a5f" stroke="#187a5f"/><polygon points="120,230 0,306 95,281" fill="#0f5240" stroke="#0f5240"/><polygon points="0,306 95,281 0,320" fill="#07301f" stroke="#07301f"/><polygon points="95,281 0,320 120,320" fill="#062a20" stroke="#062a20"/><polygon points="120,230 210,262 95,281" fill="#0a3a2c" stroke="#0a3a2c"/><polygon points="210,262 95,281 217,282" fill="#062a20" stroke="#062a20"/><polygon points="95,281 217,282 120,320" fill="#0a3a2c" stroke="#0a3a2c"/><polygon points="217,282 120,320 210,320" fill="#07301f" stroke="#07301f"/><polygon points="210,262 330,150 217,282" fill="#13634d" stroke="#13634d"/><polygon points="330,150 217,282 308,240" fill="#13634d" stroke="#13634d"/><polygon points="217,282 308,240 210,320" fill="#0a3a2c" stroke="#0a3a2c"/><polygon points="308,240 210,320 330,320" fill="#07301f" stroke="#07301f"/><polygon points="330,150 420,205 308,240" fill="#0c4434" stroke="#0c4434"/><polygon points="420,205 308,240 446,269" fill="#0a3a2c" stroke="#0a3a2c"/><polygon points="308,240 446,269 330,320" fill="#0a3a2c" stroke="#0a3a2c"/><polygon points="446,269 330,320 420,320" fill="#062a20" stroke="#062a20"/><polygon points="420,205 540,88 446,269" fill="#187a5f" stroke="#187a5f"/><polygon points="540,88 446,269 566,207" fill="#0f5240" stroke="#0f5240"/><polygon points="446,269 566,207 420,320" fill="#0a3a2c" stroke="#0a3a2c"/><polygon points="566,207 420,320 540,320" fill="#07301f" stroke="#07301f"/><polygon points="540,88 640,170 566,207" fill="#07301f" stroke="#07301f"/><polygon points="640,170 566,207 633,252" fill="#07301f" stroke="#07301f"/><polygon points="566,207 633,252 540,320" fill="#07301f" stroke="#07301f"/><polygon points="633,252 540,320 640,320" fill="#062a20" stroke="#062a20"/><polygon points="640,170 720,120 633,252" fill="#2a9d7c" stroke="#2a9d7c"/><polygon points="720,120 633,252 723,224" fill="#0c4434" stroke="#0c4434"/><polygon points="633,252 723,224 640,320" fill="#0a3a2c" stroke="#0a3a2c"/><polygon points="723,224 640,320 720,320" fill="#07301f" stroke="#07301f"/><polygon points="720,120 830,210 723,224" fill="#07301f" stroke="#07301f"/><polygon points="830,210 723,224 814,262" fill="#062a20" stroke="#062a20"/><polygon points="723,224 814,262 720,320" fill="#07301f" stroke="#07301f"/><polygon points="814,262 720,320 830,320" fill="#07301f" stroke="#07301f"/><polygon points="830,210 930,60 814,262" fill="#2a9d7c" stroke="#2a9d7c"/><polygon points="930,60 814,262 915,179" fill="#0f5240" stroke="#0f5240"/><polygon points="814,262 915,179 830,320" fill="#0a3a2c" stroke="#0a3a2c"/><polygon points="915,179 830,320 930,320" fill="#062a20" stroke="#062a20"/><polygon points="930,60 1040,180 915,179" fill="#07301f" stroke="#07301f"/><polygon points="1040,180 915,179 1027,243" fill="#062a20" stroke="#062a20"/><polygon points="915,179 1027,243 930,320" fill="#0a3a2c" stroke="#0a3a2c"/><polygon points="1027,243 930,320 1040,320" fill="#062a20" stroke="#062a20"/><polygon points="1040,180 1130,140 1027,243" fill="#13634d" stroke="#13634d"/><polygon points="1130,140 1027,243 1158,223" fill="#0c4434" stroke="#0c4434"/><polygon points="1027,243 1158,223 1040,320" fill="#0a3a2c" stroke="#0a3a2c"/><polygon points="1158,223 1040,320 1130,320" fill="#062a20" stroke="#062a20"/><polygon points="1130,140 1240,230 1158,223" fill="#0c4434" stroke="#0c4434"/><polygon points="1240,230 1158,223 1243,273" fill="#062a20" stroke="#062a20"/><polygon points="1158,223 1243,273 1130,320" fill="#07301f" stroke="#07301f"/><polygon points="1243,273 1130,320 1240,320" fill="#062a20" stroke="#062a20"/><polygon points="1240,230 1340,190 1243,273" fill="#13634d" stroke="#13634d"/><polygon points="1340,190 1243,273 1310,243" fill="#13634d" stroke="#13634d"/><polygon points="1243,273 1310,243 1240,320" fill="#0a3a2c" stroke="#0a3a2c"/><polygon points="1310,243 1240,320 1340,320" fill="#062a20" stroke="#062a20"/><polygon points="1340,190 1440,250 1310,243" fill="#0c4434" stroke="#0c4434"/><polygon points="1440,250 1310,243 1440,280" fill="#0a3a2c" stroke="#0a3a2c"/><polygon points="1310,243 1440,280 1340,320" fill="#0a3a2c" stroke="#0a3a2c"/><polygon points="1440,280 1340,320 1440,320" fill="#062a20" stroke="#062a20"/>
       <path data-draw d="M0 300 L120 230 L210 262 L330 150 L420 205 L540 88 L640 170 L720 120 L830 210 L930 60 L1040 180 L1130 140 L1240 230 L1340 190 L1440 250"/>
@@ -37,6 +37,9 @@
       <a class="btn btn--ghost" href="{{ catalog_url }}" data-magnetic>Разгледайте продуктите</a>
       <a class="btn btn--ghost" href="{% url 'core:services' %}" data-magnetic>Разгледайте услугите</a>
     </div>
+
+    <img class="hero__art" data-hero-fade src="{% static 'img/hero-products.webp' %}" width="1600" height="1006"
+         alt="Продукти на РИЛА-СНМ: стоманен контейнер и две паркови кошчета със стикер „РИЛА-СНМ 1971“" fetchpriority="high">
 
     <dl class="stats">
       {% for stat in stats %}
@@ -206,6 +209,29 @@
           <span class="card__cta">Вижте проектите <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
         </a>
       </li>
+    </ul>
+  </div>
+</section>
+
+{# ───────────────────────── CERTIFICATES ───────────────────────── #}
+<section class="section section--flush certstrip" aria-labelledby="certstrip-title">
+  <div class="container">
+    <header class="section__head">
+      <div>
+        <p class="eyebrow" data-reveal>Качество</p>
+        <h2 class="section__title" id="certstrip-title" data-reveal>Сертифицирани по ISO</h2>
+      </div>
+      <a class="btn btn--ghost btn--sm" href="{% url 'core:certificates' %}" data-reveal>Всички сертификати</a>
+    </header>
+    <ul class="certstrip__list">
+      {% for cert in company.certifications %}
+        <li data-reveal>
+          <a class="certstrip__item" href="{% url 'core:certificates' %}#{{ cert.name|slugify }}">
+            <img src="{% static cert.image %}" alt="" loading="lazy" decoding="async" width="120" height="170">
+            <span><strong>{{ cert.edition }}</strong>{{ cert.title }}{% if cert.first_issued %}<small>Валиден до {{ cert.valid|slice:'-10:' }}</small>{% endif %}</span>
+          </a>
+        </li>
+      {% endfor %}
     </ul>
   </div>
 </section>
