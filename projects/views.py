@@ -1,5 +1,6 @@
 from django.urls import reverse
 from django.views.generic import DetailView, ListView
+from django.utils.translation import gettext_lazy as _
 
 from core.seo import SeoPageMixin, item_list_node
 
@@ -7,12 +8,12 @@ from .models import Project
 
 # How a custom order goes, shown in the "Изработка по поръчка" section of the realized projects page.
 CUSTOM_STEPS = [
-    ('Изпращате идея или чертеж',
-     'Скица на ръка, PDF или CAD файл (DWG, DXF, STEP), снимка на образец — каквото имате.'),
-    ('Инженерите ни предлагат решение',
-     'Уточняваме материала, размерите и покритието и ви изпращаме оферта с цена и срок.'),
-    ('Произвеждаме в завода в Рила',
-     'Рязане, огъване, заваряване и прахово боядисване — всичко под един покрив.'),
+    (_('Изпращате идея или чертеж'),
+     _('Скица на ръка, PDF или CAD файл (DWG, DXF, STEP), снимка на образец — каквото имате.')),
+    (_('Инженерите ни предлагат решение'),
+     _('Уточняваме материала, размерите и покритието и ви изпращаме оферта с цена и срок.')),
+    (_('Произвеждаме в завода в Рила'),
+     _('Рязане, огъване, заваряване и прахово боядисване — всичко под един покрив.')),
 ]
 
 
@@ -20,7 +21,7 @@ class ProjectListView(SeoPageMixin, ListView):
     template_name = 'projects/project_list.html'
     context_object_name = 'projects'
     page_type = 'CollectionPage'
-    page_eyebrow = 'Проекти'
+    page_eyebrow = _('Проекти')
     kind = None
     list_url_name = None
 
@@ -37,29 +38,29 @@ class ProjectListView(SeoPageMixin, ListView):
 class EuProjectListView(ProjectListView):
     kind = Project.Kind.EU_FUNDED
     list_url_name = 'projects:eu'
-    page_title = 'Проекти с европейско финансиране'
-    page_heading = 'Проекти с Европейско финансиране'
-    page_lead = ('С подкрепата на европейските програми обновихме машинния парк, увеличихме капацитета '
+    page_title = _('Проекти с европейско финансиране')
+    page_heading = _('Проекти с Европейско финансиране')
+    page_lead = _('С подкрепата на европейските програми обновихме машинния парк, увеличихме капацитета '
                  'и подготвихме производството за кръгова икономика.')
-    page_description = ('Проекти на РИЛА-СНМ ЕООД, съфинансирани от Европейския съюз по програмите '
+    page_description = _('Проекти на РИЛА-СНМ ЕООД, съфинансирани от Европейския съюз по програмите '
                         '„Иновации и конкурентоспособност“ и „Конкурентоспособност и иновации“.')
 
 
 class RealizedProjectListView(ProjectListView):
     kind = Project.Kind.CLIENT
     list_url_name = 'projects:realized'
-    page_title = 'Реализирани проекти — метални конструкции и изделия'
-    page_heading = 'Реализирани Проекти'
-    page_lead = ('Метални конструкции и изделия, които сме произвели за общини, фирми и '
+    page_title = _('Реализирани проекти — метални конструкции и изделия')
+    page_heading = _('Реализирани Проекти')
+    page_lead = _('Метални конструкции и изделия, които сме произвели за общини, фирми и '
                  'строителни обекти — от чертежа до готовото изделие.')
-    page_description = ('Реализирани проекти на РИЛА-СНМ: метални конструкции и изделия, '
+    page_description = _('Реализирани проекти на РИЛА-СНМ: метални конструкции и изделия, '
                         'произведени за общини и фирми в завода ни в гр. Рила.')
 
     # ?vid=<slug> narrows the list; links, not script, so filtered views can be shared.
     FILTERS = [
-        ('', 'Всички', None),
-        ('standartni', 'Стандартни', False),
-        ('po-porachka', 'По поръчка', True),
+        ('', _('Всички'), None),
+        ('standartni', _('Стандартни'), False),
+        ('po-porachka', _('По поръчка'), True),
     ]
 
     def get_active_filter(self):
@@ -98,7 +99,7 @@ class ProjectDetailView(SeoPageMixin, DetailView):
     template_name = 'projects/project_detail.html'
     context_object_name = 'project'
     page_type = 'ItemPage'
-    page_eyebrow = 'Проекти'
+    page_eyebrow = _('Проекти')
     list_view = None
 
     def get_queryset(self):
@@ -106,6 +107,9 @@ class ProjectDetailView(SeoPageMixin, DetailView):
 
     def get_page_title(self):
         return self.object.title
+
+    def get_seo_title(self):
+        return self.object.meta_title or self.object.title
 
     def get_page_lead(self):
         return self.object.summary

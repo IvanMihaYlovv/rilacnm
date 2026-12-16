@@ -3,6 +3,7 @@ import os
 from django import forms
 from django.conf import settings
 from django.template.defaultfilters import filesizeformat
+from django.utils.translation import gettext_lazy as _
 
 from catalog.models import Product
 
@@ -11,14 +12,21 @@ from .models import ContactMessage, Inquiry
 
 class SubmissionForm(forms.ModelForm):
     # Honeypot: hidden from people via CSS, bots tend to fill it in.
-    website = forms.CharField(required=False, label='Уебсайт',
+    website = forms.CharField(required=False, label=_('Уебсайт'),
                               widget=forms.TextInput(attrs={'tabindex': '-1', 'autocomplete': 'off'}))
 
     autocomplete = {'name': 'name', 'email': 'email', 'phone': 'tel', 'company': 'organization'}
+    # Visitor-facing labels, translated; the models keep their Bulgarian names for the admin.
+    labels = {
+        'name': _('Име'), 'company': _('Фирма / община'), 'email': _('Имейл'), 'phone': _('Телефон'),
+        'product': _('Продукт'), 'quantity': _('Количество'), 'subject': _('Тема'), 'message': _('Съобщение'),
+    }
 
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
         for name, field in self.fields.items():
+            if name in self.labels:
+                field.label = self.labels[name]
             field.widget.attrs.setdefault('placeholder', ' ')
             if name in self.autocomplete:
                 field.widget.attrs['autocomplete'] = self.autocomplete[name]
@@ -63,11 +71,9 @@ class InquiryForm(SubmissionForm):
     prefix = 'inq'
 
     attachments = MultipleFileField(
-        label='Чертежи, скици или снимки', required=False,
-        help_text=(f'По желание · до {settings.INQUIRY_MAX_FILES} файла, '
-                   f'до {settings.INQUIRY_MAX_FILE_MB} MB всеки'),
+        label=_('Чертежи, скици или снимки'), required=False,
     )
-    attachment_types = 'PDF, DWG, DXF, STEP, JPG, PNG, ZIP и др.'
+    attachment_types = _('PDF, DWG, DXF, STEP, JPG, PNG, ZIP и др.')
 
     class Meta:
         model = Inquiry
@@ -76,22 +82,27 @@ class InquiryForm(SubmissionForm):
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
         self.fields['product'].queryset = Product.objects.active().select_related('category')
-        self.fields['product'].empty_label = 'Не съм сигурен / по проект'
+        self.fields['product'].empty_label = _('Не съм сигурен / по проект')
+        # Built per form, so the text follows the visitor's language.
+        self.fields['attachments'].help_text = _('По желание · до %(files)s файла, до %(mb)s MB всеки') % {
+            'files': settings.INQUIRY_MAX_FILES, 'mb': settings.INQUIRY_MAX_FILE_MB}
         self.fields['quantity'].widget.attrs['min'] = 1
         self.fields['attachments'].widget.attrs['accept'] = ','.join(ATTACHMENT_EXTENSIONS)
 
     def clean_attachments(self):
         files = self.cleaned_data['attachments']
         if len(files) > settings.INQUIRY_MAX_FILES:
-            raise forms.ValidationError(f'Може да прикачите най-много {settings.INQUIRY_MAX_FILES} файла.')
+            raise forms.ValidationError(
+                _('Може да прикачите най-много %(n)s файла.') % {'n': settings.INQUIRY_MAX_FILES})
         for f in files:
             if os.path.splitext(f.name)[1].lower() not in ATTACHMENT_EXTENSIONS:
-                raise forms.ValidationError(f'„{f.name}“: този вид файл не се приема.')
+                raise forms.ValidationError(_('„%(name)s“: този вид файл не се приема.') % {'name': f.name})
             if f.size > settings.INQUIRY_MAX_FILE_MB * 1024 * 1024:
                 raise forms.ValidationError(
-                    f'„{f.name}“ е {filesizeformat(f.size)}: максимумът е {settings.INQUIRY_MAX_FILE_MB} MB.')
+                    _('„%(name)s“ е %(size)s: максимумът е %(mb)s MB.') % {
+                        'name': f.name, 'size': filesizeformat(f.size), 'mb': settings.INQUIRY_MAX_FILE_MB})
         if sum(f.size for f in files) > settings.INQUIRY_MAX_TOTAL_MB * 1024 * 1024:
-            raise forms.ValidationError(f'Общият размер е над {settings.INQUIRY_MAX_TOTAL_MB} MB.')
+            raise forms.ValidationError(_('Общият размер е над %(mb)s MB.') % {'mb': settings.INQUIRY_MAX_TOTAL_MB})
         return files
 
     def save_attachments(self, inquiry):

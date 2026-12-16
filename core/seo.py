@@ -4,6 +4,8 @@ from urllib.parse import quote
 from django.conf import settings
 from django.urls import reverse
 from django.utils.safestring import mark_safe
+from django.utils.translation import get_language
+from django.utils.translation import gettext as _
 
 from .content import COMPANY
 
@@ -12,7 +14,12 @@ _JSON_ESCAPES = {ord('<'): '\\u003c', ord('>'): '\\u003e', ord('&'): '\\u0026'}
 
 def ld_json(data) -> str:
     """Serialize schema.org data for safe embedding inside a <script> tag."""
-    return mark_safe(json.dumps(data, ensure_ascii=False, separators=(',', ':')).translate(_JSON_ESCAPES))
+    # default=str turns translated (lazy) strings into text.
+    return mark_safe(json.dumps(data, ensure_ascii=False, separators=(',', ':'), default=str).translate(_JSON_ESCAPES))
+
+
+def in_language() -> str:
+    return 'en-GB' if get_language() == 'en' else 'bg-BG'
 
 
 def absolute(path: str) -> str:
@@ -39,6 +46,7 @@ def organization_node():
         'telephone': c['phones'][0]['tel'],
         'faxNumber': c['fax'],
         'openingHours': c['hours_schema'],
+        'sameAs': [c['facebook']],
         'address': {
             '@type': 'PostalAddress',
             'streetAddress': c['street'],
@@ -48,13 +56,15 @@ def organization_node():
             'addressCountry': c['country'],
         },
         'geo': {'@type': 'GeoCoordinates', 'latitude': c['geo']['lat'], 'longitude': c['geo']['lng']},
-        'areaServed': {'@type': 'Country', 'name': 'България'},
+        'areaServed': {'@type': 'Country', 'name': _('България')},
         'hasMap': f"https://www.google.com/maps/search/?api=1&query={quote(c['map_query'])}",
         'contactPoint': [
             {'@type': 'ContactPoint', 'telephone': p['tel'], 'contactType': p['label'],
-             'availableLanguage': ['bg']}
+             'availableLanguage': ['bg'], **({'email': p['email']} if p.get('email') else {})}
             for p in c['phones']
         ],
+        'knowsAbout': [_('Контейнери за отпадъци'), _('Метални конструкции'), _('Паркови кошчета'),
+                       _('Плазмено рязане'), _('Лазерно рязане'), _('Огъване на метал'), _('Заваряване')],
         'hasCredential': [
             {'@type': 'EducationalOccupationalCredential', 'name': cert['name'],
              'credentialCategory': 'certification'}
@@ -68,8 +78,11 @@ def website_node():
         '@type': 'WebSite',
         '@id': absolute('/#website'),
         'url': absolute('/'),
-        'name': COMPANY['legal_name'],
-        'inLanguage': 'bg-BG',
+        # Google shows this as the site name above each result: the short brand reads best there.
+        'name': COMPANY['name'],
+        'alternateName': [n for n in dict.fromkeys([COMPANY['legal_name'], 'RILA-SNM', 'rila-cnm.eu'])
+                          if n != COMPANY['name']],
+        'inLanguage': in_language(),
         'publisher': {'@id': org_id()},
     }
 
@@ -109,7 +122,7 @@ def page_schema(path, title, description, page_type, crumbs, nodes=()):
             'description': description,
             'isPartOf': {'@id': absolute('/#website')},
             'about': {'@id': org_id()},
-            'inLanguage': 'bg-BG',
+            'inLanguage': in_language(),
         },
         *nodes,
     ]
@@ -139,7 +152,7 @@ def service_node(service, path):
         'description': service['text'],
         'url': absolute(path),
         'provider': {'@id': org_id()},
-        'areaServed': {'@type': 'Country', 'name': 'България'},
+        'areaServed': {'@type': 'Country', 'name': _('България')},
     }
 
 
@@ -158,7 +171,7 @@ def product_node(product):
         'countryOfOrigin': {'@type': 'Country', 'name': COMPANY['country']},
         'subjectOf': {
             '@type': 'DigitalDocument',
-            'name': f'{product.name} — техническа спецификация',
+            'name': _('%(name)s — техническа спецификация') % {'name': product.name},
             'encodingFormat': 'application/pdf',
             'url': absolute(product.get_spec_sheet_url()),
         },
@@ -173,11 +186,11 @@ def product_node(product):
     if images:
         data['image'] = images
     if product.color_list:
-        data['color'] = ', '.join(c['name'] for c in product.color_list)
+        data['color'] = ', '.join(c['label'] for c in product.color_list)
     standards = [s for s in product.standards_list if s.strip()]
     if standards:
         data['additionalProperty'].append(
-            {'@type': 'PropertyValue', 'name': 'Стандарти и документи', 'value': '; '.join(standards)})
+            {'@type': 'PropertyValue', 'name': _('Стандарти и документи'), 'value': '; '.join(standards)})
     return data
 
 
@@ -193,7 +206,7 @@ def news_node(item):
         'dateModified': item.updated_at.isoformat(),
         'author': {'@id': org_id()},
         'publisher': {'@id': org_id()},
-        'inLanguage': 'bg-BG',
+        'inLanguage': in_language(),
     }
     if item.cover:
         data['image'] = [absolute(item.cover.url)]
@@ -219,8 +232,16 @@ class SeoPageMixin:
     def get_page_title(self):
         return self.page_title
 
+    def get_seo_title(self):
+        """The title for search results; a view returns a shorter one when the heading is long."""
+        return self.get_page_title()
+
     def get_full_title(self):
-        return f"{self.get_page_title()} | {COMPANY['name']}"
+        # Google shows about 60-65 characters: the brand goes on the end only while it still fits,
+        # so long product, news and project titles are not cut off in the results.
+        title = self.get_seo_title()
+        full = f"{title} | {COMPANY['name']}"
+        return full if len(full) <= 65 else title
 
     def get_page_description(self):
         return self.page_description
@@ -246,7 +267,7 @@ class SeoPageMixin:
     def get_context_data(self, **kwargs):
         ctx = super().get_context_data(**kwargs)
         title, description = self.get_full_title(), self.get_page_description()
-        crumbs = [('Начало', reverse('core:home')), *self.get_breadcrumbs()]
+        crumbs = [(_('Начало'), reverse('core:home')), *self.get_breadcrumbs()]
         ctx.update(
             seo_title=title,
             seo_description=description,

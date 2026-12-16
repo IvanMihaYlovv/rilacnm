@@ -3,21 +3,22 @@
 {% block content %}
 {% include 'partials/page_hero.html' %}
 
-<section class="section section--flush news" aria-label="Новини">
+<section class="section section--flush news" aria-label="{% translate "Новини" %}">
   <div class="container">
+    {% include 'partials/fb_strip.html' %}
     {% if news %}
       <div class="news__grid">
         {% for item in news %}{% include 'partials/news_card.html' %}{% endfor %}
       </div>
     {% else %}
-      <p class="empty">Скоро ще публикуваме новини от завода.</p>
+      <p class="empty">{% translate "Скоро ще публикуваме новини от завода." %}</p>
     {% endif %}
 
     {% if is_paginated %}
-      <nav class="pagination" aria-label="Страници">
-        {% if page_obj.has_previous %}<a class="btn btn--ghost btn--sm" href="?page={{ page_obj.previous_page_number }}" rel="prev">← По-нови</a>{% endif %}
-        <span>Страница {{ page_obj.number }} от {{ paginator.num_pages }}</span>
-        {% if page_obj.has_next %}<a class="btn btn--ghost btn--sm" href="?page={{ page_obj.next_page_number }}" rel="next">По-стари →</a>{% endif %}
+      <nav class="pagination" aria-label="{% translate "Страници" %}">
+        {% if page_obj.has_previous %}<a class="btn btn--ghost btn--sm" href="?page={{ page_obj.previous_page_number }}" rel="prev">{% translate "← По-нови" %}</a>{% endif %}
+        <span>{% blocktranslate with page=page_obj.number total=paginator.num_pages %}Страница {{ page }} от {{ total }}{% endblocktranslate %}</span>
+        {% if page_obj.has_next %}<a class="btn btn--ghost btn--sm" href="?page={{ page_obj.next_page_number }}" rel="next">{% translate "По-стари →" %}</a>{% endif %}
       </nav>
     {% endif %}
   </div>

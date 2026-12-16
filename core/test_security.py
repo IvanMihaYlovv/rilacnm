@@ -145,13 +145,13 @@ class SecurityHeadersTests(TestCase):
             if 'application/ld+json' not in tag:
                 self.assertIn('nonce=', tag)
 
-    def test_cdn_files_are_pinned_with_integrity_hashes(self):
+    def test_pages_load_no_third_party_scripts_styles_or_fonts(self):
+        # Fonts and libraries are self-hosted: no visitor IP goes to Google or a CDN without consent.
         import re
-        html = self.client.get('/').content.decode()
-        tags = re.findall(r'<(?:script|link)[^>]+cdn\.jsdelivr\.net/npm/[^>]+>', html)
-        self.assertTrue(tags)
-        for tag in tags:
-            self.assertIn('integrity="sha384-', tag)
+        for url in ('/', '/produkti/'):
+            html = self.client.get(url).content.decode()
+            for tag in re.findall(r'<script[^>]+>|<link[^>]+(?:stylesheet|preload)[^>]*>', html):
+                self.assertNotRegex(tag, r'(?:src|href)="(?:https?:)?//', tag)
 
 
 class UploadValidationTests(SimpleTestCase):

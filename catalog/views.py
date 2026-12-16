@@ -4,6 +4,7 @@ from django.shortcuts import get_object_or_404
 from django.urls import reverse
 from django.views.decorators.cache import cache_control
 from django.views.generic import DetailView, TemplateView
+from django.utils.translation import gettext_lazy as _
 
 from contacts.forms import InquiryForm
 from core.seo import SeoPageMixin, item_list_node, product_node
@@ -24,16 +25,16 @@ def _product_entries(products):
 class CatalogView(SeoPageMixin, TemplateView):
     template_name = 'catalog/product_list.html'
     page_type = 'CollectionPage'
-    page_title = 'Метални контейнери, кофи и парково обзавеждане'
-    page_heading = 'Метални изделия за града, дома и строежа'
-    page_lead = ('Контейнери за отпадъци, метални кофи и парково обзавеждане — собствено производство '
+    page_title = _('Метални контейнери, кофи и парково обзавеждане')
+    page_heading = _('Метални изделия за града, дома и строежа')
+    page_lead = _('Контейнери за отпадъци, метални кофи и парково обзавеждане — собствено производство '
                  'в гр. Рила, с ясни технически данни за всеки продукт.')
-    page_eyebrow = 'Продукти'
-    page_description = ('Каталог на РИЛА-СНМ: контейнери „Бобър“ и „Ракла“ 1100 л, стоманени контейнери, '
+    page_eyebrow = _('Продукти')
+    page_description = _('Каталог на РИЛА-СНМ: контейнери „Бобър“ и „Ракла“ 1100 л, стоманени контейнери, '
                         'метални кофи 110 л, паркови кошчета и пейки. Технически данни и оферта.')
 
     def get_breadcrumbs(self):
-        return [('Продукти', reverse('catalog:list'))]
+        return [(_('Продукти'), reverse('catalog:list'))]
 
     def get_categories(self):
         categories = Category.objects.active().prefetch_related(
@@ -57,13 +58,13 @@ class CategoryView(SeoPageMixin, DetailView):
     template_name = 'catalog/category_detail.html'
     context_object_name = 'category'
     page_type = 'CollectionPage'
-    page_eyebrow = 'Продукти'
+    page_eyebrow = _('Продукти')
 
     def get_queryset(self):
         return Category.objects.active()
 
     def get_page_title(self):
-        return f'{self.object.name} — производител'
+        return _('%(name)s — производител') % {'name': self.object.name}
 
     def get_page_heading(self):
         return self.object.name
@@ -75,13 +76,16 @@ class CategoryView(SeoPageMixin, DetailView):
         return self.object.seo_description
 
     def get_breadcrumbs(self):
-        return [('Продукти', reverse('catalog:list')), (self.object.name, self.object.get_absolute_url())]
+        return [(_('Продукти'), reverse('catalog:list')), (self.object.name, self.object.get_absolute_url())]
 
     def get_context_data(self, **kwargs):
         self.products = list(Product.objects.for_listing().filter(category=self.object))
         ctx = super().get_context_data(**kwargs)
+        title, sep, text = (self.object.note or '').partition(':')
+        text = (text if sep else title).strip()
         ctx.update(products=self.products,
-                   other_categories=Category.objects.active().exclude(pk=self.object.pk))
+                   other_categories=Category.objects.active().exclude(pk=self.object.pk),
+                   page_note_title=title.strip() if sep else '', page_note_text=text[:1].upper() + text[1:])
         return ctx
 
     def get_schema_nodes(self):
@@ -93,8 +97,8 @@ def spec_sheet(request, category, slug):
     product = get_object_or_404(Product.objects.for_listing(), category__slug=category, slug=slug)
     response = HttpResponse(render_spec_sheet(product, product.photos(product.images.all())),
                             content_type='application/pdf')
-    # inline: opens in the browser's PDF viewer, which also offers download and print.
-    response['Content-Disposition'] = f'inline; filename="{product.slug}-specifikaciya.pdf"'
+    # attachment: the browser saves the file to the visitor's computer instead of opening a viewer.
+    response['Content-Disposition'] = f'attachment; filename="{product.slug}-specifikaciya.pdf"'
     return response
 
 
@@ -115,7 +119,7 @@ class ProductDetailView(SeoPageMixin, DetailView):
     def get_breadcrumbs(self):
         product = self.object
         return [
-            ('Продукти', reverse('catalog:list')),
+            (_('Продукти'), reverse('catalog:list')),
             (product.category.name, product.category.get_absolute_url()),
             (product.name, product.get_absolute_url()),
         ]

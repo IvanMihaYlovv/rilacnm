@@ -12,6 +12,7 @@ urlpatterns = [
     path('vaprosi/', views.FaqView.as_view(), name='faq'),
     path('sertifikati/', views.CertificatesView.as_view(), name='certificates'),
     path('poveritelnost/', views.PrivacyView.as_view(), name='privacy'),
+    path('biskvitki/', views.CookiesView.as_view(), name='cookies'),
     # Addresses of the previous Google Sites website.
     re_path(r'^български(?:/(?P<old>[^/]+))?/?$', views.LegacyRedirectView.as_view(), name='legacy'),
 ]

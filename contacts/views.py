@@ -8,6 +8,7 @@ from django.urls import reverse
 from django.utils.http import url_has_allowed_host_and_scheme
 from django.views.decorators.http import require_POST
 from django.views.generic import TemplateView
+from django.utils.translation import gettext_lazy as _
 
 from core.seo import SeoPageMixin
 from core.utils import client_ip
@@ -49,7 +50,7 @@ def _handle(request, form_class, success_message):
     back = _back_url(request)
 
     if _throttled(ip):
-        error = 'Получихме много съобщения от вас. Опитайте отново след няколко минути.'
+        error = _('Получихме много съобщения от вас. Опитайте отново след няколко минути.')
         if _wants_json(request):
             return JsonResponse({'ok': False, 'message': error}, status=429)
         messages.error(request, error)
@@ -58,7 +59,7 @@ def _handle(request, form_class, success_message):
     if not form.is_valid():
         if _wants_json(request):
             return JsonResponse({'ok': False, 'errors': form.errors}, status=400)
-        messages.error(request, 'Моля, проверете попълнените полета.')
+        messages.error(request, _('Моля, проверете попълнените полета.'))
         return redirect(back)
 
     # Pretend success for bots so they don't learn to adapt.
@@ -81,15 +82,15 @@ def _handle(request, form_class, success_message):
 class ContactPageView(SeoPageMixin, TemplateView):
     template_name = 'contacts/contact.html'
     page_type = 'ContactPage'
-    page_title = 'Контакти — адрес, телефони и запитване за оферта'
-    page_heading = 'Разкажете ни какво ви трябва'
-    page_lead = 'Отговаряме с оферта обикновено до един работен ден. Ако бързате — просто ни звъннете.'
-    page_eyebrow = 'Контакти'
-    page_description = ('РИЛА-СНМ ЕООД, гр. Рила, ул. „Цар Симеон“ № 1. Тел. +359 7054 2024, '
-                        'cnm_rila@abv.bg. Поискайте оферта за контейнери и метални изделия.')
+    page_title = _('Контакти — адрес, телефони и запитване за оферта')
+    page_heading = _('Разкажете ни какво ви трябва')
+    page_lead = _('Отговаряме с оферта обикновено до един работен ден. Ако бързате — просто ни звъннете.')
+    page_eyebrow = _('Контакти')
+    page_description = _('РИЛА-СНМ ЕООД, гр. Рила, ул. „Цар Симеон“ № 1. Тел. +359 7054 2024, '
+                        'rila.cnm.office@gmail.com. Поискайте оферта за контейнери и метални изделия.')
 
     def get_breadcrumbs(self):
-        return [('Контакти', reverse('contacts:page'))]
+        return [(_('Контакти'), reverse('contacts:page'))]
 
     def get_context_data(self, **kwargs):
         ctx = super().get_context_data(**kwargs)
@@ -100,13 +101,13 @@ class ContactPageView(SeoPageMixin, TemplateView):
 @require_POST
 def inquiry(request):
     return _handle(request, InquiryForm,
-                   'Благодарим ви! Ще ви изпратим оферта до един работен ден.')
+                   _('Благодарим ви! Ще ви изпратим оферта до един работен ден.'))
 
 
 @require_POST
 def contact(request):
     return _handle(request, ContactMessageForm,
-                   'Съобщението е изпратено. Ще се свържем с вас съвсем скоро.')
+                   _('Съобщението е изпратено. Ще се свържем с вас съвсем скоро.'))
 
 
 @staff_member_required

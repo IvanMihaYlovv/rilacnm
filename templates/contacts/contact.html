@@ -3,38 +3,48 @@
 {% block content %}
 {% include 'partials/page_hero.html' %}
 
-<section class="section section--flush contact" id="formulyar" aria-label="Контактна информация и форми">
+<section class="section section--flush contact" id="formulyar" aria-label="{% translate "Контактна информация и форми" %}">
   <div class="container contact__grid">
     <address class="contact__cards contact__cards--flush">
       <div class="contact__card" data-reveal>
-        <h2>Адрес</h2>
-        <p>{{ company.postal_code }} гр. {{ company.city }}, {{ company.street }}</p>
-        <a href="https://www.google.com/maps/search/?api=1&amp;query={{ company.map_query|urlencode }}" target="_blank" rel="noopener">Вижте на картата ↗</a>
+        <h2>{% translate "Адрес" %}</h2>
+        <p>{% blocktranslate with code=company.postal_code city=company.city street=company.street %}{{ code }} гр. {{ city }}, {{ street }}{% endblocktranslate %}</p>
+        <a href="https://www.google.com/maps/search/?api=1&amp;query={{ company.map_query|urlencode }}" target="_blank" rel="noopener">{% translate "Вижте на картата ↗" %}</a>
       </div>
+      {# A plain link, no Facebook script: nothing loads from Facebook until the visitor clicks. #}
+      <a class="contact__card contact__fb" href="{{ company.facebook }}" target="_blank" rel="noopener" aria-label="{% blocktranslate with name=company.name %}{{ name }} във Facebook (отваря се в нов прозорец){% endblocktranslate %}" data-reveal>
+        <span class="contact__fb-icon"><svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true" focusable="false"><path fill="currentColor" d="M9.101 23.691v-7.98H6.627v-3.667h2.474v-1.58c0-4.085 1.848-5.978 5.858-5.978.401 0 .955.042 1.468.103a8.68 8.68 0 0 1 1.141.195v3.325a8.623 8.623 0 0 0-.653-.036 26.805 26.805 0 0 0-.733-.009c-.707 0-1.259.096-1.675.309a1.686 1.686 0 0 0-.679.622c-.258.42-.374.995-.374 1.752v1.297h3.919l-.386 2.103-.287 1.564h-3.246v8.245C19.396 23.238 24 18.179 24 12.044c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.628 3.874 10.35 9.101 11.647Z"/></svg></span>
+        <span class="contact__fb-text"><strong>Facebook</strong> <span>{% translate "Новини от завода и готови поръчки." %}</span></span>
+        <span class="contact__fb-cta">{% translate 'Последвайте ни във Facebook' %} <span aria-hidden="true">↗</span></span>
+      </a>
       <div class="contact__card" data-reveal>
-        <h2>Телефони</h2>
+        <h2>{% translate "Телефони" %}</h2>
         <ul>
           {% for phone in company.phones %}
             <li><span>{{ phone.label }}</span> <a href="tel:{{ phone.tel }}">{{ phone.display }}</a></li>
           {% endfor %}
-          <li><span>Факс</span> {{ company.fax }}</li>
+          <li><span>{% translate "Факс" %}</span> {{ company.fax }}</li>
         </ul>
       </div>
       <div class="contact__card" data-reveal>
-        <h2>Имейл и работно време</h2>
-        <p><a href="mailto:{{ company.email }}">{{ company.email }}</a></p>
-        <p>{{ company.hours }}</p>
+        <h2>{% translate "Имейл и работно време" %}</h2>
+        <ul class="contact__list--stack">
+          {% for email in company.emails %}
+            <li><span>{{ email.label }}</span> <a href="mailto:{{ email.address }}">{{ email.address }}</a></li>
+          {% endfor %}
+          <li><span>{% translate "Работно време" %}</span> {{ company.hours }}</li>
+        </ul>
       </div>
     </address>
 
     <div class="contact__forms" data-reveal>
-      <div class="tabs" role="tablist" aria-label="Вид запитване">
-        <button class="tab is-active" role="tab" id="tab-inquiry" aria-controls="panel-inquiry" aria-selected="true" type="button" data-tab>Поискайте оферта</button>
-        <button class="tab" role="tab" id="tab-message" aria-controls="panel-message" aria-selected="false" tabindex="-1" type="button" data-tab>Общ въпрос</button>
+      <div class="tabs" role="tablist" aria-label="{% translate "Вид запитване" %}">
+        <button class="tab is-active" role="tab" id="tab-inquiry" aria-controls="panel-inquiry" aria-selected="true" type="button" data-tab>{% translate "Поискайте оферта" %}</button>
+        <button class="tab" role="tab" id="tab-message" aria-controls="panel-message" aria-selected="false" tabindex="-1" type="button" data-tab>{% translate "Общ въпрос" %}</button>
       </div>
 
       <div class="tab-panel" role="tabpanel" id="panel-inquiry" aria-labelledby="tab-inquiry">
-        {% include 'partials/inquiry_form.html' with form=inquiry_form next=request.path %}
+        {% include 'partials/inquiry_form.html' with form=inquiry_form next=request.path hide_note=True %}
       </div>
 
       <div class="tab-panel" role="tabpanel" id="panel-message" aria-labelledby="tab-message" hidden>
@@ -49,29 +59,29 @@
             {% include 'partials/field.html' with field=contact_form.message wide=True %}
           </div>
           <div class="hp" aria-hidden="true">{{ contact_form.website }}</div>
-          <button class="btn btn--accent btn--block" type="submit" data-magnetic>Изпратете съобщение</button>
+          <button class="btn btn--accent btn--block" type="submit" data-magnetic>{% translate "Изпратете съобщение" %}</button>
           <p class="form__status" role="status" aria-live="polite" data-form-status></p>
         </form>
       </div>
 
-      <p class="form__note">С изпращането на формата се съгласявате да използваме данните ви само за отговор на запитването. Вижте <a class="link" href="{% url 'core:privacy' %}">политиката за поверителност</a>.</p>
+      <p class="form__note">{% translate "Използваме данните от формата само за да отговорим на запитването ви." %} <a class="link" href="{% url 'core:privacy' %}">{% translate "Как обработваме личните данни" %}</a></p>
     </div>
   </div>
 
   {# Click-to-load map: zero third-party requests (and cookies) until the visitor asks for it. #}
   <div class="container">
-    <figure class="map" data-map data-src="https://www.google.com/maps?q={{ company.map_query|urlencode }}&amp;hl=bg&amp;z=15&amp;output=embed" data-reveal>
+    <figure class="map" data-map data-src="https://www.google.com/maps?q={{ company.map_query|urlencode }}&amp;hl={{ LANGUAGE_CODE }}&amp;z=15&amp;output=embed" data-reveal>
       <div class="map__facade">
         <span class="map__pin" aria-hidden="true"></span>
         <figcaption>
           <strong>{{ company.legal_name }}</strong>
-          <span>{{ company.street }}, {{ company.postal_code }} гр. {{ company.city }}</span>
+          <span>{% blocktranslate with code=company.postal_code city=company.city street=company.street %}{{ street }}, {{ code }} гр. {{ city }}{% endblocktranslate %}</span>
         </figcaption>
         <div class="map__actions">
-          <button class="btn btn--accent btn--sm" type="button" data-map-load>Покажи картата</button>
-          <a class="btn btn--ghost btn--sm" href="https://www.google.com/maps/dir/?api=1&amp;destination={{ company.map_query|urlencode }}" target="_blank" rel="noopener">Упътване ↗</a>
+          <button class="btn btn--accent btn--sm" type="button" data-map-load>{% translate "Покажи картата" %}</button>
+          <a class="btn btn--ghost btn--sm" href="https://www.google.com/maps/dir/?api=1&amp;destination={{ company.map_query|urlencode }}" target="_blank" rel="noopener">{% translate "Упътване ↗" %}</a>
         </div>
-        <p class="map__note">Картата се зарежда от Google Maps след натискане.</p>
+        <p class="map__note">{% translate "Картата се зарежда от Google Maps след натискане." %}</p>
       </div>
     </figure>
   </div>

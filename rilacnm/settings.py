@@ -65,6 +65,8 @@ CSRF_TRUSTED_ORIGINS = env_list('DJANGO_CSRF_TRUSTED_ORIGINS')
 # Application definition
 
 INSTALLED_APPS = [
+    # Before the admin, so its translated-field tabs and fallbacks apply there too.
+    'modeltranslation',
     'django.contrib.admin',
     'django.contrib.auth',
     'django.contrib.contenttypes',
@@ -85,6 +87,8 @@ MIDDLEWARE = [
     'django.middleware.security.SecurityMiddleware',
     'django.middleware.gzip.GZipMiddleware',
     'django.contrib.sessions.middleware.SessionMiddleware',
+    # Language from the URL only: /en/... is English, everything else Bulgarian (no cookie, no redirect).
+    'django.middleware.locale.LocaleMiddleware',
     'django.middleware.common.CommonMiddleware',
     'django.middleware.csrf.CsrfViewMiddleware',
     'django.contrib.auth.middleware.AuthenticationMiddleware',
@@ -104,10 +108,13 @@ TEMPLATES = [
         'OPTIONS': {
             'context_processors': [
                 'django.template.context_processors.request',
+                'django.template.context_processors.i18n',
                 'django.contrib.auth.context_processors.auth',
                 'django.contrib.messages.context_processors.messages',
                 'core.context_processors.site',
             ],
+            # {% translate %} and friends in every template without {% load i18n %}.
+            'builtins': ['django.templatetags.i18n'],
         },
     },
 ]
@@ -169,6 +176,18 @@ AXES_CLIENT_IP_CALLABLE = 'core.utils.client_ip'
 
 LANGUAGE_CODE = 'bg'
 
+# Bulgarian lives at the site root, English under /en/ (see rilacnm/urls.py). Every page is
+# server-rendered in its language and links its twin with hreflang, so search engines index both.
+LANGUAGES = [
+    ('bg', 'Български'),
+    ('en', 'English'),
+]
+LOCALE_PATHS = [BASE_DIR / 'locale']
+
+# Database text (products, categories, projects, news) gets an `_en` twin per field.
+MODELTRANSLATION_DEFAULT_LANGUAGE = 'bg'
+MODELTRANSLATION_FALLBACK_LANGUAGES = ('bg',)
+
 TIME_ZONE = 'Europe/Sofia'
 
 USE_I18N = True
@@ -182,6 +201,14 @@ USE_TZ = True
 STATIC_URL = '/static/'
 STATICFILES_DIRS = [BASE_DIR / 'static']
 STATIC_ROOT = os.getenv('DJANGO_STATIC_ROOT', str(BASE_DIR / 'staticfiles'))
+# In production every CSS/JS/image file is served under a name that carries a hash of its content
+# (main.3f9c1a2b.css), written by collectstatic. A changed file gets a new address, so visitors
+# never keep an old stylesheet from their browser cache after an update.
+if not DEBUG:
+    STORAGES = {
+        'default': {'BACKEND': 'django.core.files.storage.FileSystemStorage'},
+        'staticfiles': {'BACKEND': 'django.contrib.staticfiles.storage.ManifestStaticFilesStorage'},
+    }
 
 MEDIA_URL = '/media/'
 MEDIA_ROOT = os.getenv('DJANGO_MEDIA_ROOT', str(BASE_DIR / 'media'))
@@ -232,7 +259,7 @@ SERVER_EMAIL = DEFAULT_FROM_EMAIL
 
 # Who receives an email for every inquiry and contact message (comma-separated).
 # Empty turns the notifications off; the submissions are still saved in the admin.
-CONTACT_NOTIFY_EMAILS = env_list('CONTACT_NOTIFY_EMAILS', 'cnm_rila@abv.bg')
+CONTACT_NOTIFY_EMAILS = env_list('CONTACT_NOTIFY_EMAILS', 'rila.cnm.office@gmail.com')
 
 # File-based so the contact-form throttle is shared by all server worker processes;
 # an in-memory cache would give every worker its own counter.
@@ -255,9 +282,9 @@ SESSION_COOKIE_AGE = 60 * 60 * 8  # admin sessions end after a working day
 # '{nonce}' becomes the per-request nonce (core.middleware.SecurityHeadersMiddleware).
 CONTENT_SECURITY_POLICY = {
     'default-src': ["'self'"],
-    'script-src': ["'self'", '{nonce}', 'https://cdn.jsdelivr.net'],
-    'style-src': ["'self'", "'unsafe-inline'", 'https://fonts.googleapis.com', 'https://cdn.jsdelivr.net'],
-    'font-src': ["'self'", 'https://fonts.gstatic.com'],
+    'script-src': ["'self'", '{nonce}'],
+    'style-src': ["'self'", "'unsafe-inline'"],
+    'font-src': ["'self'"],
     'img-src': ["'self'", 'data:'],
     'frame-src': ['https://www.google.com'],
     'connect-src': ["'self'"],

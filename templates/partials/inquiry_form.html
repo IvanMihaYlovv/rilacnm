@@ -15,7 +15,7 @@
         <svg class="dropzone__icon" viewBox="0 0 24 24" width="26" height="26" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M21.4 11.1 12.2 20.3a6 6 0 0 1-8.5-8.5l9.2-9.2a4 4 0 0 1 5.7 5.7l-9.2 9.2a2 2 0 0 1-2.8-2.8l8.5-8.5"/></svg>
         <span class="dropzone__title">{{ field.label }}</span>
         <span class="dropzone__hint" id="{{ field.id_for_label }}-hint">{{ field.help_text }}<br>{{ form.attachment_types }}</span>
-        <span class="dropzone__action">Изберете файлове</span>
+        <span class="dropzone__action">{% translate 'Изберете файлове' %}</span>
       </label>
       {{ field }}
       <ul class="dropzone__list" data-file-list aria-live="polite"></ul>
@@ -24,6 +24,7 @@
     {% endwith %}
   </div>
   <div class="hp" aria-hidden="true">{{ form.website }}</div>
-  <button class="btn btn--accent btn--block" type="submit" data-magnetic>Изпратете запитване</button>
+  <button class="btn btn--accent btn--block" type="submit" data-magnetic>{% translate 'Изпратете запитване' %}</button>
   <p class="form__status" role="status" aria-live="polite" data-form-status></p>
+  {% if not hide_note %}<p class="form__note form__note--inline">{% translate "Използваме данните от формата само за да отговорим на запитването ви." %} <a class="link" href="{% url 'core:privacy' %}">{% translate "Как обработваме личните данни" %}</a></p>{% endif %}
 </form>

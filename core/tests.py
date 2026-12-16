@@ -3,8 +3,9 @@ import re
 from decimal import Decimal
 
 from django.core.management import call_command
-from django.test import TestCase
+from django.test import SimpleTestCase, TestCase
 from django.urls import reverse
+from django.utils import translation
 
 from catalog.models import Category, Product
 from news.models import News
@@ -48,7 +49,12 @@ class SeededTestCase(TestCase):
         cls.product = Product.objects.select_related('category').first()
 
     def public_urls(self):
-        urls = ['/', '/za-nas/', '/uslugi/', '/vaprosi/', '/sertifikati/', '/poveritelnost/',
+        # Bulgarian addresses, whatever language an earlier request in this test left active.
+        with translation.override('bg'):
+            return self._public_urls()
+
+    def _public_urls(self):
+        urls = ['/', '/za-nas/', '/uslugi/', '/vaprosi/', '/sertifikati/', '/poveritelnost/', '/biskvitki/',
                 '/produkti/', '/proekti/evropeysko-finansirane/', '/proekti/realizirani/',
                 '/kontakti/', '/novini/']
         urls += [reverse('core:service', kwargs={'slug': s['slug']}) for s in SERVICES]
@@ -188,6 +194,11 @@ class CrawlerFilesTests(SeededTestCase):
         self.assertContains(response, 'Sitemap: ')
         self.assertContains(response, 'Disallow: /admin/')
 
+    def test_robots_blocks_the_form_endpoints_in_both_languages(self):
+        body = self.client.get('/robots.txt').content.decode()
+        for path in ('/zapitvane/', '/kontakt/', '/en/zapitvane/', '/en/kontakt/'):
+            self.assertIn(f'Disallow: {path}\n', body)
+
     def test_robots_does_not_block_public_pages(self):
         body = self.client.get('/robots.txt').content.decode()
         blocked = [line.split(': ')[1] for line in body.splitlines() if line.startswith('Disallow')]
@@ -254,3 +265,66 @@ class CertificateLinkTests(SeededTestCase):
         self.assertContains(page, '3592986')
         self.assertContains(page, 'SHM-24-000-010')
         self.assertContains(page, 'is-active')
+
+
+class SafeUploadNameTests(TestCase):
+    """Uploaded photos get plain Latin, content-hashed names (core.uploads)."""
+
+    def test_name_is_latin_lowercase_and_hashed(self):
+        from core.uploads import safe_filename
+        self.assertEqual(safe_filename('Снимка от ЦЕХА (1).JPEG', 'abcdef12'), 'snimka-ot-tseha-1-abcdef12.jpg')
+        self.assertEqual(safe_filename('!!!.jpg', '00000000'), 'file-00000000.jpg')
+        # an earlier hash suffix is replaced, not stacked
+        self.assertEqual(safe_filename('kapak-1234abcd.png', 'ffffffff'), 'kapak-ffffffff.png')
+
+    def test_same_content_same_name_new_content_new_name(self):
+        import io
+        from core.uploads import content_hash
+        a, b = io.BytesIO(b'photo one'), io.BytesIO(b'photo two')
+        self.assertEqual(content_hash(a), content_hash(io.BytesIO(b'photo one')))
+        self.assertNotEqual(content_hash(a), content_hash(b))
+        self.assertEqual(a.tell(), 0)   # rewound for the storage to save it
+
+    def test_product_image_upload_path(self):
+        from django.core.files.uploadedfile import SimpleUploadedFile
+        from catalog.models import ProductImage, product_image_path
+        cat = Category.objects.create(name='Тест категория')
+        product = Product.objects.create(name='Тест продукт', category=cat)
+        img = ProductImage(product=product, image=SimpleUploadedFile('Зелен Капак.JPG', b'data'))
+        path = product_image_path(img, 'Зелен Капак.JPG')
+        self.assertRegex(path, r'^products/test-produkt/zelen-kapak-[0-9a-f]{8}\.jpg$')
+
+
+class TemplateCommentTests(SimpleTestCase):
+    def test_no_template_comment_spans_lines(self):
+        """`{# … #}` only works on one line; a longer one is printed on the page as text."""
+        from pathlib import Path
+        from django.conf import settings
+        broken = [f'{path.relative_to(settings.BASE_DIR)}:{number}'
+                  for path in Path(settings.BASE_DIR, 'templates').rglob('*.html')
+                  for number, line in enumerate(path.read_text(encoding='utf-8').splitlines(), 1)
+                  if '{#' in line and '#}' not in line.split('{#', 1)[1]]
+        self.assertEqual(broken, [], 'use {% comment %} for comments over several lines')
+
+
+class ProductCertificateTests(TestCase):
+    def test_all_three_vostox_certificates_are_listed_in_both_languages(self):
+        self.addCleanup(translation.activate, 'bg')  # an /en/ request leaves English active for later tests
+        for url, words in (('/sertifikati/', ('плосък капак', 'метална кофа 110 л')),
+                           ('/en/sertifikati/', ('flat lid', '110 l metal bin'))):
+            page = self.client.get(url)
+            for number in ('C.VCB_MMXXI.019.0-01', 'C.VCB_MMXXI.019.0-02', 'C.VCB_MMXXI.019.0-03'):
+                self.assertContains(page, number)
+            for word in words:
+                self.assertContains(page, word)
+
+    def test_scans_offer_light_webp_copies_that_exist(self):
+        from django.contrib.staticfiles import finders
+        from core.content import COMPANY, PRODUCT_CERTIFICATES
+        page = self.client.get('/sertifikati/')
+        for cert in [*COMPANY['certifications'], *PRODUCT_CERTIFICATES]:
+            stem = cert['image'].rsplit('/', 1)[1].rsplit('.', 1)[0]
+            for sub in ('small', '480', '700'):
+                path = f'img/certificates/{sub}/{stem}.webp'
+                self.assertTrue(finders.find(path), path)
+                self.assertContains(page, path)

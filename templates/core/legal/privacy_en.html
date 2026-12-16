@@ -1,0 +1,56 @@
+    <p class="legal__updated">Last updated: {{ legal_updated|date:"j F Y" }}</p>
+
+    <h2>Data controller</h2>
+    <p>
+      {{ company.legal_name }}{% if company.eik %}, company ID {{ company.eik }}{% endif %}, {{ company.street }},
+      {{ company.postal_code }} {{ company.city }}, Bulgaria. Email: <a class="link" href="mailto:{{ company.email }}">{{ company.email }}</a>,
+      phone: <a class="link" href="tel:{{ company.phones.0.tel }}">{{ company.phones.0.display }}</a>.
+    </p>
+
+    <h2>What data we collect</h2>
+    <p>
+      When you send an enquiry or a message, we receive the name, email, phone number, company or
+      municipality, product, quantity, message text and any attached files that you fill in. To protect
+      the site from abuse we also record the IP address and browser type the form was sent from.
+    </p>
+    <p>
+      Browsing the site does not require any personal data. We use no visitor analytics and do not
+      track your behaviour on the site.
+    </p>
+
+    <h2>Why we use it and on what basis</h2>
+    <p>
+      We use the data only to answer your enquiry and prepare a quotation. The legal basis is taking
+      steps at your request before entering into a contract (Article 6(1)(b) GDPR) and our legitimate
+      interest in answering correspondence and protecting the site from abuse (Article 6(1)(f)).
+      We do not sell your data or use it for advertising.
+    </p>
+
+    <h2>Who has access to it</h2>
+    <p>
+      Enquiries are stored on the website's server and forwarded by email to the staff who handle them.
+      The providers who run the website and our mailboxes also have access, only as far as needed to
+      operate these services. We do not pass your data to anyone else unless the law requires it.
+    </p>
+
+    <h2>How long we keep it</h2>
+    <p>
+      We keep the data for as long as needed to handle the enquiry and meet our legal obligations
+      (for example accounting records if we enter into a contract), and then delete it.
+    </p>
+
+    <h2>Cookies and third-party services</h2>
+    <p>
+      The site uses only strictly necessary cookies, and no advertising or analytics cookies. Fonts and
+      scripts are served from our own server, with no third-party providers. The Google Maps map loads
+      only after you press “Show the map”, and Facebook only if you follow the link to our page there.
+      See the <a class="link" href="{% url 'core:cookies' %}">cookie policy</a> for details.
+    </p>
+
+    <h2>Your rights</h2>
+    <p>
+      You have the right to access, correct and erase your data, to restrict its processing, to object
+      and to data portability. To exercise these rights, write to the email address above. You also have
+      the right to lodge a complaint with the Bulgarian Commission for Personal Data Protection
+      (<a class="link" href="https://www.cpdp.bg/en/" target="_blank" rel="noopener">cpdp.bg</a>).
+    </p>

@@ -6,6 +6,7 @@ from xml.sax.saxutils import escape
 
 from django.conf import settings
 from django.contrib.staticfiles import finders
+from django.utils.translation import gettext as _
 from reportlab.lib import colors
 from reportlab.lib.pagesizes import A4
 from reportlab.lib.styles import ParagraphStyle
@@ -104,13 +105,13 @@ def _page_frame(product):
                              preserveAspectRatio=True, mask='auto')
         canvas.setFillColor(TEXT)
         canvas.setFont(BOLD, 10)
-        canvas.drawString(MARGIN + 15 * mm, top - 4.5 * mm, COMPANY['legal_name'])
+        canvas.drawString(MARGIN + 15 * mm, top - 4.5 * mm, str(COMPANY['legal_name']))
         canvas.setFont(BODY, 8)
         canvas.setFillColor(MUTED)
-        canvas.drawString(MARGIN + 15 * mm, top - 9 * mm, COMPANY['tagline'])
+        canvas.drawString(MARGIN + 15 * mm, top - 9 * mm, str(COMPANY['tagline']))
         canvas.setFont(BOLD, 8)
         canvas.setFillColor(EMERALD_LIT)
-        canvas.drawRightString(PAGE_W - MARGIN, top - 4.5 * mm, 'ТЕХНИЧЕСКА СПЕЦИФИКАЦИЯ')
+        canvas.drawRightString(PAGE_W - MARGIN, top - 4.5 * mm, _('ТЕХНИЧЕСКА СПЕЦИФИКАЦИЯ'))
         canvas.setFont(BODY, 8)
         canvas.setFillColor(MUTED)
         canvas.drawRightString(PAGE_W - MARGIN, top - 9 * mm, product.name[:70])
@@ -126,8 +127,8 @@ def _page_frame(product):
         canvas.setFillColor(MUTED)
         canvas.drawString(MARGIN, 12.5 * mm, f'{address} · {phones} · {COMPANY["email"]}')
         canvas.drawString(MARGIN, 8.5 * mm, f'{site}{product.get_absolute_url()}')
-        canvas.drawRightString(PAGE_W - MARGIN, 12.5 * mm, f'стр. {doc.page}')
-        canvas.drawRightString(PAGE_W - MARGIN, 8.5 * mm, f'Издадена {date.today():%d.%m.%Y} г.')
+        canvas.drawRightString(PAGE_W - MARGIN, 12.5 * mm, _('стр. %(page)s') % {'page': doc.page})
+        canvas.drawRightString(PAGE_W - MARGIN, 8.5 * mm, _('Издадена %(date)s г.') % {'date': f'{date.today():%d.%m.%Y}'})
         canvas.restoreState()
 
     return draw
@@ -155,7 +156,7 @@ def _color_table(product, st):
             ('BACKGROUND', (0, 0), (-1, -1), colors.HexColor(c['hex']) if c['hex'] else MIST),
             ('BOX', (0, 0), (-1, -1), .5, LINE),
         ]))
-        label = escape(c['name']) + (f' — {escape(c["note"])}' if c['note'] else '')
+        label = escape(c['label']) + (f' — {escape(c["note"])}' if c['note'] else '')
         rows.append([swatch, Paragraph(label, st['body'])])
     table = Table(rows, colWidths=[10 * mm, CONTENT_W - 10 * mm])
     table.setStyle(TableStyle([
@@ -179,8 +180,8 @@ def render_spec_sheet(product, images):
     doc = SimpleDocTemplate(
         buf, pagesize=A4, leftMargin=MARGIN, rightMargin=MARGIN,
         topMargin=34 * mm, bottomMargin=24 * mm,
-        title=f'{product.name} — техническа спецификация',
-        author=COMPANY['legal_name'], subject=product.category.name,
+        title=_('%(name)s — техническа спецификация') % {'name': product.name},
+        author=str(COMPANY['legal_name']), subject=product.category.name,
     )
 
     story = [
@@ -194,7 +195,7 @@ def render_spec_sheet(product, images):
     pictures = []
     photo = _file_path(images[0].image) if images else None
     drawing = _file_path(product.drawing)
-    boxes = [(photo, 'Снимка'), (drawing, 'Чертеж с размери')]
+    boxes = [(photo, _('Снимка')), (drawing, _('Чертеж с размери'))]
     boxes = [(path, caption) for path, caption in boxes if path]
     if boxes:
         box_w = (CONTENT_W - 6 * mm) / len(boxes) if len(boxes) > 1 else CONTENT_W * .7
@@ -226,24 +227,24 @@ def render_spec_sheet(product, images):
         story += [strip, Spacer(1, 4 * mm)]
 
     if product.specifications:
-        story += [_p('Технически данни', st['h2']), _spec_table(product, st)]
+        story += [_p(_('Технически данни'), st['h2']), _spec_table(product, st)]
 
     if product.color_list or product.color_on_request:
-        block = [_p('Цветове', st['h2'])]
+        block = [_p(_('Цветове'), st['h2'])]
         if product.color_list:
             block.append(_color_table(product, st))
         if product.color_on_request:
-            block.append(_p('Друг цвят — по избор на клиента.', st['body']))
+            block.append(_p(_('Друг цвят — по избор на клиента.'), st['body']))
         story.append(KeepTogether(block))
 
-    for heading, items in (('Стандарти и документи', product.standards_list),
-                           ('Опции', product.options_list)):
+    for heading, items in ((_('Стандарти и документи'), product.standards_list),
+                           (_('Опции'), product.options_list)):
         items = [i for i in items if i.strip()]
         if items:
             story.append(KeepTogether([_p(heading, st['h2']), *_bullets(items, st)]))
 
     if product.description:
-        story.append(_p('За продукта', st['h2']))
+        story.append(_p(_('За продукта'), st['h2']))
         for para in product.description.split('\n\n'):
             if para.strip():
                 story += [_p(para.strip(), st['body']), Spacer(1, 2 * mm)]
@@ -251,7 +252,7 @@ def render_spec_sheet(product, images):
     story += [
         Spacer(1, 6 * mm),
         Paragraph(
-            'За оферта, други размери или цвят: '
+            escape(_('За оферта, други размери или цвят:')) + ' '
             f'<b>{escape(COMPANY["phones"][0]["display"])}</b> · <b>{escape(COMPANY["email"])}</b>',
             st['body']),
     ]

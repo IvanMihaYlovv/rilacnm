@@ -24,10 +24,10 @@
     {% endif %}
     <div class="card__actions">
       <a class="card__cta" href="{{ product.get_absolute_url }}">
-        Характеристики
+        {% translate 'Характеристики' %}
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
       </a>
-      <a class="card__link" href="{{ product.get_absolute_url }}#zapitvane">Запитване</a>
+      <a class="card__link" href="{{ product.get_absolute_url }}#zapitvane">{% translate 'Запитване' %}</a>
     </div>
   </div>
 </article>

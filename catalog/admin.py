@@ -1,15 +1,16 @@
 from django.contrib import admin
 from django.db.models import Count
+from modeltranslation.admin import TranslationAdmin, TranslationTabularInline
 
 from .models import Category, Product, ProductImage
 
 
 @admin.register(Category)
-class CategoryAdmin(admin.ModelAdmin):
+class CategoryAdmin(TranslationAdmin):
     list_display = ['name', 'product_count', 'order', 'is_active']
     list_editable = ['order', 'is_active']
     search_fields = ['name']
-    fields = ['name', 'slug', 'description', 'body', 'meta_description', 'order', 'is_active']
+    fields = ['name', 'slug', 'description', 'note', 'body', 'meta_description', 'order', 'is_active']
 
     def get_queryset(self, request):
         return super().get_queryset(request).annotate(_product_count=Count('products'))
@@ -19,14 +20,14 @@ class CategoryAdmin(admin.ModelAdmin):
         return obj._product_count
 
 
-class ProductImageInline(admin.TabularInline):
+class ProductImageInline(TranslationTabularInline):
     model = ProductImage
     extra = 1
     fields = ['image', 'alt_text', 'color', 'variant', 'is_primary', 'order']
 
 
 @admin.register(Product)
-class ProductAdmin(admin.ModelAdmin):
+class ProductAdmin(TranslationAdmin):
     list_display = ['name', 'category', 'highlight', 'order', 'is_featured', 'is_active']
     list_editable = ['order', 'is_featured', 'is_active']
     list_filter = ['category', 'is_active', 'is_featured']

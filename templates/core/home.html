@@ -20,26 +20,24 @@
   </div>
 
   <div class="container hero__content">
-    <p class="eyebrow" data-hero-fade>Завод за метални изделия · гр. Рила · от {{ company.founded }}&nbsp;г.</p>
+    <p class="eyebrow" data-hero-fade>{% blocktranslate with year=company.founded %}Завод за метални изделия · гр. Рила · от {{ year }}&nbsp;г.{% endblocktranslate %}</p>
     <h1 class="hero__title" id="hero-title">
-      <span class="hero__line"><span>Метални контейнери</span></span>
-      <span class="hero__line"><span>и конструкции,</span></span>
-      <span class="hero__line hero__line--accent"><span>направени да издържат.</span></span>
+      <span class="hero__line"><span>{% translate "Метални контейнери" %}</span></span>
+      <span class="hero__line"><span>{% translate "и конструкции," %}</span></span>
+      <span class="hero__line hero__line--accent"><span>{% translate "направени да издържат." %}</span></span>
     </h1>
-    <p class="hero__audience" data-hero-fade>За общини, строителни обекти, фирми и домове</p>
+    <p class="hero__audience" data-hero-fade>{% translate "За общини, строителни обекти, фирми и домове" %}</p>
     <p class="hero__lead" data-hero-fade>
-      Повече от половин век в подножието на Рила произвеждаме контейнери за отпадъци,
-      парково обзавеждане и метални конструкции по ваш проект. Собствен цех,
-      сертифицирано качество и срокове, на които можете да разчитате.
+      {% translate "Повече от половин век в подножието на Рила произвеждаме контейнери за отпадъци, парково обзавеждане и метални конструкции по ваш проект. Собствен цех, сертифицирано качество и срокове, на които можете да разчитате." %}
     </p>
     <div class="hero__actions" data-hero-fade>
-      <a class="btn btn--accent" href="{{ contact_url }}#formulyar" data-inquire="" data-magnetic>Поискайте оферта</a>
-      <a class="btn btn--ghost" href="{{ catalog_url }}" data-magnetic>Разгледайте продуктите</a>
-      <a class="btn btn--ghost" href="{% url 'core:services' %}" data-magnetic>Разгледайте услугите</a>
+      <a class="btn btn--accent" href="{{ contact_url }}#formulyar" data-inquire="" data-magnetic>{% translate "Поискайте оферта" %}</a>
+      <a class="btn btn--ghost" href="{{ catalog_url }}" data-magnetic>{% translate "Разгледайте продуктите" %}</a>
+      <a class="btn btn--ghost" href="{% url 'core:services' %}" data-magnetic>{% translate "Разгледайте услугите" %}</a>
     </div>
 
     <img class="hero__art" data-hero-fade src="{% static 'img/hero-products.webp' %}" width="1600" height="1006"
-         alt="Продукти на РИЛА-СНМ: стоманен контейнер и две паркови кошчета със стикер „РИЛА-СНМ 1971“" fetchpriority="high">
+         alt="{% translate "Продукти на РИЛА-СНМ: стоманен контейнер и две паркови кошчета със стикер „РИЛА-СНМ 1971“" %}" fetchpriority="high">
 
     <dl class="stats">
       {% for stat in stats %}
@@ -51,7 +49,7 @@
     </dl>
   </div>
 
-  <a class="hero__scroll" href="{% if products %}#produkti{% else %}#kategorii{% endif %}" aria-label="Превъртете надолу"><span></span></a>
+  <a class="hero__scroll" href="{% if products %}#produkti{% else %}#kategorii{% endif %}" aria-label="{% translate "Превъртете надолу" %}"><span></span></a>
 </section>
 
 {# ───────────────────────── MARQUEE ───────────────────────── #}
@@ -59,9 +57,9 @@
   <div class="marquee__track" data-marquee>
     {% for _ in "12" %}
       <ul class="marquee__group">
-        <li>Контейнери „Бобър“</li><li>Контейнери „Ракла“</li><li>Метални кофи</li>
-        <li>Паркови кошчета</li><li>Разделно събиране</li><li>Метални конструкции</li>
-        <li>Прахово боядисване</li><li>Плазмено рязане</li>
+        <li>{% translate "Контейнери „Бобър“" %}</li><li>{% translate "Контейнери „Ракла“" %}</li><li>{% translate "Метални кофи" %}</li>
+        <li>{% translate "Паркови кошчета" %}</li><li>{% translate "Разделно събиране" %}</li><li>{% translate "Метални конструкции" %}</li>
+        <li>{% translate "Прахово боядисване" %}</li><li>{% translate "Плазмено рязане" %}</li>
       </ul>
     {% endfor %}
   </div>
@@ -73,22 +71,22 @@
   <div class="container">
     <header class="section__head">
       <div>
-        <p class="eyebrow" data-reveal>Продукти</p>
-        <h2 class="section__title" id="products-title" data-reveal>Метални изделия за града, дома и строежа</h2>
+        <p class="eyebrow" data-reveal>{% translate "Продукти" %}</p>
+        <h2 class="section__title" id="products-title" data-reveal>{% translate "Метални изделия за града, дома и строежа" %}</h2>
       </div>
       <div class="slider-nav" data-reveal>
-        <button class="slider-nav__btn" type="button" data-slider-prev aria-label="Предишен продукт">
+        <button class="slider-nav__btn" type="button" data-slider-prev aria-label="{% translate "Предишен продукт" %}">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
         </button>
-        <button class="slider-nav__btn" type="button" data-slider-next aria-label="Следващ продукт">
+        <button class="slider-nav__btn" type="button" data-slider-next aria-label="{% translate "Следващ продукт" %}">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
         </button>
       </div>
     </header>
 
     {% if slider_categories|length > 1 %}
-      <div class="chips" role="group" aria-label="Филтър по категория" data-reveal>
-        <button class="chip is-active" type="button" data-filter="all" aria-pressed="true">Всички</button>
+      <div class="chips" role="group" aria-label="{% translate "Филтър по категория" %}" data-reveal>
+        <button class="chip is-active" type="button" data-filter="all" aria-pressed="true">{% translate "Всички" %}</button>
         {% for category in slider_categories %}
           <button class="chip" type="button" data-filter="{{ category.slug }}" aria-pressed="false">{{ category.name }}</button>
         {% endfor %}
@@ -115,17 +113,17 @@
 <section class="section section--flush" id="kategorii" aria-labelledby="categories-title">
   <div class="container">
     <header class="section__head section__head--stack">
-      <p class="eyebrow" data-reveal>Каталог</p>
-      <h2 class="section__title" id="categories-title" data-reveal>Какво произвеждаме</h2>
+      <p class="eyebrow" data-reveal>{% translate "Каталог" %}</p>
+      <h2 class="section__title" id="categories-title" data-reveal>{% translate "Какво произвеждаме" %}</h2>
     </header>
     <ul class="tiles tiles--catalog">
       {% for category in category_cards %}
         <li data-reveal>
           <a class="tile" href="{{ category.get_absolute_url }}">
-            <span class="tile__count">{{ category.product_count }} {% if category.product_count == 1 %}продукт{% else %}продукта{% endif %}</span>
+            <span class="tile__count">{% blocktranslate count n=category.product_count %}{{ n }} продукт{% plural %}{{ n }} продукта{% endblocktranslate %}</span>
             <h3 class="tile__title">{{ category.name }}</h3>
             <p class="tile__text">{{ category.description }}</p>
-            <span class="card__cta">Разгледайте <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+            <span class="card__cta">{% translate "Разгледайте" %} <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
           </a>
         </li>
       {% endfor %}
@@ -133,12 +131,12 @@
       <li data-reveal>
         <a class="tile tile--custom" href="{% if custom_project_count %}{% url 'projects:realized' %}?vid=po-porachka{% else %}{% url 'projects:realized' %}#po-porachka{% endif %}">
           <span class="tile__top">
-            {% if custom_project_count %}<span class="tile__count">{{ custom_project_count }} {% if custom_project_count == 1 %}проект{% else %}проекта{% endif %}</span>{% endif %}
-            <span class="tile__badge">По поръчка</span>
+            {% if custom_project_count %}<span class="tile__count">{% blocktranslate count n=custom_project_count %}{{ n }} проект{% plural %}{{ n }} проекта{% endblocktranslate %}</span>{% endif %}
+            <span class="tile__badge">{% translate "По поръчка" %}</span>
           </span>
-          <h3 class="tile__title">Примери за индивидуални проекти</h3>
-          <p class="tile__text">Изделия и конструкции по ваш чертеж, скица или идея — от единични бройки до серии.</p>
-          <span class="card__cta">Разгледайте <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+          <h3 class="tile__title">{% translate "Примери за индивидуални проекти" %}</h3>
+          <p class="tile__text">{% translate "Изделия и конструкции по ваш чертеж, скица или идея — от единични бройки до серии." %}</p>
+          <span class="card__cta">{% translate "Разгледайте" %} <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
         </a>
       </li>
     </ul>
@@ -149,16 +147,14 @@
 <section class="section about" aria-labelledby="about-title">
   <div class="container about__grid">
     <div class="about__intro">
-      <p class="eyebrow" data-reveal>За нас</p>
-      <h2 class="section__title" id="about-title" data-reveal>Повече от 50 години занаят. Същата грижа за всеки детайл.</h2>
+      <p class="eyebrow" data-reveal>{% translate "За нас" %}</p>
+      <h2 class="section__title" id="about-title" data-reveal>{% translate "Повече от 50 години занаят. Същата грижа за всеки детайл." %}</h2>
     </div>
     <div class="about__side">
       <p class="about__statement" data-split-words>
-        Започнахме през 1971&nbsp;г. като завод „Рила-ЗСНМ“, част от металургичния комбинат
-        „Кремиковци“. Днес сме семейно предприятие, но сме на същото място — в подножието
-        на Рила, по пътя към Рилския манастир.
+        {% translate "Започнахме през 1971&nbsp;г. като завод „Рила-ЗСНМ“, част от металургичния комбинат „Кремиковци“. Днес сме семейно предприятие, но сме на същото място — в подножието на Рила, по пътя към Рилския манастир." %}
       </p>
-      <p class="about__more" data-reveal><a class="btn btn--accent" href="{% url 'core:about' %}">Научете повече за нас</a></p>
+      <p class="about__more" data-reveal><a class="btn btn--accent" href="{% url 'core:about' %}">{% translate "Научете повече за нас" %}</a></p>
     </div>
   </div>
 </section>
@@ -167,11 +163,11 @@
 <section class="section services" aria-labelledby="services-title" data-services>
   <div class="services__pin" data-services-pin>
     <div class="container services__head">
-      <p class="eyebrow" data-reveal>Услуги</p>
-      <h2 class="section__title" id="services-title" data-reveal>Какво правим в цеха</h2>
+      <p class="eyebrow" data-reveal>{% translate "Услуги" %}</p>
+      <h2 class="section__title" id="services-title" data-reveal>{% translate "Какво правим в цеха" %}</h2>
       <p class="section__lead" data-reveal>
-        Цехът ни работи и на ишлеме — от рулона ламарина до боядисаното изделие.
-        <a class="link" href="{% url 'core:services' %}">Вижте всички услуги</a>.
+        {% translate "Цехът ни работи и на ишлеме — от рулона ламарина до боядисаното изделие." %}
+        <a class="link" href="{% url 'core:services' %}">{% translate "Вижте всички услуги" %}</a>.
       </p>
     </div>
     <ol class="services__track" data-services-track>
@@ -191,25 +187,26 @@
 <section class="section" aria-labelledby="projects-title">
   <div class="container">
     <header class="section__head section__head--stack">
-      <p class="eyebrow" data-reveal>Проекти</p>
-      <h2 class="section__title" id="projects-title" data-reveal>Инвестираме в цеха, за да работим по-добре за вас</h2>
+      <p class="eyebrow" data-reveal>{% translate "Проекти" %}</p>
+      <h2 class="section__title" id="projects-title" data-reveal>{% translate "Инвестираме в цеха, за да работим по-добре за вас" %}</h2>
     </header>
     <ul class="tiles tiles--two">
       <li data-reveal>
         <a class="tile" href="{% url 'projects:eu' %}">
-          <h3 class="tile__title">Проекти с Европейско финансиране</h3>
-          <p class="tile__text">Как обновихме машинния парк и увеличихме капацитета си с подкрепата на европейските програми.</p>
-          <span class="card__cta">Вижте проектите <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+          <h3 class="tile__title">{% translate "Проекти с Европейско финансиране" %}</h3>
+          <p class="tile__text">{% translate "Как обновихме машинния парк и увеличихме капацитета си с подкрепата на европейските програми." %}</p>
+          <span class="card__cta">{% translate "Вижте проектите" %} <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
         </a>
       </li>
       <li data-reveal>
         <a class="tile" href="{% url 'projects:realized' %}">
-          <h3 class="tile__title">Реализирани Проекти</h3>
-          <p class="tile__text">Метални конструкции и изделия, произведени в завода за общини и фирми.</p>
-          <span class="card__cta">Вижте проектите <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+          <h3 class="tile__title">{% translate "Реализирани Проекти" %}</h3>
+          <p class="tile__text">{% translate "Метални конструкции и изделия, произведени в завода за общини и фирми." %}</p>
+          <span class="card__cta">{% translate "Вижте проектите" %} <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
         </a>
       </li>
     </ul>
+    {% include 'partials/fb_strip.html' with extra_class='fb-strip--after' %}
   </div>
 </section>
 
@@ -218,17 +215,17 @@
   <div class="container">
     <header class="section__head">
       <div>
-        <p class="eyebrow" data-reveal>Качество</p>
-        <h2 class="section__title" id="certstrip-title" data-reveal>Сертифицирани по ISO</h2>
+        <p class="eyebrow" data-reveal>{% translate "Качество" %}</p>
+        <h2 class="section__title" id="certstrip-title" data-reveal>{% translate "Сертифицирани по ISO" %}</h2>
       </div>
-      <a class="btn btn--ghost btn--sm" href="{% url 'core:certificates' %}" data-reveal>Всички сертификати</a>
+      <a class="btn btn--ghost btn--sm" href="{% url 'core:certificates' %}" data-reveal>{% translate "Всички сертификати" %}</a>
     </header>
     <ul class="certstrip__list">
       {% for cert in company.certifications %}
         <li data-reveal>
           <a class="certstrip__item" href="{% url 'core:certificates' %}#{{ cert.name|slugify }}">
-            <img src="{% static cert.image %}" alt="" loading="lazy" decoding="async" width="120" height="170">
-            <span><strong>{{ cert.edition }}</strong>{{ cert.title }}{% if cert.first_issued %}<small>Валиден до {{ cert.valid|slice:'-10:' }}</small>{% endif %}</span>
+            <img src="{% static cert.thumb %}" alt="" loading="lazy" decoding="async" width="120" height="170">
+            <span><strong>{{ cert.edition }}</strong>{{ cert.title }}{% if cert.first_issued %}<small>{% blocktranslate with date=cert.valid|slice:'-10:' %}Валиден до {{ date }}{% endblocktranslate %}</small>{% endif %}</span>
           </a>
         </li>
       {% endfor %}
@@ -241,16 +238,16 @@
 <section class="section how-to" aria-labelledby="how-to-title">
   <div class="container split">
     <div>
-      <p class="eyebrow" data-reveal>Поръчка</p>
-      <h2 class="section__title" id="how-to-title" data-reveal>Как се поръчва</h2>
-      <p class="section__lead" data-reveal>Четири стъпки от запитването до готовото изделие.</p>
-      <p class="split__more" data-reveal><a class="btn btn--accent" href="{{ contact_url }}#formulyar" data-inquire="">Поискайте оферта</a></p>
+      <p class="eyebrow" data-reveal>{% translate "Поръчка" %}</p>
+      <h2 class="section__title" id="how-to-title" data-reveal>{% translate "Как се поръчва" %}</h2>
+      <p class="section__lead" data-reveal>{% translate "Четири стъпки от запитването до готовото изделие." %}</p>
+      <p class="split__more" data-reveal><a class="btn btn--accent" href="{{ contact_url }}#formulyar" data-inquire="">{% translate "Поискайте оферта" %}</a></p>
     </div>
     <ol class="steps" data-reveal>
-      <li class="steps__item"><h3 class="steps__title">Запитване</h3><p>Изпратете ни чертеж, скица или описание на това, което търсите.</p></li>
-      <li class="steps__item"><h3 class="steps__title">Оферта с цена и срок</h3><p>Връщаме ви оферта с цена и срок за изпълнение.</p></li>
-      <li class="steps__item"><h3 class="steps__title">Производство</h3><p>Изработваме поръчката в собствения си цех.</p></li>
-      <li class="steps__item"><h3 class="steps__title">Доставка</h3><p>Уговаряме заедно как изделието да стигне до вас.</p></li>
+      <li class="steps__item"><h3 class="steps__title">{% translate "Запитване" %}</h3><p>{% translate "Изпратете ни чертеж, скица или описание на това, което търсите." %}</p></li>
+      <li class="steps__item"><h3 class="steps__title">{% translate "Оферта с цена и срок" %}</h3><p>{% translate "Връщаме ви оферта с цена и срок за изпълнение." %}</p></li>
+      <li class="steps__item"><h3 class="steps__title">{% translate "Производство" %}</h3><p>{% translate "Изработваме поръчката в собствения си цех." %}</p></li>
+      <li class="steps__item"><h3 class="steps__title">{% translate "Доставка" %}</h3><p>{% translate "Уговаряме заедно как изделието да стигне до вас." %}</p></li>
     </ol>
   </div>
 </section>
@@ -261,10 +258,10 @@
   <div class="container">
     <header class="section__head">
       <div>
-        <p class="eyebrow" data-reveal>Новини</p>
-        <h2 class="section__title" id="news-title" data-reveal>Какво ново при нас</h2>
+        <p class="eyebrow" data-reveal>{% translate "Новини" %}</p>
+        <h2 class="section__title" id="news-title" data-reveal>{% translate "Какво ново при нас" %}</h2>
       </div>
-      <a class="btn btn--ghost btn--sm" href="{% url 'news:list' %}" data-reveal>Всички новини</a>
+      <a class="btn btn--ghost btn--sm" href="{% url 'news:list' %}" data-reveal>{% translate "Всички новини" %}</a>
     </header>
     <div class="news__grid">
       {% for item in news %}{% include 'partials/news_card.html' with heading='h3' %}{% endfor %}

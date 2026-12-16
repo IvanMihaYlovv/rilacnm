@@ -1,29 +1,29 @@
 {% extends 'base.html' %}
-{% load static %}
+{% load static site_tags %}
 
 {% block content %}
 {% include 'partials/page_hero.html' %}
 
 <section class="section section--flush" aria-labelledby="certificates-title">
   <div class="container">
-    <h2 class="visually-hidden" id="certificates-title">Сертификати за система за управление</h2>
+    <h2 class="visually-hidden" id="certificates-title">{% translate "Сертификати за система за управление" %}</h2>
     <ul class="certs">
       {% for cert in company.certifications %}
         <li data-reveal>
           <article class="cert" id="{{ cert.name|slugify }}">
-            <a class="cert__scan" href="{% static cert.image %}" target="_blank" rel="noopener" aria-label="Отвори сертификат {{ cert.edition }} в пълен размер">
-              <img src="{% static cert.image %}" alt="Сертификат {{ cert.edition }} на РИЛА-СНМ ЕООД" loading="lazy" decoding="async" width="859" height="1280">
+            <a class="cert__scan" href="{% static cert.image %}" target="_blank" rel="noopener" aria-label="{% blocktranslate with edition=cert.edition %}Отвори сертификат {{ edition }} в пълен размер{% endblocktranslate %}">
+              <img src="{% static cert.image %}" srcset="{% scan_srcset cert %}" sizes="(min-width: 1100px) 400px, (min-width: 900px) 30vw, (min-width: 600px) 45vw, 90vw" alt="{% blocktranslate with edition=cert.edition name=company.legal_name %}Сертификат {{ edition }} на {{ name }}{% endblocktranslate %}" loading="lazy" decoding="async" width="{{ cert.width }}" height="{{ cert.height }}">
             </a>
             <div class="cert__body">
               <span class="tile__count">{{ cert.edition }}</span>
               <h3 class="tile__title">{{ cert.title }}</h3>
               <p class="tile__text">{{ cert.text }}</p>
               <dl class="cert__meta">
-                <div><dt>Сертификат №</dt><dd>{{ cert.number }}</dd></div>
-                <div><dt>Издаден от</dt><dd>{{ cert.issuer }}</dd></div>
-                <div><dt>Валидност</dt><dd>{{ cert.valid }}</dd></div>
-                {% if cert.first_issued %}<div><dt>Първи сертификат</dt><dd>{{ cert.first_issued }}</dd></div>{% endif %}
-                {% if cert.scope %}<div><dt>Обхват</dt><dd>{{ cert.scope }}</dd></div>{% endif %}
+                <div><dt>{% translate "Сертификат №" %}</dt><dd>{{ cert.number }}</dd></div>
+                <div><dt>{% translate "Издаден от" %}</dt><dd>{{ cert.issuer }}</dd></div>
+                <div><dt>{% translate "Валидност" %}</dt><dd>{{ cert.valid }}</dd></div>
+                {% if cert.first_issued %}<div><dt>{% translate "Първи сертификат" %}</dt><dd>{{ cert.first_issued }}</dd></div>{% endif %}
+                {% if cert.scope %}<div><dt>{% translate "Обхват" %}</dt><dd>{{ cert.scope }}</dd></div>{% endif %}
               </dl>
             </div>
           </article>
@@ -35,23 +35,23 @@
 
 <section class="section" aria-labelledby="product-certificates-title">
   <div class="container">
-    <p class="eyebrow" data-reveal>Продукти</p>
-    <h2 class="section__title" id="product-certificates-title" data-reveal>Сертификати за съответствие на продуктите</h2>
-    <ul class="certs certs--two">
+    <p class="eyebrow" data-reveal>{% translate "Продукти" %}</p>
+    <h2 class="section__title" id="product-certificates-title" data-reveal>{% translate "Сертификати за съответствие на продуктите" %}</h2>
+    <ul class="certs certs--four">
       {% for cert in product_certificates %}
         <li data-reveal>
           <article class="cert">
-            <a class="cert__scan" href="{% static cert.image %}" target="_blank" rel="noopener" aria-label="Отвори „{{ cert.title }}“ в пълен размер">
-              <img src="{% static cert.image %}" alt="{{ cert.title }}" loading="lazy" decoding="async" width="1000" height="1320">
+            <a class="cert__scan" href="{% static cert.image %}" target="_blank" rel="noopener" aria-label="{% blocktranslate with title=cert.title %}Отвори „{{ title }}“ в пълен размер{% endblocktranslate %}">
+              <img src="{% static cert.image %}" srcset="{% scan_srcset cert %}" sizes="(min-width: 1100px) 300px, (min-width: 600px) 45vw, 90vw" alt="{{ cert.title }}" loading="lazy" decoding="async" width="{{ cert.width }}" height="{{ cert.height }}">
             </a>
             <div class="cert__body">
               <h3 class="tile__title">{{ cert.title }}</h3>
               <p class="tile__text">{{ cert.subject }}</p>
               <dl class="cert__meta">
-                <div><dt>Стандарти</dt><dd>{{ cert.standard }}</dd></div>
-                <div><dt>Сертификат №</dt><dd>{{ cert.number }}</dd></div>
-                <div><dt>Издаден от</dt><dd>{{ cert.issuer }}</dd></div>
-                <div><dt>Валидност</dt><dd>{{ cert.valid }}</dd></div>
+                <div><dt>{% translate "Стандарти" %}</dt><dd>{{ cert.standard }}</dd></div>
+                <div><dt>{% translate "Сертификат №" %}</dt><dd>{{ cert.number }}</dd></div>
+                <div><dt>{% translate "Издаден от" %}</dt><dd>{{ cert.issuer }}</dd></div>
+                <div><dt>{% translate "Валидност" %}</dt><dd>{{ cert.valid }}</dd></div>
               </dl>
             </div>
           </article>
@@ -63,22 +63,22 @@
 
 <section class="section about" aria-labelledby="policy-title">
   <div class="container legal">
-    <p class="eyebrow" data-reveal>Политика</p>
-    <h2 class="section__title" id="policy-title" data-reveal>Политика по качество, околна среда, здраве и безопасност при работа</h2>
+    <p class="eyebrow" data-reveal>{% translate "Политика" %}</p>
+    <h2 class="section__title" id="policy-title" data-reveal>{% translate "Политика по качество, околна среда, здраве и безопасност при работа" %}</h2>
     <div class="prose" data-reveal>
       {% for paragraph in policy.intro %}<p>{{ paragraph }}</p>{% endfor %}
       <p>{{ policy.aim }}</p>
-      <h3>Основни принципи</h3>
+      <h3>{% translate "Основни принципи" %}</h3>
       <ul class="checklist">
         {% for item in policy.principles %}<li>{{ item }}</li>{% endfor %}
       </ul>
-      <h3>Стратегия на ръководството</h3>
+      <h3>{% translate "Стратегия на ръководството" %}</h3>
       <p>{{ policy.strategy_intro }}</p>
       <ul class="checklist">
         {% for item in policy.strategy %}<li>{{ item }}</li>{% endfor %}
       </ul>
       <p>{{ policy.closing }}</p>
-      <h3>Декларираме</h3>
+      <h3>{% translate "Декларираме" %}</h3>
       <ul class="checklist">
         {% for item in policy.declaration %}<li>{{ item }}</li>{% endfor %}
       </ul>
@@ -87,5 +87,6 @@
   </div>
 </section>
 
-{% include 'partials/cta.html' with cta_title='Нужни са ви документи за търг?' cta_text='Можем да предоставим сертификати за съответствие и протоколи от изпитвания.' %}
+{% translate 'Нужни са ви документи за търг?' as cta_title %}{% translate 'Можем да предоставим сертификати за съответствие и протоколи от изпитвания.' as cta_text %}
+{% include 'partials/cta.html' with cta_title=cta_title cta_text=cta_text %}
 {% endblock %}

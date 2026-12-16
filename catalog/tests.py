@@ -1,6 +1,7 @@
 import tempfile
 from pathlib import Path
 
+from django.conf import settings
 from django.core.management import call_command
 from django.test import TestCase, override_settings
 from PIL import Image
@@ -50,6 +51,14 @@ class ProductPageTests(TestCase):
             response = self.client.get(self.product.get_absolute_url())
         self.assertEqual(response.status_code, 200)
         self.assertContains(response, f'<h1 class="product-hero__title">{self.product.name}</h1>', html=False)
+
+    def test_sitemap_lists_product_photos(self):
+        self.product.images.create(image=f'products/{self.product.slug}/sitemap-test.jpg', width=10, height=10,
+                                   alt_text='x')
+        body = self.client.get('/sitemap.xml').content.decode()
+        self.assertIn('xmlns:image="http://www.google.com/schemas/sitemap-image/1.1"', body)
+        self.assertIn(f'<image:loc>{settings.SITE_URL}/media/products/{self.product.slug}/sitemap-test.jpg'
+                      '</image:loc>', body)
 
     def test_url_is_nested_under_the_category(self):
         self.assertEqual(self.product.get_absolute_url(),
@@ -130,6 +139,8 @@ class SpecSheetTests(TestCase):
             self.assertEqual(response.status_code, 200, product.slug)
             self.assertEqual(response['Content-Type'], 'application/pdf')
             self.assertTrue(response.content.startswith(b'%PDF'), product.slug)
+            # Saved to the visitor's computer, not opened in a viewer tab.
+            self.assertTrue(response['Content-Disposition'].startswith('attachment;'), product.slug)
 
     def test_inactive_product_has_no_pdf(self):
         product = Product.objects.select_related('category').first()
@@ -175,8 +186,8 @@ class ProductColorTests(TestCase):
     def test_invalid_hex_is_dropped(self):
         product = Product(colors='Червен | red\nСив | #888 | RAL 7040\n | #fff')
         self.assertEqual(product.color_list, [
-            {'name': 'Червен', 'hex': None, 'note': ''},
-            {'name': 'Сив', 'hex': '#888', 'note': 'RAL 7040'},
+            {'name': 'Червен', 'label': 'Червен', 'hex': None, 'note': ''},
+            {'name': 'Сив', 'label': 'Сив', 'hex': '#888', 'note': 'RAL 7040'},
         ])
 
 
@@ -228,10 +239,18 @@ class ResponsiveImageTests(TestCase):
         self.add_photo('golyama.jpg', 2000)
         response = self.client.get('/produkti/')
         base = f'/media/thumbs/%s/products/{self.product.slug}/golyama.jpg.webp'
-        self.assertContains(response, f'{base % 400} 400w, {base % 800} 800w, '
+        self.assertContains(response, f'{base % 400} 400w, {base % 800} 800w, {base % 1200} 1200w, '
                                       f'/media/products/{self.product.slug}/golyama.jpg 2000w')
         with Image.open(Path(self.media.name) / (base % 400).removeprefix('/media/')) as thumb:
             self.assertEqual((thumb.format, thumb.width), ('WEBP', 400))
+
+    def test_gallery_serves_a_full_width_webp_instead_of_the_jpg(self):
+        image = self.add_photo('shiroka.jpg', 1800)
+        base = f'/media/thumbs/%s/products/{self.product.slug}/shiroka.jpg.webp'
+        self.assertEqual(thumbs.srcset(image.image.name, image.width, (800, 1400, 2000)),
+                         f'{base % 800} 800w, {base % 1400} 1400w, {base % 2000} 1800w')
+        with Image.open(Path(self.media.name) / (base % 2000).removeprefix('/media/')) as copy:
+            self.assertEqual((copy.format, copy.width), ('WEBP', 1800))
 
     def test_small_photo_is_never_upscaled(self):
         image = self.add_photo('malka.jpg', 400)
@@ -285,3 +304,17 @@ class ProductVariantTests(TestCase):
         product = Product.objects.get(slug='sad-za-pepel')
         self.assertEqual(len(product.photos(product.images.all())), product.images.count())
         self.assertNotContains(self.client.get(product.get_absolute_url()), 'data-variant-picker')
+
+
+class GentlemanBinTests(TestCase):
+    @classmethod
+    def setUpTestData(cls):
+        call_command('seed_content', verbosity=0)
+
+    def test_seeded_right_after_rila_ii_in_park_furniture(self):
+        slugs = list(Product.objects.filter(category__slug='parkovo-obzavezhdane')
+                     .order_by('order').values_list('slug', flat=True))
+        self.assertEqual(slugs.index('parkovo-koshche-dzhentalmen'), slugs.index('parkovo-koshche-rila-ii') + 1)
+        page = self.client.get('/produkti/parkovo-obzavezhdane/parkovo-koshche-dzhentalmen/')
+        self.assertContains(page, 'Парково кошче „Джентълмен“')
+        self.assertContains(page, 'пепелник на бастун')

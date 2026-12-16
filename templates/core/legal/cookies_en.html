@@ -1,0 +1,43 @@
+    <p class="legal__updated">Last updated: {{ legal_updated|date:"j F Y" }}</p>
+
+    <h2>In short</h2>
+    <p>
+      The site uses only the cookies without which its forms and administration cannot work securely.
+      We use no advertising, analytics or tracking cookies, so we do not ask for your consent with a
+      banner. Strictly necessary cookies are exempt from consent under Bulgarian law (Article 4a of the
+      Electronic Communications Act) and the EU ePrivacy rules.
+    </p>
+
+    <h2>The cookies we use</h2>
+    <div class="legal__table">
+      <table>
+        <thead>
+          <tr><th scope="col">Name</th><th scope="col">Purpose</th><th scope="col">Duration</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><code>csrftoken</code></td><td>Protects the enquiry and contact forms against forged requests.</td><td>1 year</td></tr>
+          <tr><td><code>messages</code></td><td>Shows the confirmation after a form is sent when the browser runs without JavaScript.</td><td>until the browser is closed</td></tr>
+          <tr><td><code>sessionid</code></td><td>Keeps staff signed in to the site's administration. Visitors never receive it.</td><td>8 hours</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>The language you choose is part of the page address (<code>/en/</code> for English) and is not stored in a cookie.</p>
+
+    <h2>Third-party services</h2>
+    <p>
+      The site's fonts and scripts are served from our own server. The Google Maps map on the Contact page
+      loads only after you press “Show the map”. Google may then set its own cookies under its
+      <a class="link" href="https://policies.google.com/privacy?hl=en" target="_blank" rel="noopener">privacy policy</a>.
+      The same applies to Facebook if you follow the link to our page there.
+    </p>
+
+    <h2>How to manage them</h2>
+    <p>
+      You can delete or block cookies in your browser settings. If you block <code>csrftoken</code>, the
+      site's forms cannot be sent; please call us or write to
+      <a class="link" href="mailto:{{ company.email }}">{{ company.email }}</a> instead.
+    </p>
+    <p>
+      How we handle the personal data from the forms is described in our
+      <a class="link" href="{% url 'core:privacy' %}">privacy policy</a>.
+    </p>

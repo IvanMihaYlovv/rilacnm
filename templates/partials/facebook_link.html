@@ -1,0 +1,5 @@
+{# A plain link: no Facebook script or widget, so nothing loads from Facebook until the visitor clicks. #}
+<a class="social-link{% if extra_class %} {{ extra_class }}{% endif %}" href="{{ company.facebook }}" target="_blank" rel="noopener" aria-label="{% blocktranslate with name=company.name %}{{ name }} във Facebook (отваря се в нов прозорец){% endblocktranslate %}">
+  {% include 'partials/facebook_icon.html' %}
+  <span>{% if label %}{{ label }}{% else %}{% translate 'Последвайте ни във Facebook' %}{% endif %}</span>
+</a>

@@ -1,5 +1,5 @@
 {% load static %}<!DOCTYPE html>
-<html lang="bg" dir="ltr">
+<html lang="{{ LANGUAGE_CODE }}" dir="ltr">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -7,11 +7,15 @@
   <meta name="description" content="{% block description %}{{ seo_description|default:company.description }}{% endblock %}">
   <meta name="robots" content="{% block robots %}{% if noindex %}noindex, follow{% else %}index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1{% endif %}{% endblock %}">
   <link rel="canonical" href="{{ canonical_url }}">
+  {# Each language version names all of them, so Google shows the right one per searcher. #}
+  {% for code, name, url, link, current in language_versions %}<link rel="alternate" hreflang="{{ code }}" href="{{ url }}">
+  {% endfor %}<link rel="alternate" hreflang="x-default" href="{{ x_default_url }}">
   {% if google_site_verification %}<meta name="google-site-verification" content="{{ google_site_verification }}">{% endif %}
 
   {# Open Graph / social previews #}
   <meta property="og:type" content="{% block og_type %}website{% endblock %}">
-  <meta property="og:locale" content="bg_BG">
+  <meta property="og:locale" content="{% if LANGUAGE_CODE == 'en' %}en_GB{% else %}bg_BG{% endif %}">
+  <meta property="og:locale:alternate" content="{% if LANGUAGE_CODE == 'en' %}bg_BG{% else %}en_GB{% endif %}">
   <meta property="og:site_name" content="{{ company.legal_name }}">
   <meta property="og:title" content="{{ seo_title|default:company.legal_name }}">
   <meta property="og:description" content="{{ seo_description|default:company.description }}">
@@ -35,21 +39,19 @@
   <link rel="icon" href="{% static 'img/favicon-48.png' %}" type="image/png" sizes="48x48">
   <link rel="apple-touch-icon" href="{% static 'img/apple-touch-icon.png' %}">
 
-  {# Performance: open connections early, never block rendering on fonts #}
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap">
+  {# Fonts and scripts are served from this site: no visitor data goes to Google or a CDN, and no extra connections. #}
+  <link rel="preload" href="{% static 'fonts/Manrope-normal-cyrillic.woff2' %}" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="{% static 'css/fonts.css' %}">
   {% block slider_css %}{% endblock %}
   <link rel="stylesheet" href="{% static 'css/main.css' %}">
 
-  {# Hide animated elements only when animations will actually run; fail open if the CDN is down. #}
+  {# Hide animated elements only when animations will actually run; fail open if the scripts don't load. #}
   <script nonce="{{ request.csp_nonce }}">(function(d){if(!matchMedia('(prefers-reduced-motion: reduce)').matches){d.classList.add('js-anim');setTimeout(function(){if(!window.gsap)d.classList.remove('js-anim')},2500)}})(document.documentElement)</script>
 
   {% if schema %}<script type="application/ld+json">{{ schema }}</script>{% endif %}
 </head>
 <body>
-  <a class="skip-link" href="#main">Към съдържанието</a>
+  <a class="skip-link" href="#main">{% translate 'Към съдържанието' %}</a>
   <div class="scroll-progress" aria-hidden="true"><span data-progress></span></div>
 
   {% include 'partials/header.html' %}
@@ -68,9 +70,9 @@
     </div>
   {% endif %}
 
-  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js" integrity="sha384-HOvlOYPIs/zjoIkWUGXkVmXsjr8GuZLV+Q+rcPwmJOVZVpvTSXQChiN4t9Euv9Vc" defer crossorigin="anonymous"></script>
-  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js" integrity="sha384-P8VzCVnT9NBUkMrpcIZrJbA7EBjJvh/fJS6PmP+4nLIM284DtsImIv8D0fFjIkeh" defer crossorigin="anonymous"></script>
-  <script src="https://cdn.jsdelivr.net/npm/lenis@1.3.4/dist/lenis.min.js" integrity="sha384-FKTX0CNJ8ngN1oGMBReVu7mvjTJyjFiD5etb1NKnYxc+8eFI2O0KWnksTN+oTFcu" defer crossorigin="anonymous"></script>
+  <script src="{% static 'vendor/gsap/gsap.min.js' %}" defer></script>
+  <script src="{% static 'vendor/gsap/ScrollTrigger.min.js' %}" defer></script>
+  <script src="{% static 'vendor/lenis/lenis.min.js' %}" defer></script>
   {% block slider_js %}{% endblock %}
   <script src="{% static 'js/main.js' %}" defer></script>
 </body>

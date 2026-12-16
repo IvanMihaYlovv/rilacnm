@@ -6,5 +6,24 @@
     {% if page_eyebrow %}<p class="eyebrow">{{ page_eyebrow }}</p>{% endif %}
     <h1 class="page-hero__title">{{ page_heading }}</h1>
     {% if page_lead %}<p class="page-hero__lead">{{ page_lead }}</p>{% endif %}
+    {% if page_note_text %}
+      <p class="page-hero__note">
+        <span class="page-hero__swatches" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+        <span>{% if page_note_title %}<strong>{{ page_note_title }}.</strong> {% endif %}{{ page_note_text }}</span>
+      </p>
+    {% endif %}
+    {% if callout_title %}
+      <div class="callout">
+        <div>
+          <p class="callout__title">{{ callout_title }}</p>
+          <p class="callout__text">{{ callout_text }}</p>
+        </div>
+        <div class="callout__actions">
+          <a class="btn btn--accent" href="{% url 'contacts:page' %}#formulyar">{% translate 'Изпратете чертеж' %}</a>
+          {# Custom work goes to the engineering department. #}
+          <a class="btn btn--ghost" href="tel:{{ company.phones.2.tel }}">{% translate 'Обадете се:' %} {{ company.phones.2.display }}</a>
+        </div>
+      </div>
+    {% endif %}
   </div>
 </section>

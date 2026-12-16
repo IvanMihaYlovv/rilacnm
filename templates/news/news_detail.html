@@ -13,7 +13,7 @@
     <p><time class="article-date" datetime="{{ item.published_at|date:'c' }}">{{ item.published_at|date:"j E Y"|lower }}</time></p>
     {% if item.cover %}<img class="prose__image" src="{{ item.cover.url }}" alt="{{ item.cover_alt }}" decoding="async">{% endif %}
     {{ item.body|linebreaks }}
-    <p class="split__more"><a class="link" href="{% url 'news:list' %}">← Всички новини</a></p>
+    <p class="split__more"><a class="link" href="{% url 'news:list' %}">{% translate "← Всички новини" %}</a></p>
   </div>
 </article>
 {% endblock %}

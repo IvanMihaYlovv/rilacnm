@@ -5,6 +5,24 @@
   'use strict';
 
   const root = document.documentElement;
+  // The few texts this file writes itself, in the page's language (<html lang>).
+  const T = root.lang === 'en' ? {
+    colour: 'Colour',
+    checkFields: 'Please check the highlighted fields.',
+    offline: 'The connection dropped. Please try again or give us a call.',
+    prevProduct: 'Previous product', nextProduct: 'Next product',
+    firstProduct: 'This is the first product', lastProduct: 'This is the last product',
+    prevPhoto: 'Previous photo', nextPhoto: 'Next photo',
+    map: 'Map showing the location of the plant',
+  } : {
+    colour: 'Цвят',
+    checkFields: 'Моля, проверете маркираните полета.',
+    offline: 'Връзката прекъсна. Опитайте отново или ни се обадете.',
+    prevProduct: 'Предишен продукт', nextProduct: 'Следващ продукт',
+    firstProduct: 'Това е първият продукт', lastProduct: 'Това е последният продукт',
+    prevPhoto: 'Предишна снимка', nextPhoto: 'Следваща снимка',
+    map: 'Карта с местоположението на завода',
+  };
   const $ = (sel, ctx = document) => ctx.querySelector(sel);
   const $$ = (sel, ctx = document) => [...ctx.querySelectorAll(sel)];
 
@@ -183,7 +201,7 @@
     picker.addEventListener('change', () => {
       const input = chosen();
       if (!input) return;
-      if (name) name.textContent = input.value;
+      if (name) name.textContent = input.dataset.label || input.value;
       if (note) note.textContent = input.dataset.note ? `— ${input.dataset.note}` : '';
     });
   });
@@ -195,9 +213,9 @@
     $$('[data-color-picker], [data-variant-picker]').forEach((picker) => {
       const input = $('input:checked', picker);
       if (!input) return;
-      const label = picker.dataset.colorLabel || 'Цвят';
+      const label = picker.dataset.colorLabel || T.colour;
       const rest = message.value.split('\n').filter((l) => !l.startsWith(`${label}: `));
-      message.value = [`${label}: ${input.value}`, ...rest].join('\n').trimEnd();
+      message.value = [`${label}: ${input.dataset.label || input.value}`, ...rest].join('\n').trimEnd();
     });
     message.dispatchEvent(new Event('input', { bubbles: true }));
   }));
@@ -253,10 +271,10 @@
           }
         });
         firstInvalid?.focus();
-        status.textContent = data.message || 'Моля, проверете маркираните полета.';
+        status.textContent = data.message || T.checkFields;
         status.classList.add('is-error');
       } catch {
-        status.textContent = 'Връзката прекъсна. Опитайте отново или ни се обадете.';
+        status.textContent = T.offline;
         status.classList.add('is-error');
       } finally {
         button.classList.remove('is-loading');
@@ -280,10 +298,10 @@
       navigation: { prevEl: '[data-slider-prev]', nextEl: '[data-slider-next]' },
       pagination: { el: '[data-slider-progress]', type: 'progressbar' },
       a11y: {
-        prevSlideMessage: 'Предишен продукт',
-        nextSlideMessage: 'Следващ продукт',
-        firstSlideMessage: 'Това е първият продукт',
-        lastSlideMessage: 'Това е последният продукт',
+        prevSlideMessage: T.prevProduct,
+        nextSlideMessage: T.nextProduct,
+        firstSlideMessage: T.firstProduct,
+        lastSlideMessage: T.lastProduct,
       },
       breakpoints: {
         640: { slidesPerView: 2.1, spaceBetween: 20 },
@@ -328,7 +346,7 @@
       keyboard: { enabled: true, onlyInViewport: true },
       pagination: { el: '[data-gallery-pagination]', clickable: true },
       thumbs: { swiper: thumbs },
-      a11y: { prevSlideMessage: 'Предишна снимка', nextSlideMessage: 'Следваща снимка' },
+      a11y: { prevSlideMessage: T.prevPhoto, nextSlideMessage: T.nextPhoto },
     });
 
     const key = (s) => (s || '').trim().toLowerCase();
@@ -355,7 +373,7 @@
       const name = $('[data-variant-name]', variantPicker);
       const apply = () => {
         const input = $('input:checked', variantPicker);
-        if (name) name.textContent = input.value;
+        if (name) name.textContent = input.dataset.label || input.value;
         showVariant(input.value);
       };
       variantPicker.addEventListener('change', apply);
@@ -446,7 +464,7 @@
     $('[data-map-load]', map)?.addEventListener('click', () => {
       const iframe = document.createElement('iframe');
       iframe.src = map.dataset.src;
-      iframe.title = 'Карта с местоположението на завода';
+      iframe.title = T.map;
       iframe.loading = 'lazy';
       iframe.referrerPolicy = 'no-referrer-when-downgrade';
       iframe.allowFullscreen = true;
@@ -477,13 +495,10 @@
         { strokeDashoffset: 0, duration: 2.6, ease: 'power2.inOut', delay: 0.3 });
     }
 
-    // Parallax on the way out
-    gsap.to('[data-hero-year]', {
-      yPercent: -35, ease: 'none',
-      scrollTrigger: { trigger: hero, start: 'top top', end: 'bottom top', scrub: true },
-    });
+    // Parallax on the way out: movement only, no fade. The stats strip sits over the mountains
+    // and its labels turned unreadable when the whole block faded.
     gsap.to('.hero__content', {
-      y: -80, opacity: 0.2, ease: 'none',
+      y: -80, ease: 'none',
       scrollTrigger: { trigger: hero, start: 'center top', end: 'bottom top', scrub: true },
     });
 
@@ -500,7 +515,9 @@
   // Counters
   $$('[data-count]').forEach((el) => {
     const end = Number(el.dataset.count);
-    const counter = { v: end > 1000 ? end - 60 : 0 };
+    // A year that counts up flashes a wrong date ("1962") on the way, so years stay as they are.
+    if (end > 1000) return;
+    const counter = { v: 0 };
     gsap.to(counter, {
       v: end, duration: 2, ease: 'power2.out', delay: 0.6,
       onUpdate: () => { el.textContent = Math.round(counter.v); },

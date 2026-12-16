@@ -3,7 +3,7 @@
 {% block content %}
 {% include 'partials/page_hero.html' %}
 
-<section class="section section--flush" aria-label="Завод РИЛА-СНМ в цифри">
+<section class="section section--flush" aria-label="{% translate "Завод РИЛА-СНМ в цифри" %}">
   <div class="container">
     <dl class="stats stats--flat">
       {% for stat in stats %}
@@ -19,12 +19,12 @@
 <section class="section about" aria-labelledby="story-title">
   <div class="container about__grid">
     <div class="about__intro">
-      <p class="eyebrow" data-reveal>Историята ни</p>
-      <h2 class="section__title" id="story-title" data-reveal>От завод на „Кремиковци“ до семейно предприятие</h2>
+      <p class="eyebrow" data-reveal>{% translate "Историята ни" %}</p>
+      <h2 class="section__title" id="story-title" data-reveal>{% translate "От завод на „Кремиковци“ до семейно предприятие" %}</h2>
       <div class="prose" data-reveal>
         {% for paragraph in about_text %}<p>{{ paragraph }}</p>{% endfor %}
       </div>
-      <ol class="timeline" aria-label="Основни моменти от историята">
+      <ol class="timeline" aria-label="{% translate "Основни моменти от историята" %}">
         {% for event in history %}
           <li data-reveal><span class="timeline__year">{{ event.year }}</span><p>{{ event.text }}</p></li>
         {% endfor %}
@@ -32,19 +32,22 @@
     </div>
 
     <div class="about__side">
-      {# TODO: replace the bracketed placeholders below with real client names, figures and one testimonial. #}
+      {% comment %}Client names, figures and a testimonial are not confirmed by the client yet: the block is
+         hidden until they are filled in (core.content.CLIENTS). Never invent them.{% endcomment %}
+      {% if clients.names or clients.figures or clients.quote %}
       <div class="clients" data-reveal>
-        <p class="eyebrow">Нашите клиенти</p>
-        <h3 class="clients__title">Работим с общини и фирми, които разчитат на нас от години</h3>
-        <p><strong>Сред клиентите ни:</strong> [ИМЕНА НА КЛИЕНТИ]</p>
-        <p><strong>В числа:</strong> [ЧИСЛА: брой контейнери на година, брой общини]</p>
-        <blockquote class="clients__quote">[ЕДНА ПРЕПОРЪКА]</blockquote>
+        <p class="eyebrow">{% translate "Нашите клиенти" %}</p>
+        <h3 class="clients__title">{% translate "Работим с общини и фирми, които разчитат на нас от години" %}</h3>
+        {% if clients.names %}<p><strong>{% translate "Сред клиентите ни:" %}</strong> {{ clients.names }}</p>{% endif %}
+        {% if clients.figures %}<p><strong>{% translate "В числа:" %}</strong> {{ clients.figures }}</p>{% endif %}
+        {% if clients.quote %}<blockquote class="clients__quote">{{ clients.quote }}</blockquote>{% endif %}
       </div>
+      {% endif %}
 
       <div class="mission" data-reveal>
-        <h3>В какво вярваме</h3>
+        <h3>{% translate "В какво вярваме" %}</h3>
         <p>{{ mission }}</p>
-        <ul class="badges" aria-label="Сертификати">
+        <ul class="badges" aria-label="{% translate "Сертификати" %}">
           {% for cert in company.certifications %}<li><a href="{% url 'core:certificates' %}#{{ cert.name|slugify }}" title="{{ cert.edition }} — {{ cert.title }}">{{ cert.name }}</a></li>{% endfor %}
         </ul>
       </div>
@@ -52,5 +55,6 @@
   </div>
 </section>
 
-{% include 'partials/cta.html' with cta_title='Да работим заедно' cta_text='Разкажете ни за вашия проект — инженерният ни отдел ще предложи решение.' %}
+{% translate 'Да работим заедно' as cta_title %}{% translate 'Разкажете ни за вашия проект — инженерният ни отдел ще предложи решение.' as cta_text %}
+{% include 'partials/cta.html' with cta_title=cta_title cta_text=cta_text %}
 {% endblock %}

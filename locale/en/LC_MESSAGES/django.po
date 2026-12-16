@@ -1,0 +1,2767 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the PACKAGE package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: rilacnm\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-13 19:15+0200\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: en\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: .\catalog\labels.py:13
+msgid "Сив"
+msgstr "Grey"
+
+#: .\catalog\labels.py:14
+msgid "Червен"
+msgstr "Red"
+
+#: .\catalog\labels.py:15
+msgid "Черен"
+msgstr "Black"
+
+#: .\catalog\labels.py:16
+msgid "Зелен"
+msgstr "Green"
+
+#: .\catalog\labels.py:17
+msgid "Син"
+msgstr "Blue"
+
+#: .\catalog\labels.py:18
+msgid "Оранжев"
+msgstr "Orange"
+
+#: .\catalog\labels.py:19
+msgid "Жълт"
+msgstr "Yellow"
+
+#: .\catalog\labels.py:20
+msgid "Графит"
+msgstr "Graphite"
+
+#: .\catalog\labels.py:21
+msgid "Поцинкован"
+msgstr "Galvanised"
+
+#: .\catalog\labels.py:22
+msgid "Кафяв капак"
+msgstr "Brown lid"
+
+#: .\catalog\labels.py:24
+msgid "без боя"
+msgstr "unpainted"
+
+#: .\catalog\labels.py:25
+msgid "хартиени отпадъци"
+msgstr "paper waste"
+
+#: .\catalog\labels.py:26
+msgid "отпадъци от стъкло"
+msgstr "glass waste"
+
+#: .\catalog\labels.py:27
+msgid "пластмасови отпадъци"
+msgstr "plastic waste"
+
+#: .\catalog\labels.py:29
+msgid "Без колела"
+msgstr "Without wheels"
+
+#: .\catalog\labels.py:30
+msgid "С колела"
+msgstr "With wheels"
+
+#: .\catalog\labels.py:31
+msgid "4 плоски капака"
+msgstr "4 flat lids"
+
+#: .\catalog\labels.py:32
+msgid "6 плоски капака"
+msgstr "6 flat lids"
+
+#: .\catalog\labels.py:33
+msgid "Стандартен капак"
+msgstr "Standard lid"
+
+#: .\catalog\labels.py:34
+msgid "Капак с кръгъл отвор"
+msgstr "Lid with a round opening"
+
+#: .\catalog\labels.py:35
+msgid "Без надпис"
+msgstr "Without lettering"
+
+#: .\catalog\labels.py:36
+msgid "С надпис"
+msgstr "With lettering"
+
+#: .\catalog\pdf.py:114
+msgid "ТЕХНИЧЕСКА СПЕЦИФИКАЦИЯ"
+msgstr "TECHNICAL SPECIFICATION"
+
+#: .\catalog\pdf.py:130
+#, python-format
+msgid "стр. %(page)s"
+msgstr "page %(page)s"
+
+#: .\catalog\pdf.py:131
+#, python-format
+msgid "Издадена %(date)s г."
+msgstr "Issued %(date)s"
+
+#: .\catalog\pdf.py:183 .\core\seo.py:169
+#, python-format
+msgid "%(name)s — техническа спецификация"
+msgstr "%(name)s — technical specification"
+
+#: .\catalog\pdf.py:198
+msgid "Снимка"
+msgstr "Photo"
+
+#: .\catalog\pdf.py:198
+msgid "Чертеж с размери"
+msgstr "Dimensional drawing"
+
+#: .\catalog\pdf.py:230 .\templates\catalog\product_detail.html:138
+msgid "Технически данни"
+msgstr "Technical data"
+
+#: .\catalog\pdf.py:233
+msgid "Цветове"
+msgstr "Colours"
+
+#: .\catalog\pdf.py:237
+msgid "Друг цвят — по избор на клиента."
+msgstr "Other colours on request."
+
+#: .\catalog\pdf.py:240 .\core\seo.py:188
+#: .\templates\catalog\product_detail.html:155
+msgid "Стандарти и документи"
+msgstr "Standards and documents"
+
+#: .\catalog\pdf.py:241 .\templates\catalog\product_detail.html:163
+msgid "Опции"
+msgstr "Options"
+
+#: .\catalog\pdf.py:247 .\templates\catalog\product_detail.html:196
+msgid "За продукта"
+msgstr "About the product"
+
+#: .\catalog\pdf.py:255
+msgid "За оферта, други размери или цвят:"
+msgstr "For a quotation, other sizes or colours:"
+
+#: .\catalog\views.py:28
+msgid "Метални контейнери, кофи и парково обзавеждане"
+msgstr "Metal containers, bins and park furniture"
+
+#: .\catalog\views.py:29 .\templates\core\home.html:75
+msgid "Метални изделия за града, дома и строежа"
+msgstr "Metal products for towns, homes and building sites"
+
+#: .\catalog\views.py:30
+msgid ""
+"Контейнери за отпадъци, метални кофи и парково обзавеждане — собствено "
+"производство в гр. Рила, с ясни технически данни за всеки продукт."
+msgstr ""
+"Waste containers, metal bins and park furniture, made in our own plant in "
+"Rila, with clear technical data for every product."
+
+#: .\catalog\views.py:32 .\catalog\views.py:37 .\catalog\views.py:61
+#: .\catalog\views.py:79 .\catalog\views.py:119 .\templates\404.html:14
+#: .\templates\core\certificates.html:38 .\templates\core\home.html:74
+#: .\templates\partials\footer.html:48 .\templates\partials\footer.html:49
+#: .\templates\partials\header.html:13
+msgid "Продукти"
+msgstr "Products"
+
+#: .\catalog\views.py:33
+msgid ""
+"Каталог на РИЛА-СНМ: контейнери „Бобър“ и „Ракла“ 1100 л, стоманени "
+"контейнери, метални кофи 110 л, паркови кошчета и пейки. Технически данни и "
+"оферта."
+msgstr ""
+"RILA-SNM catalogue: 1100 l “Bobar” and “Rakla” containers, steel containers,"
+" 110 l metal bins, park litter bins and benches. Technical data and "
+"quotations."
+
+#: .\catalog\views.py:67
+#, python-format
+msgid "%(name)s — производител"
+msgstr "%(name)s — manufacturer"
+
+#: .\contacts\forms.py:15
+msgid "Уебсайт"
+msgstr "Website"
+
+#: .\contacts\forms.py:21
+msgid "Име"
+msgstr "Name"
+
+#: .\contacts\forms.py:21
+msgid "Фирма / община"
+msgstr "Company / municipality"
+
+#: .\contacts\forms.py:21 .\templates\partials\footer.html:20
+msgid "Имейл"
+msgstr "Email"
+
+#: .\contacts\forms.py:21
+msgid "Телефон"
+msgstr "Phone"
+
+#: .\contacts\forms.py:22
+msgid "Продукт"
+msgstr "Product"
+
+#: .\contacts\forms.py:22
+msgid "Количество"
+msgstr "Quantity"
+
+#: .\contacts\forms.py:22
+msgid "Тема"
+msgstr "Subject"
+
+#: .\contacts\forms.py:22
+msgid "Съобщение"
+msgstr "Message"
+
+#: .\contacts\forms.py:74
+msgid "Чертежи, скици или снимки"
+msgstr "Drawings, sketches or photos"
+
+#: .\contacts\forms.py:76
+msgid "PDF, DWG, DXF, STEP, JPG, PNG, ZIP и др."
+msgstr "PDF, DWG, DXF, STEP, JPG, PNG, ZIP and more"
+
+#: .\contacts\forms.py:85
+msgid "Не съм сигурен / по проект"
+msgstr "Not sure / made to order"
+
+#: .\contacts\forms.py:87
+#, python-format
+msgid "По желание · до %(files)s файла, до %(mb)s MB всеки"
+msgstr "Optional · up to %(files)s files, %(mb)s MB each"
+
+#: .\contacts\forms.py:96
+#, python-format
+msgid "Може да прикачите най-много %(n)s файла."
+msgstr "You can attach at most %(n)s files."
+
+#: .\contacts\forms.py:99
+#, python-format
+msgid "„%(name)s“: този вид файл не се приема."
+msgstr "“%(name)s”: this file type is not accepted."
+
+#: .\contacts\forms.py:102
+#, python-format
+msgid "„%(name)s“ е %(size)s: максимумът е %(mb)s MB."
+msgstr "“%(name)s” is %(size)s: the maximum is %(mb)s MB."
+
+#: .\contacts\forms.py:105
+#, python-format
+msgid "Общият размер е над %(mb)s MB."
+msgstr "The total size is over %(mb)s MB."
+
+#: .\contacts\views.py:53
+msgid "Получихме много съобщения от вас. Опитайте отново след няколко минути."
+msgstr ""
+"We have received many messages from you. Please try again in a few minutes."
+
+#: .\contacts\views.py:62
+msgid "Моля, проверете попълнените полета."
+msgstr "Please check the fields you filled in."
+
+#: .\contacts\views.py:85
+msgid "Контакти — адрес, телефони и запитване за оферта"
+msgstr "Contact — address, phone numbers and quotation requests"
+
+#: .\contacts\views.py:86
+msgid "Разкажете ни какво ви трябва"
+msgstr "Tell us what you need"
+
+#: .\contacts\views.py:87
+msgid ""
+"Отговаряме с оферта обикновено до един работен ден. Ако бързате — просто ни "
+"звъннете."
+msgstr ""
+"We usually reply with a quotation within one working day. If you are in a "
+"hurry, just give us a call."
+
+#: .\contacts\views.py:88 .\contacts\views.py:93 .\templates\404.html:16
+#: .\templates\partials\footer.html:75 .\templates\partials\header.html:26
+msgid "Контакти"
+msgstr "Contact"
+
+#: .\contacts\views.py:89
+msgid ""
+"РИЛА-СНМ ЕООД, гр. Рила, ул. „Цар Симеон“ № 1. Тел. +359 7054 2024, "
+"rila.cnm.office@gmail.com. Поискайте оферта за контейнери и метални изделия."
+msgstr ""
+"RILA-SNM EOOD, 1 Tsar Simeon St., Rila, Bulgaria. Tel. +359 7054 2024, "
+"rila.cnm.office@gmail.com. Request a quotation for containers and metal "
+"products."
+
+#: .\contacts\views.py:104
+msgid "Благодарим ви! Ще ви изпратим оферта до един работен ден."
+msgstr "Thank you! We will send you a quotation within one working day."
+
+#: .\contacts\views.py:110
+msgid "Съобщението е изпратено. Ще се свържем с вас съвсем скоро."
+msgstr "Your message has been sent. We will be in touch very soon."
+
+#: .\core\content.py:15
+msgid "РИЛА-СНМ"
+msgstr "RILA-SNM"
+
+#: .\core\content.py:16
+msgid "РИЛА-СНМ ЕООД"
+msgstr "RILA-SNM EOOD"
+
+#: .\core\content.py:18
+msgid "Метални контейнери и конструкции от 1971 г."
+msgstr "Metal containers and structures since 1971"
+
+#: .\core\content.py:20
+msgid ""
+"Производител на метални контейнери, кофи за отпадъци, паркови кошчета, "
+"парково обзавеждане и метални конструкции по проект. Завод в гр. Рила, "
+"сертифициран по ISO 9001, ISO 14001 и ISO 45001."
+msgstr ""
+"Manufacturer of metal containers, waste bins, park litter bins, park "
+"furniture and made-to-order metal structures. Plant in Rila, Bulgaria, "
+"certified to ISO 9001, ISO 14001 and ISO 45001."
+
+#: .\core\content.py:24
+msgid "ул. „Цар Симеон“ № 1"
+msgstr "1 Tsar Simeon St."
+
+#: .\core\content.py:25
+msgid "Рила"
+msgstr "Rila"
+
+#: .\core\content.py:27
+msgid "област Кюстендил"
+msgstr "Kyustendil Province"
+
+#: .\core\content.py:33 .\core\content.py:43
+msgid "Офис"
+msgstr "Office"
+
+#: .\core\content.py:34
+msgid "Офис асистент"
+msgstr "Office assistant"
+
+#: .\core\content.py:35 .\core\content.py:44
+msgid "Инженерен отдел"
+msgstr "Engineering department"
+
+#: .\core\content.py:51
+msgid "Пон – Пет, 8:00 – 17:00"
+msgstr "Mon – Fri, 8:00 – 17:00"
+
+#: .\core\content.py:55
+msgid "Управление на качеството"
+msgstr "Quality management"
+
+#: .\core\content.py:56
+msgid ""
+"Всеки процес в завода — от приемането на материала до готовото изделие — "
+"следва документирани правила и се подобрява непрекъснато."
+msgstr ""
+"Every process in the plant, from receiving the material to the finished "
+"product, follows documented rules and is continually improved."
+
+#: .\core\content.py:62
+msgid "Управление на околната среда"
+msgstr "Environmental management"
+
+#: .\core\content.py:63
+msgid ""
+"Следим въздействието на производството, намаляваме отпадъците и използваме "
+"разумно вода, енергия и суровини."
+msgstr ""
+"We monitor the impact of production, reduce waste and use water, energy and "
+"raw materials responsibly."
+
+#: .\core\content.py:67 .\core\content.py:75
+msgid ""
+"Разработка, производство, продажба и сервис на метални съдове за смет и "
+"други метални изделия; търговия с пластмасови съдове за смет."
+msgstr ""
+"Design, manufacture, sale and servicing of metal waste containers and other "
+"metal products; trade in plastic waste containers."
+
+#: .\core\content.py:70
+msgid "Здраве и безопасност при работа"
+msgstr "Occupational health and safety"
+
+#: .\core\content.py:71
+msgid ""
+"Оценяваме рисковете на работното място и обучаваме екипа, за да "
+"предотвратяваме инциденти и професионални заболявания."
+msgstr ""
+"We assess workplace risks and train our team to prevent accidents and "
+"occupational illness."
+
+#: .\core\content.py:83
+msgid "Сертификат за шумови емисии — подвижен контейнер 1100 л"
+msgstr "Noise emission certificate — 1100 l mobile container"
+
+#: .\core\content.py:84
+msgid ""
+"Подвижен контейнер за смет, модел 1100-А-А-440, обем 1100 л, номинално тегло"
+" 440 кг. Гарантирано ниво на акустична мощност 87 dB"
+msgstr ""
+"Mobile waste container, model 1100-A-A-440, capacity 1100 l, nominal load "
+"440 kg. Guaranteed sound power level 87 dB"
+
+#: .\core\content.py:86
+msgid ""
+"Директива 2000/14/ЕО (приложение III, част Б, точка 39) и БДС EN ISO 3744"
+msgstr ""
+"Directive 2000/14/EC (Annex III, Part B, point 39) and BDS EN ISO 3744"
+
+#: .\core\content.py:88
+msgid ""
+"ЦИЕС ЕООД — Център за изпитване и европейска сертификация, гр. Стара Загора"
+msgstr ""
+"CIES EOOD — Centre for Testing and European Certification, Stara Zagora"
+
+#: .\core\content.py:93
+msgid "Сертификат за съответствие — подвижен контейнер 1100 л, куполовиден капак"
+msgstr "Certificate of conformity — 1100 l mobile container, domed lid"
+
+#: .\core\content.py:94
+msgid ""
+"Подвижен контейнер за смет, модел 1100-А-А-440, куполовиден метален капак"
+msgstr "Mobile waste container, model 1100-A-A-440, domed metal lid"
+
+#: .\core\content.py:95
+msgid "БДС EN 840-3:2020, БДС EN 840-5:2020 и БДС EN 840-6:2020"
+msgstr "BDS EN 840-3:2020, BDS EN 840-5:2020 and BDS EN 840-6:2020"
+
+#: .\core\content.py:97
+msgid "ВОСТОКС ЕООД — орган за сертификация на продукти"
+msgstr "VOSTOKS EOOD — product certification body"
+
+#: .\core\content.py:98
+msgid "Издаден на 15.03.2021"
+msgstr "Issued on 15.03.2021"
+
+#: .\core\content.py:104
+msgid "година на основаване"
+msgstr "year founded"
+
+#: .\core\content.py:105
+msgid " мм"
+msgstr " mm"
+
+#: .\core\content.py:105
+msgid "дебелина при плазмено рязане"
+msgstr "plasma cutting thickness"
+
+#: .\core\content.py:106
+msgid " т"
+msgstr " t"
+
+#: .\core\content.py:106
+msgid "максимално тегло на рулона"
+msgstr "maximum coil weight"
+
+#: .\core\content.py:107
+msgid "сертификата за качество"
+msgstr "ISO certificates"
+
+#: .\core\content.py:111
+msgid ""
+"„РИЛА-СНМ“ ЕООД е български производител на метални изделия и конструкции. "
+"Дружеството е собственик на бившата фабрика „РИЛА-ЗСНМ“, част от "
+"металургичния гигант „Кремиковци“ АД, основана през 1971 г."
+msgstr ""
+"RILA-SNM EOOD is a Bulgarian manufacturer of metal products and structures. "
+"The company owns the former RILA-ZSNM factory, part of the Kremikovtzi steel"
+" group, founded in 1971."
+
+#: .\core\content.py:114
+msgid ""
+"Заводът е разположен в подножието на Рила планина, в област Кюстендил, на "
+"пътя за Рилския манастир и в близост до гр. Благоевград. Днес сме семейно "
+"предприятие, но сме на същото място и правим метални изделия, които "
+"общините, фирмите и хората използват всеки ден."
+msgstr ""
+"The plant lies at the foot of the Rila mountains in Kyustendil Province, on "
+"the road to Rila Monastery and close to Blagoevgrad. Today we are a family "
+"business, still in the same place, making metal products that "
+"municipalities, companies and people use every day."
+
+#: .\core\content.py:117
+msgid ""
+"Освен готовите продукти от каталога произвеждаме всички видове метални "
+"конструкции и изделия по ваш проект или дизайн."
+msgstr ""
+"Besides the products in our catalogue, we make all kinds of metal structures"
+" and products to your project or design."
+
+#: .\core\content.py:122
+msgid "Основан като завод „РИЛА-ЗСНМ“ към „Кремиковци“ АД."
+msgstr "Founded as the RILA-ZSNM plant of Kremikovtzi AD."
+
+#: .\core\content.py:124
+msgid "Приватизация на завода."
+msgstr "The plant is privatised."
+
+#: .\core\content.py:125
+msgid "Договор за модернизация с европейско финансиране."
+msgstr "Contract for an EU-funded modernisation."
+
+#: .\core\content.py:129
+msgid "Разкрой на рулони с дебелина до 6 мм и тегло до 12 тона"
+msgstr "Cutting coils up to 6 mm thick and up to 12 tonnes"
+
+#: .\core\content.py:130
+msgid ""
+"Огъване с абкант и разкрой с гилотина на детайли с дебелина до 12 мм и "
+"дължина до 3 м"
+msgstr ""
+"Press brake bending and guillotine shearing of parts up to 12 mm thick and 3"
+" m long"
+
+#: .\core\content.py:131
+msgid "Ръчно и автоматизирано плазмено рязане на детайли с дебелина до 20 мм"
+msgstr "Manual and automated plasma cutting of parts up to 20 mm thick"
+
+#: .\core\content.py:132 .\core\content.py:232
+msgid "Заваряване"
+msgstr "Welding"
+
+#: .\core\content.py:133
+msgid "Камера за прахово боядисване"
+msgstr "Powder coating booth"
+
+#: .\core\content.py:137
+msgid ""
+"Мисията ни е фокусирана върху клиентите на нашите клиенти: да им предлагаме "
+"безопасни и качествени изделия, произведени по най-добрите производствени "
+"практики. Искаме да сме полезни в опазването на околната среда и да бъдем "
+"доверен, надежден и дългосрочен партньор."
+msgstr ""
+"Our mission is focused on our customers’ customers: offering them safe, "
+"high-quality products made to the best manufacturing practice. We want to "
+"help protect the environment and to be a trusted, reliable, long-term "
+"partner."
+
+#: .\core\content.py:145
+msgid "Разкрой на рулони"
+msgstr "Coil cutting"
+
+#: .\core\content.py:146
+msgid "Разкрой на стоманени рулони до 6 мм — завод в гр. Рила"
+msgstr "Steel coil cutting up to 6 mm — plant in Rila, Bulgaria"
+
+#: .\core\content.py:147
+msgid ""
+"Развиване и нарязване на стоманени рулони с дебелина до 6 мм и тегло до 12 т"
+" на листове с нужния размер. Завод РИЛА-СНМ, гр. Рила."
+msgstr ""
+"Uncoiling and cutting steel coils up to 6 mm thick and 12 t in weight into "
+"sheets of the size you need. RILA-SNM plant, Rila, Bulgaria."
+
+#: .\core\content.py:149
+msgid "до 6 мм · рулони до 12 т"
+msgstr "up to 6 mm · coils up to 12 t"
+
+#: .\core\content.py:150
+msgid ""
+"Развиваме и нарязваме стоманени рулони на листове с точния размер, който ви "
+"трябва. Без излишен отпадък и без чакане на доставчик."
+msgstr ""
+"We uncoil and cut steel coils into sheets of exactly the size you need. No "
+"unnecessary waste and no waiting for a supplier."
+
+#: .\core\content.py:153
+msgid ""
+"Разкроят на рулони е първата стъпка в производството ни, затова го правим в "
+"собствения цех. Работим с рулони с дебелина до 6 мм и тегло до 12 тона и ги "
+"нарязваме на листове с размера, който е нужен за вашия детайл."
+msgstr ""
+"Coil cutting is the first step of our production, so we do it in our own "
+"workshop. We handle coils up to 6 mm thick and 12 tonnes in weight and cut "
+"them into sheets of the size your part needs."
+
+#: .\core\content.py:156
+msgid ""
+"Услугата е подходяща за фирми, които преработват ламарина и искат материал в"
+" готов формат, както и за поръчки, които продължават към рязане, огъване и "
+"заваряване при нас."
+msgstr ""
+"The service suits companies that process sheet metal and want material in a "
+"ready format, as well as orders that go on to cutting, bending and welding "
+"with us."
+
+#: .\core\content.py:159 .\core\content.py:176 .\core\content.py:193
+msgid "Дебелина"
+msgstr "Thickness"
+
+#: .\core\content.py:159
+msgid "до 6 мм"
+msgstr "up to 6 mm"
+
+#: .\core\content.py:159
+msgid "Тегло на рулона"
+msgstr "Coil weight"
+
+#: .\core\content.py:159
+msgid "до 12 т"
+msgstr "up to 12 t"
+
+#: .\core\content.py:163
+msgid "Абкант и гилотина"
+msgstr "Press brake and guillotine"
+
+#: .\core\content.py:164
+msgid "Огъване с абкант и рязане с гилотина до 12 мм"
+msgstr "Press brake bending and guillotine shearing up to 12 mm"
+
+#: .\core\content.py:165
+msgid ""
+"Огъване на ламарина с хидравличен абкант и рязане с гилотина на детайли с "
+"дебелина до 12 мм и дължина до 3 м. РИЛА-СНМ, гр. Рила."
+msgstr ""
+"Sheet metal bending on a hydraulic press brake and guillotine shearing of "
+"parts up to 12 mm thick and 3 m long. RILA-SNM, Rila, Bulgaria."
+
+#: .\core\content.py:167
+msgid "до 12 мм · дължина до 3 м"
+msgstr "up to 12 mm · up to 3 m long"
+
+#: .\core\content.py:168
+msgid ""
+"Огъваме и режем ламарина с прецизност, която се вижда при сглобяването. "
+"Повтаряеми детайли — и при 10, и при 10 000 броя."
+msgstr ""
+"We bend and cut sheet metal with a precision you notice at assembly. "
+"Repeatable parts, whether you need 10 or 10,000."
+
+#: .\core\content.py:171
+msgid ""
+"Хидравличният абкант и хидравличната гилотина работят с детайли с дебелина "
+"до 12 мм и дължина до 3 метра. Машините са обновени по проект с европейско "
+"финансиране."
+msgstr ""
+"The hydraulic press brake and hydraulic guillotine handle parts up to 12 mm "
+"thick and up to 3 metres long. The machines were renewed under an EU-funded "
+"project."
+
+#: .\core\content.py:173
+msgid ""
+"Така от един и същ цех получавате и разкроя, и огъването — по ваш чертеж, за"
+" единични детайли и за серийно производство."
+msgstr ""
+"So one workshop does both the cutting and the bending, to your drawing, for "
+"single parts and series production."
+
+#: .\core\content.py:176
+msgid "до 12 мм"
+msgstr "up to 12 mm"
+
+#: .\core\content.py:176
+msgid "Дължина"
+msgstr "Length"
+
+#: .\core\content.py:176
+msgid "до 3 м"
+msgstr "up to 3 m"
+
+#: .\core\content.py:176
+msgid "Машини"
+msgstr "Machines"
+
+#: .\core\content.py:176
+msgid "хидравличен абкант и гилотина"
+msgstr "hydraulic press brake and guillotine"
+
+#: .\core\content.py:180 .\templates\core\home.html:62
+msgid "Плазмено рязане"
+msgstr "Plasma cutting"
+
+#: .\core\content.py:181
+msgid "Плазмено рязане на метал до 20 мм — гр. Рила"
+msgstr "Plasma cutting of metal up to 20 mm — Rila, Bulgaria"
+
+#: .\core\content.py:182
+msgid ""
+"Ръчно и автоматизирано плазмено рязане на детайли с дебелина до 20 мм по ваш"
+" чертеж — контури, отвори и фланци. Завод РИЛА-СНМ, гр. Рила."
+msgstr ""
+"Manual and automated plasma cutting of parts up to 20 mm thick to your "
+"drawing: contours, holes and flanges. RILA-SNM plant, Rila, Bulgaria."
+
+#: .\core\content.py:184
+msgid "ръчно и машинно · до 20 мм"
+msgstr "manual and machine · up to 20 mm"
+
+#: .\core\content.py:185
+msgid ""
+"Сложни контури, отвори и фланци директно от вашия чертеж. Машинното рязане "
+"държи допуските, ръчното стига там, където машината не може."
+msgstr ""
+"Complex contours, holes and flanges straight from your drawing. Machine "
+"cutting holds the tolerances; manual cutting reaches where the machine "
+"cannot."
+
+#: .\core\content.py:188
+msgid ""
+"Режем стоманени детайли с дебелина до 20 мм — автоматизирано, когато е важна"
+" повторяемостта, и ръчно, когато детайлът е нестандартен или вече е в "
+"конструкция."
+msgstr ""
+"We cut steel parts up to 20 mm thick: automated when repeatability matters, "
+"and by hand when the part is non-standard or already built into a structure."
+
+#: .\core\content.py:190
+msgid ""
+"Изпратете ни чертеж, а ако нямате такъв — скица с размерите. Инженерният ни "
+"отдел ще предложи технология, срок и цена."
+msgstr ""
+"Send us a drawing, or a sketch with dimensions if you do not have one. Our "
+"engineering department will propose a method, lead time and price."
+
+#: .\core\content.py:193
+msgid "до 20 мм"
+msgstr "up to 20 mm"
+
+#: .\core\content.py:193
+msgid "Режим"
+msgstr "Mode"
+
+#: .\core\content.py:193
+msgid "ръчно и автоматизирано"
+msgstr "manual and automated"
+
+#: .\core\content.py:197
+msgid "Лазерно рязане"
+msgstr "Laser cutting"
+
+#: .\core\content.py:198
+msgid "Лазерно рязане на листов материал и тръби — гр. Рила"
+msgstr "Laser cutting of sheet and tube — Rila, Bulgaria"
+
+#: .\core\content.py:199
+msgid ""
+"Лазерно рязане на листов материал и тръби по ваш чертеж в завода на РИЛА-СНМ"
+" в гр. Рила. Комбинирайте го с огъване, заваряване и боядисване."
+msgstr ""
+"Laser cutting of sheet and tube to your drawing at the RILA-SNM plant in "
+"Rila, Bulgaria. Combine it with bending, welding and painting."
+
+#: .\core\content.py:201
+msgid "листов материал и тръби"
+msgstr "sheet and tube"
+
+#: .\core\content.py:202
+msgid ""
+"Чист рез и точни контури както на листов материал, така и на тръби — с "
+"машина за лазерно рязане от модернизацията на цеха."
+msgstr ""
+"Clean cuts and accurate contours on both sheet and tube, with the laser "
+"cutter from our workshop modernisation."
+
+#: .\core\content.py:205
+msgid ""
+"Машината за лазерно рязане на листов материал и тръби е част от инвестицията"
+" ни в нови мощности с европейско финансиране. Тя допълва плазменото рязане "
+"там, където са важни детайлът на контура и чистотата на реза."
+msgstr ""
+"The sheet and tube laser cutter is part of our EU-funded investment in new "
+"capacity. It complements plasma cutting where contour detail and a clean cut"
+" matter."
+
+#: .\core\content.py:208
+msgid ""
+"Изрязаните детайли могат да продължат директно към огъване, заваряване и "
+"прахово боядисване в същия цех."
+msgstr ""
+"Cut parts can go straight on to bending, welding and powder coating in the "
+"same workshop."
+
+#: .\core\content.py:211
+msgid "Материал"
+msgstr "Material"
+
+#: .\core\content.py:211
+msgid "листове и тръби"
+msgstr "sheets and tubes"
+
+#: .\core\content.py:215
+msgid "Огъване на тръби"
+msgstr "Tube bending"
+
+#: .\core\content.py:216
+msgid "Огъване на метални тръби с дорник — гр. Рила"
+msgstr "Mandrel bending of metal tubes — Rila, Bulgaria"
+
+#: .\core\content.py:217
+msgid ""
+"Огъване на метални тръби с електро-хидравлична машина с дорник за "
+"конструкции, парапети и парково обзавеждане. РИЛА-СНМ, гр. Рила."
+msgstr ""
+"Metal tube bending on an electro-hydraulic mandrel bender for structures, "
+"railings and park furniture. RILA-SNM, Rila, Bulgaria."
+
+#: .\core\content.py:219
+msgid "електро-хидравлична машина с дорник"
+msgstr "electro-hydraulic mandrel bender"
+
+#: .\core\content.py:220
+msgid ""
+"Гладки извивки без смачкване на профила — за рамки, стойки, парапети и "
+"елементи на парково обзавеждане."
+msgstr ""
+"Smooth bends without crushing the profile, for frames, stands, railings and "
+"park furniture parts."
+
+#: .\core\content.py:223
+msgid ""
+"Електро-хидравличната тръбоогъваща машина с дорник поддържа сечението на "
+"тръбата по време на огъването, което дава чиста извивка и повтаряема форма."
+msgstr ""
+"The electro-hydraulic mandrel tube bender supports the tube’s cross-section "
+"while bending, giving a clean bend and a repeatable shape."
+
+#: .\core\content.py:225
+msgid ""
+"Огъваме тръби за метални конструкции и за собственото ни парково "
+"обзавеждане. Изпратете ни чертеж или мостра и ще потвърдим възможно ли е "
+"изпълнението."
+msgstr ""
+"We bend tubes for metal structures and for our own park furniture. Send us a"
+" drawing or a sample and we will confirm whether it can be made."
+
+#: .\core\content.py:228
+msgid "Машина"
+msgstr "Machine"
+
+#: .\core\content.py:228
+msgid "електро-хидравлична, с дорник"
+msgstr "electro-hydraulic, with mandrel"
+
+#: .\core\content.py:233
+msgid "Заваряване на метални конструкции и възли — гр. Рила"
+msgstr "Welding of metal structures and assemblies — Rila, Bulgaria"
+
+#: .\core\content.py:234
+msgid ""
+"Заваряване на метални конструкции, възли и детайли с трифазни инверторни "
+"апарати. Изработка по чертеж в завода на РИЛА-СНМ, гр. Рила."
+msgstr ""
+"Welding of metal structures, assemblies and parts with three-phase inverter "
+"welders. Made to drawing at the RILA-SNM plant, Rila, Bulgaria."
+
+#: .\core\content.py:236
+msgid "конструкции и възли"
+msgstr "structures and assemblies"
+
+#: .\core\content.py:237
+msgid ""
+"Опитни заварчици и трифазни инверторни апарати от ново поколение. Шевовете "
+"ни носят товар години наред — на улицата, на строежа, в цеха."
+msgstr ""
+"Experienced welders and new-generation three-phase inverter welders. Our "
+"welds carry loads for years: on the street, on site, in the workshop."
+
+#: .\core\content.py:240
+msgid ""
+"Заваряваме метални конструкции, възли и единични детайли. Цехът разполага с "
+"осем нови трифазни инверторни заваръчни апарата, доставени при "
+"модернизацията на производството."
+msgstr ""
+"We weld metal structures, assemblies and single parts. The workshop has "
+"eight new three-phase inverter welders, supplied in the modernisation of our"
+" production."
+
+#: .\core\content.py:242
+msgid ""
+"Заваряването е в основата и на собствените ни продукти — контейнерите ни "
+"работят с години при товар, удари и атмосферни влияния."
+msgstr ""
+"Welding is also at the heart of our own products: our containers work for "
+"years under load, impacts and the weather."
+
+#: .\core\content.py:245
+msgid "Апарати"
+msgstr "Welders"
+
+#: .\core\content.py:245
+msgid "трифазни инверторни"
+msgstr "three-phase inverter"
+
+#: .\core\content.py:245
+msgid "Изделия"
+msgstr "Products"
+
+#: .\core\content.py:245
+msgid "конструкции, възли, детайли"
+msgstr "structures, assemblies, parts"
+
+#: .\core\content.py:249 .\templates\core\home.html:62
+msgid "Прахово боядисване"
+msgstr "Powder coating"
+
+#: .\core\content.py:250
+msgid "Прахово боядисване на метал в цвят по избор — гр. Рила"
+msgstr "Powder coating of metal in the colour you choose — Rila, Bulgaria"
+
+#: .\core\content.py:251
+msgid ""
+"Прахово боядисване на метални изделия в собствена камера, в цвят по избор на"
+" клиента. Завод РИЛА-СНМ, гр. Рила, област Кюстендил."
+msgstr ""
+"Powder coating of metal products in our own booth, in the colour the "
+"customer chooses. RILA-SNM plant, Rila, Kyustendil Province."
+
+#: .\core\content.py:253 .\core\content.py:262
+msgid "собствена камера"
+msgstr "own booth"
+
+#: .\core\content.py:254
+msgid ""
+"Устойчиво покритие, което не се лющи след първата зима. Цвят по избор, за да"
+" пасне на градската среда или на вашата марка."
+msgstr ""
+"A durable finish that does not peel after the first winter. Any colour, to "
+"suit the townscape or your brand."
+
+#: .\core\content.py:257
+msgid ""
+"Камерата ни за прахово боядисване завършва изделията директно в завода, така"
+" че детайлите не пътуват до външен изпълнител."
+msgstr ""
+"Our powder coating booth finishes products right in the plant, so parts "
+"never travel to an outside contractor."
+
+#: .\core\content.py:259
+msgid ""
+"Боядисваме собствените си продукти — например парковите кошчета — и детайли "
+"на клиенти в цветова гама по избор."
+msgstr ""
+"We coat our own products, such as the park litter bins, and customers’ parts"
+" in the colours they choose."
+
+#: .\core\content.py:262
+msgid "Съоръжение"
+msgstr "Equipment"
+
+#: .\core\content.py:262 .\templates\catalog\product_detail.html:88
+#: .\templates\catalog\product_detail.html:90
+msgid "Цвят"
+msgstr "Colour"
+
+#: .\core\content.py:262
+msgid "по избор на клиента"
+msgstr "customer’s choice"
+
+#: .\core\content.py:266
+msgid "Метални конструкции по проект"
+msgstr "Made-to-order metal structures"
+
+#: .\core\content.py:269
+msgid "Метални конструкции по проект — от чертеж до готово изделие"
+msgstr "Made-to-order metal structures — from drawing to finished product"
+
+#: .\core\content.py:270
+msgid ""
+"Производство на всички видове метални конструкции и изделия по ваш проект "
+"или дизайн. Инженерен отдел и собствен цех в гр. Рила."
+msgstr ""
+"Manufacture of all kinds of metal structures and products to your project or"
+" design. In-house engineering department and workshop in Rila, Bulgaria."
+
+#: .\core\content.py:272
+msgid "от чертежа до готовото изделие"
+msgstr "from drawing to finished product"
+
+#: .\core\content.py:273
+msgid ""
+"Имате идея или готов проект? Инженерите ни ще го прегледат, ще предложат "
+"решение и ще произведат конструкцията от начало до край."
+msgstr ""
+"Have an idea or a finished design? Our engineers will review it, propose a "
+"solution and build the structure from start to finish."
+
+#: .\core\content.py:276
+msgid ""
+"Произвеждаме всички видове метални конструкции и изделия в съответствие с "
+"вашия проект или дизайн. Инженерният отдел преглежда документацията и "
+"предлага технология, срок и цена."
+msgstr ""
+"We make all kinds of metal structures and products to your project or "
+"design. The engineering department reviews the documents and proposes a "
+"method, lead time and price."
+
+#: .\core\content.py:278
+msgid ""
+"Рязането, огъването, заваряването и боядисването са под един покрив, а "
+"системата ни за управление на качеството е сертифицирана по ISO 9001."
+msgstr ""
+"Cutting, bending, welding and painting are all under one roof, and our "
+"quality management system is certified to ISO 9001."
+
+#: .\core\content.py:281
+msgid "Вход"
+msgstr "Input"
+
+#: .\core\content.py:281
+msgid "чертеж, проект или скица"
+msgstr "drawing, design or sketch"
+
+#: .\core\content.py:281 .\templates\core\certificates.html:26
+msgid "Обхват"
+msgstr "Scope"
+
+#: .\core\content.py:281
+msgid "от материала до готовото изделие"
+msgstr "from raw material to finished product"
+
+#: .\core\content.py:289
+msgid "Каква е разликата между контейнер тип „Бобър“ и тип „Ракла“?"
+msgstr "What is the difference between the “Bobar” and “Rakla” containers?"
+
+#: .\core\content.py:290
+msgid ""
+"И двата са подвижни контейнери от 1100 л с номинално натоварване 440 кг и 4 "
+"колела Ø 200 мм. „Бобър“ е с куполовиден капак и стоманено горещо "
+"поцинковано тяло, а „Ракла“ е с плосък капак, като тялото и капакът могат да"
+" са от HDPE или горещо поцинкована ламарина."
+msgstr ""
+"Both are 1100 l mobile containers with a nominal load of 440 kg and four Ø "
+"200 mm wheels. “Bobar” has a domed lid and a hot-dip galvanised steel body; "
+"“Rakla” has a flat lid, and its body and lid can be HDPE or hot-dip "
+"galvanised sheet steel."
+
+#: .\core\content.py:295
+msgid "На какви стандарти отговарят контейнерите ви?"
+msgstr "Which standards do your containers meet?"
+
+#: .\core\content.py:296
+msgid ""
+"Контейнерите „Бобър“ и „Ракла“ са сертифицирани по EN 840 и се обслужват от "
+"камиони с повдигащо устройство по EN 1501-5. Стоманените контейнери са "
+"проектирани с цапфи, съвместими с превозни средства по DIN 30723."
+msgstr ""
+"The “Bobar” and “Rakla” containers are certified to EN 840 and are emptied "
+"by trucks with EN 1501-5 lifting devices. The steel containers are designed "
+"with trunnions compatible with DIN 30723 vehicles."
+
+#: .\core\content.py:301
+msgid "Изработвате ли метални конструкции по индивидуален проект?"
+msgstr "Do you make metal structures to a custom design?"
+
+#: .\core\content.py:302
+msgid ""
+"Да. Изпратете ни чертеж или дори скица — инженерният ни отдел ще предложи "
+"технология, срок и цена. Работим и с малки серии, и с големи поръчки."
+msgstr ""
+"Yes. Send us a drawing or even a sketch, and our engineering department will"
+" propose a method, lead time and price. We handle both small batches and "
+"large orders."
+
+#: .\core\content.py:306
+msgid "Какви контейнери за отпадъци произвеждате?"
+msgstr "What waste containers do you make?"
+
+#: .\core\content.py:307
+msgid ""
+"Подвижни контейнери тип „Бобър“ и тип „Ракла“ по 1100 л, стоманени битови "
+"контейнери 4 м³, строителни контейнери от 2 до 20 м³, контейнери за "
+"растителни отпадъци и контейнери за разделно събиране, както и метални кофи "
+"110 л и съдове за пепел."
+msgstr ""
+"1100 l “Bobar” and “Rakla” mobile containers, 4 m³ steel household "
+"containers, construction skips from 2 to 20 m³, green waste containers and "
+"recycling containers, as well as 110 l metal bins and ash bins."
+
+#: .\core\content.py:312
+msgid "Предлагате ли съдове за разделно събиране?"
+msgstr "Do you offer recycling containers?"
+
+#: .\core\content.py:313
+msgid ""
+"Да — контейнери и метални кофи в три цвята: син за хартия, зелен за стъкло и"
+" жълт за пластмаса."
+msgstr ""
+"Yes: containers and metal bins in three colours, blue for paper, green for "
+"glass and yellow for plastic."
+
+#: .\core\content.py:317
+msgid "Работите ли с общини и обществени поръчки?"
+msgstr "Do you work with municipalities and public tenders?"
+
+#: .\core\content.py:318
+msgid ""
+"Да, продуктите ни са сертифицирани и подходящи за обществени поръчки. Можем "
+"да предоставим декларации за съответствие и протоколи от изпитвания."
+msgstr ""
+"Yes, our products are certified and suitable for public tenders. We can "
+"provide declarations of conformity and test reports."
+
+#: .\core\content.py:322
+msgid "Какво означават сертификатите ISO 9001, 14001 и 45001?"
+msgstr "What do the ISO 9001, 14001 and 45001 certificates mean?"
+
+#: .\core\content.py:323
+msgid ""
+"Че качеството, опазването на околната среда и безопасността на работа при "
+"нас се проверяват от независим орган, а не само се обещават."
+msgstr ""
+"That our quality, environmental protection and workplace safety are checked "
+"by an independent body, not just promised."
+
+#: .\core\content.py:349
+msgid ""
+"Политиката ни изразява виждането на ръководството за бъдещото развитие и "
+"усъвършенстване на организацията и е основен инструмент за реализирането на "
+"стратегията, визията и мисията на дружеството."
+msgstr ""
+"Our policy expresses the management’s view of the future development and "
+"improvement of the organisation and is the main tool for achieving the "
+"company’s strategy, vision and mission."
+
+#: .\core\content.py:352
+msgid ""
+"Чрез внедряване, прилагане, поддържане и непрекъснато подобряване на "
+"системата за управление на качеството, околната среда, здравето и "
+"безопасността при работа съгласно изискванията на ISO 9001:2015, ISO "
+"14001:2015 и ISO 45001:2018, ние се стремим към:"
+msgstr ""
+"By introducing, applying, maintaining and continually improving our quality,"
+" environmental and occupational health and safety management system in line "
+"with ISO 9001:2015, ISO 14001:2015 and ISO 45001:2018, we aim for:"
+
+#: .\core\content.py:356
+msgid ""
+"Удовлетворяване на изискванията на клиентите и други заинтересовани страни, "
+"опазване на околната среда и грижа за здравето и безопасността при спазване "
+"на приложимите законови и нормативни изисквания към продуктите и услугите "
+"ни."
+msgstr ""
+"Meeting the requirements of customers and other interested parties, "
+"protecting the environment and caring for health and safety, in compliance "
+"with the legal and regulatory requirements that apply to our products and "
+"services."
+
+#: .\core\content.py:359
+msgid "лоялност към Дружеството и клиентите"
+msgstr "loyalty to the Company and its customers"
+
+#: .\core\content.py:360
+msgid "екипност"
+msgstr "teamwork"
+
+#: .\core\content.py:361
+msgid "професионализъм при решаване на възложените задачи"
+msgstr "professionalism in carrying out assigned tasks"
+
+#: .\core\content.py:362
+msgid ""
+"В съответствие с така обявената ПОЛИТИКА, стратегията на ръководството е "
+"изграждане на фирмена култура в синхрон с мисията на дружеството, насочена "
+"към:"
+msgstr ""
+"In line with this POLICY, the management’s strategy is to build a company "
+"culture in step with the company’s mission, aimed at:"
+
+#: .\core\content.py:365
+msgid ""
+"Непрекъснато подобряване качеството на предлаганите продукти и услуги, "
+"условията на труд и въздействието от аспектите върху околната среда."
+msgstr ""
+"Continually improving the quality of our products and services, working "
+"conditions and our environmental impact."
+
+#: .\core\content.py:367
+msgid ""
+"Организиране и планиране на дейността на Дружеството чрез внедряване на "
+"системи за работа, опазващи околната среда, съхраняващи здравето и "
+"безопасността на всички наши служители и заинтересовани страни, които могат "
+"да бъдат засегнати от нашите дейности, услуги или продукти."
+msgstr ""
+"Organising and planning the Company’s activities through working systems "
+"that protect the environment and safeguard the health and safety of all our "
+"employees and of interested parties who may be affected by our activities, "
+"services or products."
+
+#: .\core\content.py:371
+msgid ""
+"Непрекъснато проучване и удовлетворяване на изискванията и очакванията както"
+" на клиентите така и на персонала, с цел предлагане на подходящи продукти и "
+"работни условия."
+msgstr ""
+"Continually studying and meeting the requirements and expectations of both "
+"customers and staff, so as to offer suitable products and working "
+"conditions."
+
+#: .\core\content.py:374
+msgid ""
+"Управление на дейностите и ресурсите като процеси, което ще осигури "
+"визуализиране на взаимовръзките между тях, подобряване на екипната среда и "
+"повишаване на финансовите резултати."
+msgstr ""
+"Managing activities and resources as processes, making the links between "
+"them visible, improving teamwork and raising financial results."
+
+#: .\core\content.py:377
+msgid ""
+"Ефикасно управление на взаимосвързаните процеси чрез осигуряване на "
+"непрекъснати подобрения и чрез осигуряване и поддържане на безопасна, "
+"здравословна и отговаряща на всички изисквания работна среда."
+msgstr ""
+"Managing interrelated processes effectively through continual improvement "
+"and by providing and maintaining a safe, healthy and fully compliant working"
+" environment."
+
+#: .\core\content.py:380
+msgid ""
+"Удовлетворяване на потребностите на персонала чрез оценяване на неговите "
+"знания и умения, осигуряване на подходящо обучение за поддържане на "
+"квалификацията и стимулиране на неговата творческа активност."
+msgstr ""
+"Meeting staff needs by assessing their knowledge and skills, providing "
+"suitable training to maintain their qualifications and encouraging their "
+"creativity."
+
+#: .\core\content.py:383
+msgid ""
+"Установяване и усъвършенстване на взаимноизгодни взаимоотношения с "
+"одобрените доставчици."
+msgstr ""
+"Building and improving mutually beneficial relationships with approved "
+"suppliers."
+
+#: .\core\content.py:385
+msgid ""
+"Осигуряване и проверка изпълнението на ангажиментите относно качество, ОС, "
+"ЗБУТ през определени интервали от време."
+msgstr ""
+"Ensuring and checking at set intervals that our commitments on quality, the "
+"environment and occupational health and safety are met."
+
+#: .\core\content.py:387
+msgid ""
+"Осигуряване на достатъчна информация, консултиране и участие на работниците,"
+" инструкции, обучение и наблюдение за да могат всички наши работници да "
+"осъзнават опасностите и риска в работа и отговорно и безопасно да извършват "
+"дейностите си."
+msgstr ""
+"Providing enough information, consultation and participation, instruction, "
+"training and supervision for all our workers to understand the hazards and "
+"risks of their work and to carry it out responsibly and safely."
+
+#: .\core\content.py:390
+msgid ""
+"Стремеж без професионални заболявания, тежки злополуки, наранявания и други "
+"инциденти, чрез организирано превантивно управление."
+msgstr ""
+"Striving for zero occupational illness, serious accidents, injuries and "
+"other incidents through organised preventive management."
+
+#: .\core\content.py:392
+msgid ""
+"Регистриране и разследване на всеки инцидент, злополука и професионално "
+"заболяване, като аргументираните решения и предприетите мерки бъдат широко "
+"разпространявани и внедрени за понижаване рисковете на работното място."
+msgstr ""
+"Recording and investigating every incident, accident and occupational "
+"illness, and sharing and applying the resulting decisions and measures "
+"widely to reduce workplace risks."
+
+#: .\core\content.py:395
+msgid ""
+"Използване на оценка на риска като основен инструмент за решаване проблемите"
+" на безопасността и здравето при работа."
+msgstr ""
+"Using risk assessment as the main tool for solving occupational health and "
+"safety problems."
+
+#: .\core\content.py:397
+msgid ""
+"Насърчаване и съдействане за опазване на околната среда и предотвратяване на"
+" замърсяването като прилагаме най-добрите техники, за да постигнем това в "
+"баланс със социално икономическите потребности."
+msgstr ""
+"Promoting and supporting environmental protection and pollution prevention "
+"by applying the best techniques, balanced with social and economic needs."
+
+#: .\core\content.py:400
+msgid ""
+"Активно участие във възстановяване на щети и предотвратяване на рискове за "
+"околната среда свързани с нашата дейност."
+msgstr ""
+"Taking an active part in repairing damage and preventing environmental risks"
+" related to our activities."
+
+#: .\core\content.py:402
+msgid "Преработване, рециклиране или оползотворяване на отпадъци."
+msgstr "Processing, recycling or recovering waste."
+
+#: .\core\content.py:403
+msgid ""
+"Стремеж към разумното и ефикасно потребление на ресурси – вода, енергия, "
+"суровини и материали."
+msgstr ""
+"Striving for responsible and efficient use of resources: water, energy, raw "
+"materials and supplies."
+
+#: .\core\content.py:405
+msgid ""
+"Поддържане висока степен на контрол на процесите и минимизиране "
+"въздействията на вредни вещества във въздуха, водите и почвите."
+msgstr ""
+"Keeping a high degree of process control and minimising the impact of "
+"harmful substances on air, water and soil."
+
+#: .\core\content.py:407
+msgid ""
+"Идентифициране аспектите на ОС, рисковете за здравето и безопасността при "
+"закупуване и/или използване на стоки, съоръжения и услуги, и уведомяване на "
+"доставчиците и контрагентите за съответните ни изисквания в процеса на "
+"подбора им."
+msgstr ""
+"Identifying environmental aspects and health and safety risks when buying "
+"and/or using goods, equipment and services, and informing suppliers and "
+"contractors of our requirements when selecting them."
+
+#: .\core\content.py:411
+msgid ""
+"Осигуряване на надеждна комуникация по всички аспекти на околната среда, "
+"аспекти на здравето, условията на труд и безопасността при работа между "
+"ръководство и работници."
+msgstr ""
+"Ensuring reliable communication between management and workers on all "
+"environmental, health, working-condition and safety matters."
+
+#: .\core\content.py:414
+msgid ""
+"Спазване на приложимата нормативна уредба за здравословни и безопасни "
+"условия на труд и околна среда, привеждайки изцяло политиката на дружествата"
+" в съответствие с политиката по качество, ОС и ЗБУТ на Република България и "
+"своевременно откликвайки на настъпващи промени."
+msgstr ""
+"Complying with the applicable rules on healthy and safe working conditions "
+"and the environment, bringing the company’s policy fully in line with the "
+"quality, environmental and occupational health and safety policy of the "
+"Republic of Bulgaria, and responding promptly to changes."
+
+#: .\core\content.py:418
+msgid ""
+"Отчитане нежеланите събития като предизвикателство непрекъснато да правим "
+"подобрения, благоприятни за цялата организация."
+msgstr ""
+"Treating unwanted events as a challenge to keep making improvements that "
+"benefit the whole organisation."
+
+#: .\core\content.py:420
+msgid ""
+"Провеждане на мерки за непрекъснато подобряване на интегрираната системата "
+"за управление чрез прилагане на постулатите на цикъла “планиране, "
+"осъществяване, проверка и действие”."
+msgstr ""
+"Continually improving the integrated management system by applying the "
+"“plan, do, check, act” cycle."
+
+#: .\core\content.py:423
+msgid ""
+"Следвайки нашите принципи, ние си поставяме годишни цели в подкрепа на тази "
+"политика и ги преразглеждаме периодично. Във всички аспекти на нашата "
+"дейност ние се ангажираме с добруването на нашия персонал, клиентите ни и "
+"обществото, като стремежът ни е непрекъснато да ги подобряваме в "
+"съответствие с най-добрите практики."
+msgstr ""
+"Following our principles, we set annual objectives in support of this policy"
+" and review them regularly. In every aspect of our work we are committed to "
+"the well-being of our staff, our customers and society, and strive to keep "
+"improving it in line with best practice."
+
+#: .\core\content.py:428
+msgid ""
+"Личното си участие и отговорност за осигуряване на необходимите финансови и "
+"човешки ресурси за прилагане, поддържане и непрекъснато подобряване на "
+"интегрираната системата за управление съгласно изискванията на ISO "
+"9001:2015, ISO 14001:2015 и ISO 45001:2018."
+msgstr ""
+"Our personal involvement and responsibility for providing the financial and "
+"human resources needed to apply, maintain and continually improve the "
+"integrated management system in line with ISO 9001:2015, ISO 14001:2015 and "
+"ISO 45001:2018."
+
+#: .\core\content.py:432
+msgid ""
+"Да осъществяваме преглед на целите по качеството, опазване на околната "
+"среда, здравето и безопасността при работа и оценявам степента на "
+"постигането им."
+msgstr ""
+"To review our quality, environmental and occupational health and safety "
+"objectives and assess how far they are achieved."
+
+#: .\core\content.py:434
+msgid ""
+"Да осъществяваме периодично преглед на политиката за да се осигури нейната "
+"непрекъсната приложимост за дружеството."
+msgstr "To review the policy regularly to keep it relevant to the company."
+
+#: .\core\content.py:436
+msgid ""
+"Да насърчаваме и участваме в изграждане на култура на безопасно поведение "
+"чрез следване и изпълнение на тази политика"
+msgstr ""
+"To encourage and take part in building a culture of safe behaviour by "
+"following and carrying out this policy"
+
+#: .\core\content.py:438
+msgid "От Ръководството на РИЛА-СНМ ЕООД"
+msgstr "The Management of RILA-SNM EOOD"
+
+#: .\core\content.py:439
+msgid "Последна актуализация: Юни 2020 г."
+msgstr "Last updated: June 2020"
+
+#: .\core\seo.py:59 .\core\seo.py:150
+msgid "България"
+msgstr "Bulgaria"
+
+#: .\core\seo.py:257 .\templates\partials\header.html:11
+#: .\templates\projects\project_detail.html:42
+msgid "Начало"
+msgstr "Home"
+
+#: .\core\views.py:32
+msgid ""
+"Производител на контейнери за отпадъци, метални кофи, паркови кошчета и "
+"метални конструкции по проект. Завод в гр. Рила от 1971 г. ISO 9001, 14001, "
+"45001."
+msgstr ""
+"Manufacturer of waste containers, metal bins, park litter bins and made-to-"
+"order metal structures. Plant in Rila, Bulgaria, since 1971. ISO 9001, "
+"14001, 45001."
+
+#: .\core\views.py:36
+#, python-format
+msgid "Метални контейнери и конструкции | %(name)s, гр. Рила"
+msgstr "Metal containers and structures | %(name)s, Bulgaria"
+
+#: .\core\views.py:64
+msgid "За нас — завод за метални изделия в гр. Рила от 1971 г."
+msgstr "About us — metal products plant in Rila, Bulgaria, since 1971"
+
+#: .\core\views.py:65 .\templates\core\home.html:151
+msgid "Повече от 50 години занаят. Същата грижа за всеки детайл."
+msgstr "More than 50 years of craft. The same care for every detail."
+
+#: .\core\views.py:66 .\core\views.py:73 .\templates\core\home.html:150
+#: .\templates\partials\footer.html:69 .\templates\partials\header.html:12
+msgid "За нас"
+msgstr "About us"
+
+#: .\core\views.py:67
+msgid ""
+"Семейно предприятие и завод за метални изделия в подножието на Рила, основан"
+" през 1971 г. Вижте историята, капацитета и мисията на РИЛА-СНМ."
+msgstr ""
+"A family business and metal products plant at the foot of the Rila "
+"mountains, founded in 1971. Read about the history, capacity and mission of "
+"RILA-SNM."
+
+#: .\core\views.py:79
+msgid "Услуги за метална обработка — рязане, огъване, заваряване"
+msgstr "Metalworking services — cutting, bending, welding"
+
+#: .\core\views.py:80
+msgid "Металообработка на ишлеме и изработка по проект"
+msgstr "Contract metalworking and made-to-order manufacturing"
+
+#: .\core\views.py:81 .\core\views.py:92 .\core\views.py:100
+#: .\core\views.py:121 .\templates\404.html:15 .\templates\core\home.html:166
+#: .\templates\partials\footer.html:57 .\templates\partials\footer.html:58
+#: .\templates\partials\header.html:14
+msgid "Услуги"
+msgstr "Services"
+
+#: .\core\views.py:82
+msgid ""
+"Разкрой на рулони, абкант, гилотина, плазмено и лазерно рязане, заваряване, "
+"прахово боядисване и метални конструкции по проект — завод в гр. Рила."
+msgstr ""
+"Coil cutting, press brake, guillotine, plasma and laser cutting, welding, "
+"powder coating and made-to-order metal structures. Plant in Rila, Bulgaria."
+
+#: .\core\views.py:87
+msgid ""
+"Нямате нужда от готов продукт, а от детайл, възел или цяла конструкция?"
+msgstr ""
+"Need a part, an assembly or a whole structure rather than a ready-made "
+"product?"
+
+#: .\core\views.py:88
+msgid ""
+"Цехът ни поема цялата верига — от рулона ламарина до боядисаното изделие."
+msgstr ""
+"Our workshop covers the whole chain, from the steel coil to the painted "
+"product."
+
+#: .\core\views.py:136
+msgid "Често задавани въпроси за контейнери и метални изделия"
+msgstr "Frequently asked questions about containers and metal products"
+
+#: .\core\views.py:137
+msgid "Добре е да знаете"
+msgstr "Good to know"
+
+#: .\core\views.py:138
+msgid ""
+"Отговори на въпросите, които общини, фирми и строители ни задават най-често."
+msgstr ""
+"Answers to the questions municipalities, companies and builders ask us most "
+"often."
+
+#: .\core\views.py:139 .\core\views.py:145 .\templates\core\faq.html:6
+#: .\templates\partials\footer.html:74
+msgid "Въпроси и отговори"
+msgstr "Questions and answers"
+
+#: .\core\views.py:140
+msgid ""
+"Каква е разликата между контейнер „Бобър“ и „Ракла“, какви стандарти "
+"спазваме, работим ли по проект и с обществени поръчки — отговори от РИЛА-"
+"СНМ."
+msgstr ""
+"The difference between the “Bobar” and “Rakla” containers, the standards we "
+"meet, made-to-order work and public tenders: answers from RILA-SNM."
+
+#: .\core\views.py:153
+msgid "Сертификати ISO 9001, 14001, 45001 и политика по качество"
+msgstr "ISO 9001, 14001 and 45001 certificates and quality policy"
+
+#: .\core\views.py:154
+msgid "Сертификати и политика по качество"
+msgstr "Certificates and quality policy"
+
+#: .\core\views.py:155
+msgid ""
+"Качеството, опазването на околната среда и безопасността при работа в завода"
+" са уредени в интегрирана система за управление, сертифицирана по три "
+"стандарта. Продуктите ни имат и сертификати за съответствие."
+msgstr ""
+"Quality, environmental protection and workplace safety at the plant are "
+"governed by an integrated management system certified to three standards. "
+"Our products also hold certificates of conformity."
+
+#: .\core\views.py:158 .\templates\core\home.html:217
+msgid "Качество"
+msgstr "Quality"
+
+#: .\core\views.py:159
+msgid ""
+"РИЛА-СНМ работи по сертифицирана система за управление съгласно ISO "
+"9001:2015, ISO 14001:2015 и ISO 45001:2018. Вижте сертификатите и политиката"
+" ни."
+msgstr ""
+"RILA-SNM works to a management system certified to ISO 9001:2015, ISO "
+"14001:2015 and ISO 45001:2018. See our certificates and policy."
+
+#: .\core\views.py:164 .\templates\core\about.html:47
+#: .\templates\partials\footer.html:42 .\templates\partials\footer.html:72
+#: .\templates\partials\header.html:15
+msgid "Сертификати"
+msgstr "Certificates"
+
+#: .\core\views.py:174 .\core\views.py:181 .\templates\partials\footer.html:82
+msgid "Политика за поверителност"
+msgstr "Privacy policy"
+
+#: .\core\views.py:175
+msgid "Какви лични данни събираме чрез този сайт, защо и какви са правата ви."
+msgstr ""
+"What personal data we collect through this site, why, and what your rights "
+"are."
+
+#: .\core\views.py:176 .\core\views.py:188
+msgid "Правна информация"
+msgstr "Legal information"
+
+#: .\core\views.py:177
+msgid ""
+"Как РИЛА-СНМ ЕООД обработва личните данни, изпратени чрез формите за "
+"запитване и контакт на сайта, и какви са правата ви съгласно GDPR."
+msgstr ""
+"How RILA-SNM EOOD handles personal data sent through the site’s enquiry and "
+"contact forms, and your rights under the GDPR."
+
+#: .\core\views.py:186 .\core\views.py:194 .\templates\partials\footer.html:82
+msgid "Политика за бисквитките"
+msgstr "Cookie policy"
+
+#: .\core\views.py:187
+msgid "Кои бисквитки използва сайтът и защо не ви молим за съгласие."
+msgstr "Which cookies the site uses and why we do not ask for your consent."
+
+#: .\core\views.py:189
+msgid ""
+"Сайтът на РИЛА-СНМ използва само технически необходими бисквитки, без "
+"реклама и проследяване. Вижте кои са и колко време се пазят."
+msgstr ""
+"The RILA-SNM website uses only strictly necessary cookies, with no "
+"advertising or tracking. See which they are and how long they last."
+
+#: .\news\views.py:15
+msgid "Новини от завода"
+msgstr "News from the plant"
+
+#: .\news\views.py:16
+msgid "Нови машини, проекти и какво се случва в цеха."
+msgstr "New machines, projects and what is happening in the workshop."
+
+#: .\news\views.py:17 .\news\views.py:25 .\news\views.py:34 .\news\views.py:46
+#: .\templates\core\home.html:260 .\templates\news\news_list.html:6
+#: .\templates\partials\footer.html:73
+msgid "Новини"
+msgstr "News"
+
+#: .\news\views.py:18
+msgid ""
+"Актуална информация от РИЛА-СНМ ЕООД: инвестиции, европейски проекти и "
+"новини от завода в гр. Рила."
+msgstr ""
+"Latest from RILA-SNM EOOD: investments, EU projects and news from the plant "
+"in Rila, Bulgaria."
+
+#: .\projects\views.py:11
+msgid "Изпращате идея или чертеж"
+msgstr "You send an idea or a drawing"
+
+#: .\projects\views.py:12
+msgid ""
+"Скица на ръка, PDF или CAD файл (DWG, DXF, STEP), снимка на образец — "
+"каквото имате."
+msgstr ""
+"A hand sketch, a PDF or CAD file (DWG, DXF, STEP), a photo of a sample: "
+"whatever you have."
+
+#: .\projects\views.py:13
+msgid "Инженерите ни предлагат решение"
+msgstr "Our engineers propose a solution"
+
+#: .\projects\views.py:14
+msgid ""
+"Уточняваме материала, размерите и покритието и ви изпращаме оферта с цена и "
+"срок."
+msgstr ""
+"We agree the material, dimensions and finish and send you a quotation with "
+"price and lead time."
+
+#: .\projects\views.py:15
+msgid "Произвеждаме в завода в Рила"
+msgstr "We make it at our plant in Rila"
+
+#: .\projects\views.py:16
+msgid ""
+"Рязане, огъване, заваряване и прахово боядисване — всичко под един покрив."
+msgstr "Cutting, bending, welding and powder coating, all under one roof."
+
+#: .\projects\views.py:24 .\projects\views.py:102
+#: .\templates\core\home.html:190 .\templates\partials\header.html:18
+msgid "Проекти"
+msgstr "Projects"
+
+#: .\projects\views.py:41
+msgid "Проекти с европейско финансиране"
+msgstr "EU-funded projects"
+
+#: .\projects\views.py:42 .\templates\core\home.html:196
+#: .\templates\partials\footer.html:70 .\templates\partials\header.html:22
+#: .\templates\projects\project_list.html:42
+msgid "Проекти с Европейско финансиране"
+msgstr "EU-funded projects"
+
+#: .\projects\views.py:43
+msgid ""
+"С подкрепата на европейските програми обновихме машинния парк, увеличихме "
+"капацитета и подготвихме производството за кръгова икономика."
+msgstr ""
+"With support from EU programmes we renewed our machinery, increased capacity"
+" and prepared our production for the circular economy."
+
+#: .\projects\views.py:45
+msgid ""
+"Проекти на РИЛА-СНМ ЕООД, съфинансирани от Европейския съюз по програмите "
+"„Иновации и конкурентоспособност“ и „Конкурентоспособност и иновации“."
+msgstr ""
+"RILA-SNM EOOD projects co-funded by the European Union under the “Innovation"
+" and Competitiveness” and “Competitiveness and Innovation” programmes."
+
+#: .\projects\views.py:52
+msgid "Реализирани проекти — метални конструкции и изделия"
+msgstr "Completed projects — metal structures and products"
+
+#: .\projects\views.py:53 .\templates\core\home.html:203
+#: .\templates\partials\footer.html:71 .\templates\partials\header.html:23
+msgid "Реализирани Проекти"
+msgstr "Completed projects"
+
+#: .\projects\views.py:54
+msgid ""
+"Метални конструкции и изделия, които сме произвели за общини, фирми и "
+"строителни обекти — от чертежа до готовото изделие."
+msgstr ""
+"Metal structures and products we have made for municipalities, companies and"
+" building sites, from drawing to finished product."
+
+#: .\projects\views.py:56
+msgid ""
+"Реализирани проекти на РИЛА-СНМ: метални конструкции и изделия, произведени "
+"за общини и фирми в завода ни в гр. Рила."
+msgstr ""
+"Completed RILA-SNM projects: metal structures and products made for "
+"municipalities and companies at our plant in Rila, Bulgaria."
+
+#: .\projects\views.py:61 .\templates\core\home.html:89
+msgid "Всички"
+msgstr "All"
+
+#: .\projects\views.py:62
+msgid "Стандартни"
+msgstr "Standard"
+
+#: .\projects\views.py:63 .\templates\catalog\product_list.html:38
+#: .\templates\core\home.html:135 .\templates\core\services.html:12
+#: .\templates\partials\project_card.html:4
+msgid "По поръчка"
+msgstr "Made to order"
+
+#: .\templates\404.html:3
+msgid "Страницата не е намерена"
+msgstr "Page not found"
+
+#: .\templates\404.html:10
+msgid "Грешка 404"
+msgstr "Error 404"
+
+#: .\templates\404.html:11
+msgid "Тази страница не съществува"
+msgstr "This page does not exist"
+
+#: .\templates\404.html:12
+msgid "Адресът може да е променен. Опитайте от някое от тези места:"
+msgstr "The address may have changed. Try one of these pages:"
+
+#: .\templates\base.html:54
+msgid "Към съдържанието"
+msgstr "Skip to content"
+
+#: .\templates\catalog\category_detail.html:6
+msgid "Продукти в категорията"
+msgstr "Products in this category"
+
+#: .\templates\catalog\category_detail.html:15
+msgid "Каталогът се обновява. Свържете се с нас за актуална информация."
+msgstr "The catalogue is being updated. Contact us for current information."
+
+#: .\templates\catalog\category_detail.html:23
+msgid "Какво да знаете"
+msgstr "What to know"
+
+#: .\templates\catalog\category_detail.html:32
+msgid "Други категории"
+msgstr "Other categories"
+
+#: .\templates\catalog\product_detail.html:53
+msgid "Уголемете снимката"
+msgstr "Enlarge the photo"
+
+#: .\templates\catalog\product_detail.html:73
+msgid "Капаци"
+msgstr "Lids"
+
+#: .\templates\catalog\product_detail.html:74
+msgid "Капаци:"
+msgstr "Lids:"
+
+#: .\templates\catalog\product_detail.html:88
+#: .\templates\catalog\product_detail.html:90
+msgid "Вариант"
+msgstr "Version"
+
+#: .\templates\catalog\product_detail.html:110
+msgid "Друг цвят — по ваш избор."
+msgstr "Other colours of your choice."
+
+#: .\templates\catalog\product_detail.html:110
+msgid "Боядисваме в цвят по ваш избор — посочете го в запитването."
+msgstr "We paint in the colour of your choice; mention it in your enquiry."
+
+#: .\templates\catalog\product_detail.html:117
+#: .\templates\contacts\contact.html:42 .\templates\core\home.html:34
+#: .\templates\core\home.html:243 .\templates\core\service_detail.html:17
+#: .\templates\partials\cta.html:8 .\templates\partials\header.html:32
+#: .\templates\partials\mobile_bar.html:3
+msgid "Поискайте оферта"
+msgstr "Request a quotation"
+
+#: .\templates\catalog\product_detail.html:120
+msgid "Спецификация (PDF)"
+msgstr "Specification (PDF)"
+
+#: .\templates\catalog\product_detail.html:123
+msgid "Всички характеристики ↓"
+msgstr "All specifications ↓"
+
+#: .\templates\catalog\product_detail.html:126
+msgid "Собствено производство в гр. Рила"
+msgstr "Made in our own plant in Rila, Bulgaria"
+
+#: .\templates\catalog\product_detail.html:127
+msgid "Сертифицирано качество"
+msgstr "Certified quality"
+
+#: .\templates\catalog\product_detail.html:128
+msgid "По избор — PVC покривало с ластично въже"
+msgstr "Optional PVC cover with elastic rope"
+
+#: .\templates\catalog\product_detail.html:129
+msgid "Изработка по ваши размери и цвят"
+msgstr "Made to your dimensions and colour"
+
+#: .\templates\catalog\product_detail.html:139
+msgid "Характеристики на продукта"
+msgstr "Product specifications"
+
+#: .\templates\catalog\product_detail.html:143
+#, python-format
+msgid "Технически данни на %(name)s"
+msgstr "Technical data for %(name)s"
+
+#: .\templates\catalog\product_detail.html:176
+#, python-format
+msgid "Чертеж с размери на %(name)s"
+msgstr "Dimensional drawing of %(name)s"
+
+#: .\templates\catalog\product_detail.html:179
+msgid "Чертеж с размери · натиснете за пълен размер"
+msgstr "Dimensional drawing · click for full size"
+
+#: .\templates\catalog\product_detail.html:186
+msgid "Изтеглете спецификацията (PDF)"
+msgstr "Download the specification (PDF)"
+
+#: .\templates\catalog\product_detail.html:188
+msgid "За търгове и вътрешно одобрение — с всички данни от тази страница."
+msgstr "For tenders and internal approval, with all the data on this page."
+
+#: .\templates\catalog\product_detail.html:205 .\templates\core\home.html:246
+#: .\templates\partials\product_card.html:30
+msgid "Запитване"
+msgstr "Enquiry"
+
+#: .\templates\catalog\product_detail.html:206
+#, python-format
+msgid "Оферта за „%(name)s“"
+msgstr "Quotation for %(name)s"
+
+#: .\templates\catalog\product_detail.html:208
+msgid ""
+"Кажете ни какво количество ви трябва — ще ви върнем цена и срок за "
+"изработка. Ако ви трябват други размери или цвят, напишете го в съобщението."
+msgstr ""
+"Tell us the quantity you need and we will reply with a price and lead time. "
+"If you need other dimensions or colours, say so in your message."
+
+#: .\templates\catalog\product_detail.html:223
+msgid "Може да ви е полезно още"
+msgstr "You may also find useful"
+
+#: .\templates\catalog\product_detail.html:226 .\templates\core\home.html:78
+msgid "Предишен продукт"
+msgstr "Previous product"
+
+#: .\templates\catalog\product_detail.html:229 .\templates\core\home.html:81
+msgid "Следващ продукт"
+msgstr "Next product"
+
+#: .\templates\catalog\product_detail.html:249
+#, python-format
+msgid "Снимки на %(name)s"
+msgstr "Photos of %(name)s"
+
+#: .\templates\catalog\product_detail.html:254
+msgid "Затворете"
+msgstr "Close"
+
+#: .\templates\catalog\product_detail.html:258
+msgid "Предишна снимка"
+msgstr "Previous photo"
+
+#: .\templates\catalog\product_detail.html:261
+msgid "Следваща снимка"
+msgstr "Next photo"
+
+#: .\templates\catalog\product_list.html:8
+msgid "Категории"
+msgstr "Categories"
+
+#: .\templates\catalog\product_list.html:39 .\templates\core\home.html:137
+msgid "Примери за индивидуални проекти"
+msgstr "Examples of custom projects"
+
+#: .\templates\catalog\product_list.html:40
+msgid ""
+"Изделия и конструкции, които сме произвели по чертеж или идея на клиента."
+msgstr ""
+"Products and structures we have made from a customer’s drawing or idea."
+
+#: .\templates\catalog\product_list.html:43
+msgid "Всички индивидуални проекти"
+msgstr "All custom projects"
+
+#: .\templates\catalog\product_list.html:55
+msgid "Не намирате точния размер?"
+msgstr "Can’t find the exact size?"
+
+#: .\templates\catalog\product_list.html:55
+msgid "Произвеждаме и по ваш проект — изпратете ни чертеж или скица."
+msgstr "We also make to your design; send us a drawing or a sketch."
+
+#: .\templates\contacts\contact.html:6
+msgid "Контактна информация и форми"
+msgstr "Contact details and forms"
+
+#: .\templates\contacts\contact.html:10 .\templates\partials\footer.html:6
+msgid "Адрес"
+msgstr "Address"
+
+#: .\templates\contacts\contact.html:11
+#, python-format
+msgid "%(code)s гр. %(city)s, %(street)s"
+msgstr "%(street)s, %(code)s %(city)s, Bulgaria"
+
+#: .\templates\contacts\contact.html:12
+msgid "Вижте на картата ↗"
+msgstr "View on the map ↗"
+
+#: .\templates\contacts\contact.html:15
+#: .\templates\partials\facebook_link.html:2
+#, python-format
+msgid "%(name)s във Facebook (отваря се в нов прозорец)"
+msgstr "%(name)s on Facebook (opens in a new window)"
+
+#: .\templates\contacts\contact.html:17
+msgid "Новини от завода и готови поръчки."
+msgstr "News from the plant and finished orders."
+
+#: .\templates\contacts\contact.html:18
+#: .\templates\partials\facebook_link.html:4
+msgid "Последвайте ни във Facebook"
+msgstr "Follow us on Facebook"
+
+#: .\templates\contacts\contact.html:21 .\templates\partials\footer.html:11
+msgid "Телефони"
+msgstr "Phone numbers"
+
+#: .\templates\contacts\contact.html:26 .\templates\partials\footer.html:16
+msgid "Факс"
+msgstr "Fax"
+
+#: .\templates\contacts\contact.html:30
+msgid "Имейл и работно време"
+msgstr "Email and opening hours"
+
+#: .\templates\contacts\contact.html:35 .\templates\partials\footer.html:29
+msgid "Работно време"
+msgstr "Opening hours"
+
+#: .\templates\contacts\contact.html:41
+msgid "Вид запитване"
+msgstr "Type of enquiry"
+
+#: .\templates\contacts\contact.html:43
+msgid "Общ въпрос"
+msgstr "General question"
+
+#: .\templates\contacts\contact.html:62
+msgid "Изпратете съобщение"
+msgstr "Send message"
+
+#: .\templates\contacts\contact.html:67
+#: .\templates\partials\inquiry_form.html:29
+msgid "Използваме данните от формата само за да отговорим на запитването ви."
+msgstr "We use the data from this form only to answer your enquiry."
+
+#: .\templates\contacts\contact.html:67
+#: .\templates\partials\inquiry_form.html:29
+msgid "Как обработваме личните данни"
+msgstr "How we handle personal data"
+
+#: .\templates\contacts\contact.html:78
+#, python-format
+msgid "%(street)s, %(code)s гр. %(city)s"
+msgstr "%(street)s, %(code)s %(city)s, Bulgaria"
+
+#: .\templates\contacts\contact.html:81
+msgid "Покажи картата"
+msgstr "Show the map"
+
+#: .\templates\contacts\contact.html:82
+msgid "Упътване ↗"
+msgstr "Directions ↗"
+
+#: .\templates\contacts\contact.html:84
+msgid "Картата се зарежда от Google Maps след натискане."
+msgstr "The map loads from Google Maps when you press the button."
+
+#: .\templates\core\about.html:6
+msgid "Завод РИЛА-СНМ в цифри"
+msgstr "The RILA-SNM plant in figures"
+
+#: .\templates\core\about.html:22
+msgid "Историята ни"
+msgstr "Our history"
+
+#: .\templates\core\about.html:23
+msgid "От завод на „Кремиковци“ до семейно предприятие"
+msgstr "From a Kremikovtzi plant to a family business"
+
+#: .\templates\core\about.html:27
+msgid "Основни моменти от историята"
+msgstr "Milestones"
+
+#: .\templates\core\about.html:37
+msgid "Нашите клиенти"
+msgstr "Our customers"
+
+#: .\templates\core\about.html:38
+msgid "Работим с общини и фирми, които разчитат на нас от години"
+msgstr ""
+"We work with municipalities and companies that have relied on us for years"
+
+#: .\templates\core\about.html:39
+msgid "Сред клиентите ни:"
+msgstr "Our customers include:"
+
+#: .\templates\core\about.html:39
+msgid "[ИМЕНА НА КЛИЕНТИ]"
+msgstr "[CUSTOMER NAMES]"
+
+#: .\templates\core\about.html:40
+msgid "В числа:"
+msgstr "In numbers:"
+
+#: .\templates\core\about.html:40
+msgid "[ЧИСЛА: брой контейнери на година, брой общини]"
+msgstr "[FIGURES: containers per year, number of municipalities]"
+
+#: .\templates\core\about.html:41
+msgid "[ЕДНА ПРЕПОРЪКА]"
+msgstr "[ONE TESTIMONIAL]"
+
+#: .\templates\core\about.html:45
+msgid "В какво вярваме"
+msgstr "What we believe in"
+
+#: .\templates\core\about.html:55
+msgid "Да работим заедно"
+msgstr "Let’s work together"
+
+#: .\templates\core\about.html:55
+msgid ""
+"Разкажете ни за вашия проект — инженерният ни отдел ще предложи решение."
+msgstr ""
+"Tell us about your project and our engineering department will propose a "
+"solution."
+
+#: .\templates\core\certificates.html:9
+msgid "Сертификати за система за управление"
+msgstr "Management system certificates"
+
+#: .\templates\core\certificates.html:14
+#, python-format
+msgid "Отвори сертификат %(edition)s в пълен размер"
+msgstr "Open the %(edition)s certificate at full size"
+
+#: .\templates\core\certificates.html:15
+#, python-format
+msgid "Сертификат %(edition)s на %(name)s"
+msgstr "%(edition)s certificate of %(name)s"
+
+#: .\templates\core\certificates.html:22 .\templates\core\certificates.html:52
+msgid "Сертификат №"
+msgstr "Certificate no."
+
+#: .\templates\core\certificates.html:23 .\templates\core\certificates.html:53
+msgid "Издаден от"
+msgstr "Issued by"
+
+#: .\templates\core\certificates.html:24 .\templates\core\certificates.html:54
+msgid "Валидност"
+msgstr "Valid"
+
+#: .\templates\core\certificates.html:25
+msgid "Първи сертификат"
+msgstr "First certified"
+
+#: .\templates\core\certificates.html:39
+msgid "Сертификати за съответствие на продуктите"
+msgstr "Product certificates of conformity"
+
+#: .\templates\core\certificates.html:44
+#, python-format
+msgid "Отвори „%(title)s“ в пълен размер"
+msgstr "Open “%(title)s” at full size"
+
+#: .\templates\core\certificates.html:51
+msgid "Стандарти"
+msgstr "Standards"
+
+#: .\templates\core\certificates.html:66
+msgid "Политика"
+msgstr "Policy"
+
+#: .\templates\core\certificates.html:67
+msgid "Политика по качество, околна среда, здраве и безопасност при работа"
+msgstr "Quality, environmental and occupational health and safety policy"
+
+#: .\templates\core\certificates.html:71
+msgid "Основни принципи"
+msgstr "Core principles"
+
+#: .\templates\core\certificates.html:75
+msgid "Стратегия на ръководството"
+msgstr "Management strategy"
+
+#: .\templates\core\certificates.html:81
+msgid "Декларираме"
+msgstr "We declare"
+
+#: .\templates\core\certificates.html:90
+msgid "Нужни са ви документи за търг?"
+msgstr "Need documents for a tender?"
+
+#: .\templates\core\certificates.html:90
+msgid ""
+"Можем да предоставим сертификати за съответствие и протоколи от изпитвания."
+msgstr "We can provide certificates of conformity and test reports."
+
+#: .\templates\core\faq.html:17
+msgid "Не намерихте отговор?"
+msgstr "Didn’t find an answer?"
+
+#: .\templates\core\faq.html:17
+msgid ""
+"Обадете ни се или ни пишете — инженерният отдел ще отговори на техническите "
+"въпроси."
+msgstr ""
+"Call or write to us; our engineering department will answer technical "
+"questions."
+
+#: .\templates\core\home.html:23
+#, python-format
+msgid "Завод за метални изделия · гр. Рила · от %(year)s&nbsp;г."
+msgstr "Metal products plant · Rila, Bulgaria · since %(year)s"
+
+#: .\templates\core\home.html:25
+msgid "Метални контейнери"
+msgstr "Metal containers"
+
+#: .\templates\core\home.html:26
+msgid "и конструкции,"
+msgstr "and structures,"
+
+#: .\templates\core\home.html:27
+msgid "направени да издържат."
+msgstr "built to last."
+
+#: .\templates\core\home.html:29
+msgid "За общини, строителни обекти, фирми и домове"
+msgstr "For municipalities, building sites, companies and homes"
+
+#: .\templates\core\home.html:31
+msgid ""
+"Повече от половин век в подножието на Рила произвеждаме контейнери за "
+"отпадъци, парково обзавеждане и метални конструкции по ваш проект. Собствен "
+"цех, сертифицирано качество и срокове, на които можете да разчитате."
+msgstr ""
+"For more than half a century, at the foot of the Rila mountains, we have "
+"made waste containers, park furniture and metal structures to your design. "
+"Our own workshop, certified quality and lead times you can rely on."
+
+#: .\templates\core\home.html:35
+msgid "Разгледайте продуктите"
+msgstr "See the products"
+
+#: .\templates\core\home.html:36
+msgid "Разгледайте услугите"
+msgstr "See the services"
+
+#: .\templates\core\home.html:40
+msgid ""
+"Продукти на РИЛА-СНМ: стоманен контейнер и две паркови кошчета със стикер "
+"„РИЛА-СНМ 1971“"
+msgstr ""
+"RILA-SNM products: a steel container and two park litter bins with a “RILA-"
+"SNM 1971” sticker"
+
+#: .\templates\core\home.html:52
+msgid "Превъртете надолу"
+msgstr "Scroll down"
+
+#: .\templates\core\home.html:60
+msgid "Контейнери „Бобър“"
+msgstr "“Bobar” containers"
+
+#: .\templates\core\home.html:60
+msgid "Контейнери „Ракла“"
+msgstr "“Rakla” containers"
+
+#: .\templates\core\home.html:60
+msgid "Метални кофи"
+msgstr "Metal bins"
+
+#: .\templates\core\home.html:61
+msgid "Паркови кошчета"
+msgstr "Park litter bins"
+
+#: .\templates\core\home.html:61
+msgid "Разделно събиране"
+msgstr "Recycling"
+
+#: .\templates\core\home.html:61
+msgid "Метални конструкции"
+msgstr "Metal structures"
+
+#: .\templates\core\home.html:88
+msgid "Филтър по категория"
+msgstr "Filter by category"
+
+#: .\templates\core\home.html:116
+msgid "Каталог"
+msgstr "Catalogue"
+
+#: .\templates\core\home.html:117
+msgid "Какво произвеждаме"
+msgstr "What we make"
+
+#: .\templates\core\home.html:123
+#, python-format
+msgid "%(n)s продукт"
+msgid_plural "%(n)s продукта"
+msgstr[0] "%(n)s product"
+msgstr[1] "%(n)s products"
+
+#: .\templates\core\home.html:126 .\templates\core\home.html:139
+msgid "Разгледайте"
+msgstr "Explore"
+
+#: .\templates\core\home.html:134
+#, python-format
+msgid "%(n)s проект"
+msgid_plural "%(n)s проекта"
+msgstr[0] "%(n)s project"
+msgstr[1] "%(n)s projects"
+
+#: .\templates\core\home.html:138
+msgid ""
+"Изделия и конструкции по ваш чертеж, скица или идея — от единични бройки до "
+"серии."
+msgstr ""
+"Products and structures from your drawing, sketch or idea, from one-offs to "
+"series."
+
+#: .\templates\core\home.html:155
+msgid ""
+"Започнахме през 1971&nbsp;г. като завод „Рила-ЗСНМ“, част от металургичния "
+"комбинат „Кремиковци“. Днес сме семейно предприятие, но сме на същото място "
+"— в подножието на Рила, по пътя към Рилския манастир."
+msgstr ""
+"We started in 1971 as the Rila-ZSNM plant, part of the Kremikovtzi steel "
+"works. Today we are a family business in the same place: at the foot of the "
+"Rila mountains, on the road to Rila Monastery."
+
+#: .\templates\core\home.html:157
+msgid "Научете повече за нас"
+msgstr "Learn more about us"
+
+#: .\templates\core\home.html:167
+msgid "Какво правим в цеха"
+msgstr "What we do in the workshop"
+
+#: .\templates\core\home.html:169
+msgid ""
+"Цехът ни работи и на ишлеме — от рулона ламарина до боядисаното изделие."
+msgstr ""
+"Our workshop also takes contract work, from the steel coil to the painted "
+"product."
+
+#: .\templates\core\home.html:170
+msgid "Вижте всички услуги"
+msgstr "See all services"
+
+#: .\templates\core\home.html:191
+msgid "Инвестираме в цеха, за да работим по-добре за вас"
+msgstr "We invest in the workshop to serve you better"
+
+#: .\templates\core\home.html:197
+msgid ""
+"Как обновихме машинния парк и увеличихме капацитета си с подкрепата на "
+"европейските програми."
+msgstr ""
+"How we renewed our machinery and increased our capacity with support from EU"
+" programmes."
+
+#: .\templates\core\home.html:198 .\templates\core\home.html:205
+msgid "Вижте проектите"
+msgstr "See the projects"
+
+#: .\templates\core\home.html:204
+msgid "Метални конструкции и изделия, произведени в завода за общини и фирми."
+msgstr ""
+"Metal structures and products made at the plant for municipalities and "
+"companies."
+
+#: .\templates\core\home.html:218
+msgid "Сертифицирани по ISO"
+msgstr "ISO certified"
+
+#: .\templates\core\home.html:220
+msgid "Всички сертификати"
+msgstr "All certificates"
+
+#: .\templates\core\home.html:227
+#, python-format
+msgid "Валиден до %(date)s"
+msgstr "Valid until %(date)s"
+
+#: .\templates\core\home.html:240
+msgid "Поръчка"
+msgstr "Ordering"
+
+#: .\templates\core\home.html:241
+msgid "Как се поръчва"
+msgstr "How to order"
+
+#: .\templates\core\home.html:242
+msgid "Четири стъпки от запитването до готовото изделие."
+msgstr "Four steps from enquiry to finished product."
+
+#: .\templates\core\home.html:246
+msgid "Изпратете ни чертеж, скица или описание на това, което търсите."
+msgstr ""
+"Send us a drawing, a sketch or a description of what you are looking for."
+
+#: .\templates\core\home.html:247
+msgid "Оферта с цена и срок"
+msgstr "Quotation with price and lead time"
+
+#: .\templates\core\home.html:247
+msgid "Връщаме ви оферта с цена и срок за изпълнение."
+msgstr "We reply with a quotation including the price and lead time."
+
+#: .\templates\core\home.html:248
+msgid "Производство"
+msgstr "Production"
+
+#: .\templates\core\home.html:248
+msgid "Изработваме поръчката в собствения си цех."
+msgstr "We make your order in our own workshop."
+
+#: .\templates\core\home.html:249
+msgid "Доставка"
+msgstr "Delivery"
+
+#: .\templates\core\home.html:249
+msgid "Уговаряме заедно как изделието да стигне до вас."
+msgstr "We agree together how the product will reach you."
+
+#: .\templates\core\home.html:261
+msgid "Какво ново при нас"
+msgstr "What’s new"
+
+#: .\templates\core\home.html:263
+msgid "Всички новини"
+msgstr "All news"
+
+#: .\templates\core\service_detail.html:9
+msgid "Как работим"
+msgstr "How we work"
+
+#: .\templates\core\service_detail.html:12
+msgid "Параметри на услугата"
+msgstr "Service details"
+
+#: .\templates\core\service_detail.html:13
+msgid "Параметри"
+msgstr "Details"
+
+#: .\templates\core\service_detail.html:24
+msgid "Други услуги"
+msgstr "Other services"
+
+#: .\templates\core\service_detail.html:33 .\templates\core\services.html:25
+msgid "Имате чертеж?"
+msgstr "Have a drawing?"
+
+#: .\templates\core\service_detail.html:33 .\templates\core\services.html:25
+msgid "Изпратете ни го — ще предложим технология, срок и цена."
+msgstr "Send it to us and we will propose a method, lead time and price."
+
+#: .\templates\core\services.html:6
+msgid "Списък с услуги"
+msgstr "List of services"
+
+#: .\templates\core\services.html:18 .\templates\partials\page_hero.html:16
+#: .\templates\projects\project_list.html:58
+msgid "Изпратете чертеж"
+msgstr "Send a drawing"
+
+#: .\templates\news\news_detail.html:16
+msgid "← Всички новини"
+msgstr "← All news"
+
+#: .\templates\news\news_list.html:13
+msgid "Скоро ще публикуваме новини от завода."
+msgstr "We will publish news from the plant soon."
+
+#: .\templates\news\news_list.html:17
+msgid "Страници"
+msgstr "Pages"
+
+#: .\templates\news\news_list.html:18
+msgid "← По-нови"
+msgstr "← Newer"
+
+#: .\templates\news\news_list.html:19
+#, python-format
+msgid "Страница %(page)s от %(total)s"
+msgstr "Page %(page)s of %(total)s"
+
+#: .\templates\news\news_list.html:20
+msgid "По-стари →"
+msgstr "Older →"
+
+#: .\templates\partials\breadcrumbs.html:1
+msgid "Навигационна пътека"
+msgstr "Breadcrumb"
+
+#: .\templates\partials\cta.html:1
+msgid "Имате нужда от оферта?"
+msgstr "Need a quotation?"
+
+#: .\templates\partials\cta.html:1
+msgid ""
+"Кажете ни какво ви трябва и в какво количество — ще ви върнем цена и срок."
+msgstr ""
+"Tell us what you need and how many, and we will reply with a price and lead "
+"time."
+
+#: .\templates\partials\footer.html:7
+#, python-format
+msgid "%(code)s гр. %(city)s, %(region)s"
+msgstr "%(code)s %(city)s, %(region)s, Bulgaria"
+
+#: .\templates\partials\footer.html:8
+msgid "Вижте на картата"
+msgstr "View on the map"
+
+#: .\templates\partials\footer.html:26
+#: .\templates\partials\inquiry_form.html:27
+msgid "Изпратете запитване"
+msgstr "Send enquiry"
+
+#: .\templates\partials\footer.html:37 .\templates\partials\header.html:4
+msgid "начало"
+msgstr "home"
+
+#: .\templates\partials\footer.html:41
+#, python-format
+msgid ""
+"Метални контейнери, парково обзавеждане и конструкции по проект. Произведено"
+" в подножието на Рила от %(year)s г."
+msgstr ""
+"Metal containers, park furniture and made-to-order structures. Made at the "
+"foot of the Rila mountains since %(year)s."
+
+#: .\templates\partials\footer.html:66 .\templates\partials\footer.html:67
+msgid "Компания"
+msgstr "Company"
+
+#: .\templates\partials\footer.html:81
+msgid "ЕИК"
+msgstr "Company ID"
+
+#: .\templates\partials\footer.html:81
+msgid "Всички права запазени."
+msgstr "All rights reserved."
+
+#: .\templates\partials\footer.html:83
+msgid "Част от проектите ни са съфинансирани от Европейския съюз."
+msgstr "Some of our projects are co-funded by the European Union."
+
+#: .\templates\partials\header.html:9
+msgid "Основна навигация"
+msgstr "Main navigation"
+
+#: .\templates\partials\header.html:34
+msgid "Меню"
+msgstr "Menu"
+
+#: .\templates\partials\inquiry_form.html:18
+msgid "Изберете файлове"
+msgstr "Choose files"
+
+#: .\templates\partials\language_switch.html:2
+msgid "Език"
+msgstr "Language"
+
+#: .\templates\partials\mobile_bar.html:2
+msgid "Обадете се"
+msgstr "Call us"
+
+#: .\templates\partials\page_hero.html:18
+msgid "Обадете се:"
+msgstr "Call us:"
+
+#: .\templates\partials\product_card.html:27
+msgid "Характеристики"
+msgstr "Specifications"
+
+#: .\templates\partials\project_card.html:8
+#: .\templates\projects\project_detail.html:41
+msgid "Приключил"
+msgstr "Completed"
+
+#: .\templates\partials\project_card.html:13
+#: .\templates\projects\project_detail.html:48
+msgid "Обща стойност"
+msgstr "Total value"
+
+#: .\templates\partials\project_card.html:13
+#: .\templates\partials\project_card.html:14
+#: .\templates\projects\project_detail.html:48
+#: .\templates\projects\project_detail.html:49
+#: .\templates\projects\project_detail.html:50
+#: .\templates\projects\project_detail.html:51
+msgid "лв."
+msgstr "BGN"
+
+#: .\templates\partials\project_card.html:14
+#: .\templates\projects\project_detail.html:49
+msgid "Безвъзмездна помощ"
+msgstr "Grant"
+
+#: .\templates\partials\project_card.html:15
+msgid "Договор"
+msgstr "Contract"
+
+#: .\templates\partials\project_card.html:16
+#: .\templates\projects\project_detail.html:44
+msgid "Възложител"
+msgstr "Client"
+
+#: .\templates\partials\project_card.html:17
+#: .\templates\projects\project_detail.html:45
+msgid "Място"
+msgstr "Location"
+
+#: .\templates\partials\project_card.html:22
+msgid "Вижте проекта"
+msgstr "View the project"
+
+#: .\templates\projects\project_detail.html:8
+msgid "Финансиране от Европейския съюз"
+msgstr "European Union funding"
+
+#: .\templates\projects\project_detail.html:25
+msgid "За проекта"
+msgstr "About the project"
+
+#: .\templates\projects\project_detail.html:29
+msgid "Документи"
+msgstr "Documents"
+
+#: .\templates\projects\project_detail.html:38
+#: .\templates\projects\project_detail.html:39
+msgid "Данни за проекта"
+msgstr "Project details"
+
+#: .\templates\projects\project_detail.html:41
+msgid "Статус"
+msgstr "Status"
+
+#: .\templates\projects\project_detail.html:41
+msgid "В изпълнение"
+msgstr "In progress"
+
+#: .\templates\projects\project_detail.html:43
+msgid "Край"
+msgstr "End"
+
+#: .\templates\projects\project_detail.html:46
+msgid "Договор №"
+msgstr "Contract no."
+
+#: .\templates\projects\project_detail.html:47
+msgid "Програма"
+msgstr "Programme"
+
+#: .\templates\projects\project_detail.html:50
+msgid "Европейско съфинансиране"
+msgstr "EU co-funding"
+
+#: .\templates\projects\project_detail.html:51
+msgid "Национално съфинансиране"
+msgstr "National co-funding"
+
+#: .\templates\projects\project_detail.html:54
+#, python-format
+msgid "Безвъзмездната помощ е %(share)s%% от стойността на проекта"
+msgstr "The grant is %(share)s%% of the project value"
+
+#: .\templates\projects\project_detail.html:56
+#, python-format
+msgid "%(share)s%% безвъзмездна помощ"
+msgstr "%(share)s%% grant"
+
+#: .\templates\projects\project_detail.html:64
+msgid "Информация за финансирането"
+msgstr "Funding information"
+
+#: .\templates\projects\project_detail.html:67
+#: .\templates\projects\project_list.html:11
+msgid "Флаг на Европейския съюз"
+msgstr "Flag of the European Union"
+
+#: .\templates\projects\project_detail.html:77
+msgid "Други проекти"
+msgstr "Other projects"
+
+#: .\templates\projects\project_list.html:12
+msgid ""
+"Проектите са съфинансирани от Европейския съюз и от националния бюджет на "
+"Република България."
+msgstr ""
+"The projects are co-funded by the European Union and the national budget of "
+"the Republic of Bulgaria."
+
+#: .\templates\projects\project_list.html:17
+msgid "Филтър на проектите"
+msgstr "Project filter"
+
+#: .\templates\projects\project_list.html:30
+msgid "Няма проекти в този раздел"
+msgstr "No projects in this section"
+
+#: .\templates\projects\project_list.html:31
+msgid "Все още не сме публикували проекти от този вид."
+msgstr "We have not published projects of this kind yet."
+
+#: .\templates\projects\project_list.html:33
+msgid "Вижте всички проекти"
+msgstr "See all projects"
+
+#: .\templates\projects\project_list.html:38
+msgid "Подготвяме портфолиото ни"
+msgstr "Our portfolio is on its way"
+
+#: .\templates\projects\project_list.html:39
+msgid ""
+"Скоро ще покажем тук реализирани проекти. Междувременно разгледайте какво "
+"можем да произведем за вас."
+msgstr ""
+"We will soon show completed projects here. Meanwhile, see what we can make "
+"for you."
+
+#: .\templates\projects\project_list.html:41
+msgid "Вижте услугите"
+msgstr "See the services"
+
+#: .\templates\projects\project_list.html:55
+msgid "Изработка по поръчка"
+msgstr "Made to order"
+
+#: .\templates\projects\project_list.html:56
+msgid "Нещо, което го няма в каталога?"
+msgstr "Something that is not in the catalogue?"
+
+#: .\templates\projects\project_list.html:57
+msgid ""
+"Произвеждаме метални изделия и конструкции по ваш чертеж, скица или идея — "
+"от единични бройки до серии."
+msgstr ""
+"We make metal products and structures from your drawing, sketch or idea, "
+"from one-offs to series."
+
+#: .\templates\projects\project_list.html:72
+msgid "Планирате проект?"
+msgstr "Planning a project?"
+
+#: .\templates\projects\project_list.html:72
+msgid "Изпратете ни чертеж или идея — инженерите ни ще предложат решение."
+msgstr ""
+"Send us a drawing or an idea and our engineers will propose a solution."
+
+#, python-format
+#~ msgid "%(name)s във Facebook"
+#~ msgstr "%(name)s on Facebook"
+
+#: .\templates\news\news_list.html:10
+msgid "Следете ни и във Facebook"
+msgstr "Follow us on Facebook too"
+
+#: .\templates\core\home.html:263 .\templates\news\news_list.html:11
+msgid "Последвайте ни"
+msgstr "Follow us"
+
+#: .\projects\models.py:45
+msgid "Европейско финансиране"
+msgstr "EU funding"
+
+#: .\projects\models.py:46
+msgid "Реализиран проект"
+msgstr "Completed project"
+
+msgid "Контейнери за отпадъци"
+msgstr "Waste containers"
+
+msgid "Огъване на метал"
+msgstr "Metal bending"
+
+msgid "Сертификат за съответствие — подвижен контейнер 1100 л, плосък капак"
+msgstr "Certificate of conformity — 1100 l mobile container, flat lid"
+
+msgid ""
+"Подвижен контейнер за смет, модел 1100-А-А-440, плосък пластмасов или "
+"метален капак с отваряне с крак и/или на ръка"
+msgstr ""
+"Mobile waste container, model 1100-A-A-440, flat plastic or metal lid "
+"opened by foot pedal and/or by hand"
+
+msgid "БДС EN 840-2:2020, БДС EN 840-5:2020 и БДС EN 840-6:2020"
+msgstr "BDS EN 840-2:2020, BDS EN 840-5:2020 and BDS EN 840-6:2020"
+
+msgid "Сертификат за съответствие — метална кофа 110 л"
+msgstr "Certificate of conformity — 110 l metal bin"
+
+msgid ""
+"Метална кофа за отпадъци, модел 110-А-44, поцинкована, с ръчно отваряне на "
+"капака"
+msgstr "Metal waste bin, model 110-A-44, galvanised, with a hand-opened lid"
+
+msgid "БДС EN 840-1:2020, БДС EN 840-5:2020 и БДС EN 840-6:2020"
+msgstr "BDS EN 840-1:2020, BDS EN 840-5:2020 and BDS EN 840-6:2020"

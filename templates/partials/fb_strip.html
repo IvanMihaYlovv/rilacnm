@@ -1,0 +1,6 @@
+{# Facebook band (home page, news page). A plain link: nothing loads from Facebook until the visitor clicks. #}
+<div class="fb-strip{% if extra_class %} {{ extra_class }}{% endif %}" data-reveal>
+  <span class="fb-strip__icon">{% include 'partials/facebook_icon.html' with size=26 %}</span>
+  <p class="fb-strip__text"><strong>{% translate "Следете ни и във Facebook" %}</strong> {% translate "Новини от завода и готови поръчки." %}</p>
+  <a class="btn btn--sm btn--fb" href="{{ company.facebook }}" target="_blank" rel="noopener" aria-label="{% blocktranslate with name=company.name %}{{ name }} във Facebook (отваря се в нов прозорец){% endblocktranslate %}">{% translate 'Последвайте ни' %} <span aria-hidden="true">↗</span></a>
+</div>

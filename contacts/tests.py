@@ -97,7 +97,7 @@ class NotificationTests(TestCase):
     def test_message_emails_the_company_with_reply_to_the_visitor(self):
         self.post_message()
         email = mail.outbox[0]
-        self.assertEqual(email.to, ['cnm_rila@abv.bg'])
+        self.assertEqual(email.to, ['rila.cnm.office@gmail.com'])
         self.assertEqual(email.reply_to, ['ivan@example.com'])
         self.assertIn('Ремонт на контейнери', email.subject)
         self.assertIn('0888 123 456', email.body)

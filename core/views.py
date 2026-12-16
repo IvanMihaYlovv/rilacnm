@@ -1,4 +1,4 @@
-from datetime import timedelta
+from datetime import date, timedelta
 
 from django.conf import settings
 from django.db.models import Count, Q
@@ -8,12 +8,13 @@ from django.utils import timezone
 from django.views.decorators.cache import cache_control
 from django.views.decorators.http import require_GET
 from django.views.generic import RedirectView, TemplateView
+from django.utils.translation import gettext_lazy as _
 
 from catalog.models import Category, Product
 from news.models import News
 from projects.models import Project
 
-from .content import (ABOUT_TEXT, CAPACITY, COMPANY, FAQ, HISTORY, LEGACY_PAGES, LEGACY_PRODUCTS,
+from .content import (ABOUT_TEXT, CAPACITY, CLIENTS, COMPANY, FAQ, HISTORY, LEGACY_PAGES, LEGACY_PRODUCTS,
                       MISSION, PRODUCT_CERTIFICATES, QUALITY_POLICY, SERVICES, SERVICES_BY_SLUG, STATS)
 from .seo import SeoPageMixin, faq_node, item_list_node, service_node
 
@@ -28,11 +29,11 @@ class SitePageView(SeoPageMixin, TemplateView):
 
 class HomeView(SitePageView):
     template_name = 'core/home.html'
-    page_description = ('Производител на контейнери за отпадъци, метални кофи, паркови кошчета и метални '
+    page_description = _('Производител на контейнери за отпадъци, метални кофи, паркови кошчета и метални '
                         'конструкции по проект. Завод в гр. Рила от 1971 г. ISO 9001, 14001, 45001.')
 
     def get_full_title(self):
-        return f"Метални контейнери и конструкции | {COMPANY['legal_name']}, гр. Рила"
+        return _('Метални контейнери и конструкции | %(name)s, гр. Рила') % {'name': COMPANY['legal_name']}
 
     def get_context_data(self, **kwargs):
         ctx = super().get_context_data(**kwargs)
@@ -60,32 +61,35 @@ class HomeView(SitePageView):
 class AboutView(SitePageView):
     template_name = 'core/about.html'
     page_type = 'AboutPage'
-    page_title = 'За нас — завод за метални изделия в гр. Рила от 1971 г.'
-    page_heading = 'Повече от 50 години занаят. Същата грижа за всеки детайл.'
-    page_eyebrow = 'За нас'
-    page_description = ('Семейно предприятие и завод за метални изделия в подножието на Рила, основан '
+    page_title = _('За нас — завод за метални изделия в гр. Рила от 1971 г.')
+    page_heading = _('Повече от 50 години занаят. Същата грижа за всеки детайл.')
+    page_eyebrow = _('За нас')
+    page_description = _('Семейно предприятие и завод за метални изделия в подножието на Рила, основан '
                         'през 1971 г. Вижте историята, капацитета и мисията на РИЛА-СНМ.')
-    extra_context = {'about_text': ABOUT_TEXT, 'history': HISTORY, 'capacity': CAPACITY,
+    extra_context = {'about_text': ABOUT_TEXT, 'clients': CLIENTS, 'history': HISTORY, 'capacity': CAPACITY,
                      'mission': MISSION, 'stats': STATS}
 
     def get_breadcrumbs(self):
-        return [('За нас', reverse('core:about'))]
+        return [(_('За нас'), reverse('core:about'))]
 
 
 class ServicesView(SitePageView):
     template_name = 'core/services.html'
     page_type = 'CollectionPage'
-    page_title = 'Услуги за метална обработка — рязане, огъване, заваряване'
-    page_heading = 'Металообработка на ишлеме и изработка по проект'
-    page_lead = ('Нямате нужда от готов продукт, а от детайл, възел или цяла конструкция? '
-                 'Цехът ни поема цялата верига — от рулона ламарина до боядисаното изделие.')
-    page_eyebrow = 'Услуги'
-    page_description = ('Разкрой на рулони, абкант, гилотина, плазмено и лазерно рязане, заваряване, '
+    page_title = _('Услуги за метална обработка — рязане, огъване, заваряване')
+    page_heading = _('Металообработка на ишлеме и изработка по проект')
+    page_eyebrow = _('Услуги')
+    page_description = _('Разкрой на рулони, абкант, гилотина, плазмено и лазерно рязане, заваряване, '
                         'прахово боядисване и метални конструкции по проект — завод в гр. Рила.')
-    extra_context = {'services': SERVICES}
+    # Shown as a large highlighted panel under the heading instead of an ordinary lead.
+    extra_context = {
+        'services': SERVICES,
+        'callout_title': _('Нямате нужда от готов продукт, а от детайл, възел или цяла конструкция?'),
+        'callout_text': _('Цехът ни поема цялата верига — от рулона ламарина до боядисаното изделие.'),
+    }
 
     def get_breadcrumbs(self):
-        return [('Услуги', reverse('core:services'))]
+        return [(_('Услуги'), reverse('core:services'))]
 
     def get_schema_nodes(self):
         return [item_list_node((s['title'], service_url(s)) for s in SERVICES)]
@@ -93,7 +97,7 @@ class ServicesView(SitePageView):
 
 class ServiceDetailView(SitePageView):
     template_name = 'core/service_detail.html'
-    page_eyebrow = 'Услуги'
+    page_eyebrow = _('Услуги')
 
     def dispatch(self, request, *args, **kwargs):
         self.service = SERVICES_BY_SLUG.get(kwargs['slug'])
@@ -114,7 +118,7 @@ class ServiceDetailView(SitePageView):
         return self.service['seo_description']
 
     def get_breadcrumbs(self):
-        return [('Услуги', reverse('core:services')), (self.service['title'], self.request.path)]
+        return [(_('Услуги'), reverse('core:services')), (self.service['title'], self.request.path)]
 
     def get_schema_nodes(self):
         return [service_node(self.service, self.request.path)]
@@ -129,16 +133,16 @@ class ServiceDetailView(SitePageView):
 class FaqView(SitePageView):
     template_name = 'core/faq.html'
     page_type = 'CollectionPage'
-    page_title = 'Често задавани въпроси за контейнери и метални изделия'
-    page_heading = 'Добре е да знаете'
-    page_lead = 'Отговори на въпросите, които общини, фирми и строители ни задават най-често.'
-    page_eyebrow = 'Въпроси и отговори'
-    page_description = ('Каква е разликата между контейнер „Бобър“ и „Ракла“, какви стандарти спазваме, '
+    page_title = _('Често задавани въпроси за контейнери и метални изделия')
+    page_heading = _('Добре е да знаете')
+    page_lead = _('Отговори на въпросите, които общини, фирми и строители ни задават най-често.')
+    page_eyebrow = _('Въпроси и отговори')
+    page_description = _('Каква е разликата между контейнер „Бобър“ и „Ракла“, какви стандарти спазваме, '
                         'работим ли по проект и с обществени поръчки — отговори от РИЛА-СНМ.')
     extra_context = {'faq': FAQ}
 
     def get_breadcrumbs(self):
-        return [('Въпроси и отговори', reverse('core:faq'))]
+        return [(_('Въпроси и отговори'), reverse('core:faq'))]
 
     def get_schema_nodes(self):
         return [faq_node(FAQ)]
@@ -146,30 +150,48 @@ class FaqView(SitePageView):
 
 class CertificatesView(SitePageView):
     template_name = 'core/certificates.html'
-    page_title = 'Сертификати ISO 9001, 14001, 45001 и политика по качество'
-    page_heading = 'Сертификати и политика по качество'
-    page_lead = ('Качеството, опазването на околната среда и безопасността при работа в завода '
+    page_title = _('Сертификати ISO 9001, 14001, 45001 и политика по качество')
+    page_heading = _('Сертификати и политика по качество')
+    page_lead = _('Качеството, опазването на околната среда и безопасността при работа в завода '
                  'са уредени в интегрирана система за управление, сертифицирана по три стандарта. '
                  'Продуктите ни имат и сертификати за съответствие.')
-    page_eyebrow = 'Качество'
-    page_description = ('РИЛА-СНМ работи по сертифицирана система за управление съгласно ISO 9001:2015, '
+    page_eyebrow = _('Качество')
+    page_description = _('РИЛА-СНМ работи по сертифицирана система за управление съгласно ISO 9001:2015, '
                         'ISO 14001:2015 и ISO 45001:2018. Вижте сертификатите и политиката ни.')
     extra_context = {'policy': QUALITY_POLICY, 'product_certificates': PRODUCT_CERTIFICATES}
 
     def get_breadcrumbs(self):
-        return [('Сертификати', reverse('core:certificates'))]
+        return [(_('Сертификати'), reverse('core:certificates'))]
+
+
+# Date of the last change to the privacy and cookie texts; shown on both pages.
+LEGAL_UPDATED = date(2026, 12, 13)
 
 
 class PrivacyView(SitePageView):
     template_name = 'core/privacy.html'
-    page_title = 'Политика за поверителност'
-    page_lead = 'Какви лични данни събираме чрез този сайт, защо и какви са правата ви.'
-    page_eyebrow = 'Правна информация'
-    page_description = ('Как РИЛА-СНМ ЕООД обработва личните данни, изпратени чрез формите за запитване '
+    extra_context = {'legal_updated': LEGAL_UPDATED}
+    page_title = _('Политика за поверителност')
+    page_lead = _('Какви лични данни събираме чрез този сайт, защо и какви са правата ви.')
+    page_eyebrow = _('Правна информация')
+    page_description = _('Как РИЛА-СНМ ЕООД обработва личните данни, изпратени чрез формите за запитване '
                         'и контакт на сайта, и какви са правата ви съгласно GDPR.')
 
     def get_breadcrumbs(self):
-        return [('Политика за поверителност', reverse('core:privacy'))]
+        return [(_('Политика за поверителност'), reverse('core:privacy'))]
+
+
+class CookiesView(SitePageView):
+    template_name = 'core/cookies.html'
+    page_title = _('Политика за бисквитките')
+    page_lead = _('Кои бисквитки използва сайтът и защо не ви молим за съгласие.')
+    page_eyebrow = _('Правна информация')
+    page_description = _('Сайтът на РИЛА-СНМ използва само технически необходими бисквитки, без '
+                         'реклама и проследяване. Вижте кои са и колко време се пазят.')
+    extra_context = {'legal_updated': LEGAL_UPDATED}
+
+    def get_breadcrumbs(self):
+        return [(_('Политика за бисквитките'), reverse('core:cookies'))]
 
 
 class LegacyRedirectView(RedirectView):
@@ -189,12 +211,21 @@ class LegacyRedirectView(RedirectView):
 
 @require_GET
 @cache_control(max_age=60 * 60 * 24, public=True)
+def favicon(request):
+    """Browsers and some crawlers ask for /favicon.ico whatever the page says: send them the real icon."""
+    from django.shortcuts import redirect
+    from django.templatetags.static import static
+    return redirect(static('img/favicon-48.png'), permanent=True)
+
+
 def robots_txt(request):
     lines = [
         'User-agent: *',
         'Disallow: /admin/',
         'Disallow: /zapitvane/',
         'Disallow: /kontakt/',
+        'Disallow: /en/zapitvane/',
+        'Disallow: /en/kontakt/',
         '',
         f'Sitemap: {settings.SITE_URL}/sitemap.xml',
     ]

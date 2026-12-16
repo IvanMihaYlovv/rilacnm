@@ -41,15 +41,30 @@ def thumbnail_url(name, width):
 
 
 def srcset(name, original_width, widths):
-    """`srcset` value: the WebP copies narrower than the original, then the original itself."""
+    """`srcset` value: WebP copies at the asked widths, then the widest picture.
+
+    The widest is a WebP copy at the original's own width when a width asked for reaches it
+    (phones and tablets with dense screens ask for that size, and a JPG is several times
+    heavier); otherwise the original itself.
+    """
+    if not original_width:
+        return ''
     candidates = []
+    covered = False
     for width in sorted(widths):
-        if original_width and width >= original_width:
+        if width >= original_width:
+            # Never upscaled: the copy in this width's folder is the original's own size.
+            if candidates:
+                url = thumbnail_url(name, width)
+                if url:
+                    candidates.append(f'{url} {original_width}w')
+                    covered = True
             break
         url = thumbnail_url(name, width)
         if url:
             candidates.append(f'{url} {width}w')
-    if not candidates or not original_width:
+    if not candidates:
         return ''
-    candidates.append(f'{settings.MEDIA_URL}{name} {original_width}w')
+    if not covered:
+        candidates.append(f'{settings.MEDIA_URL}{name} {original_width}w')
     return ', '.join(candidates)

@@ -2,9 +2,15 @@ from django.db import models
 from django.urls import reverse
 from django.utils import timezone
 from django.utils.text import Truncator
+from django.utils.translation import gettext_lazy as _
 
 from core.models import SluggedModel
+from core.uploads import safe_upload_path
 from core.validators import validate_documents, validate_image_size
+
+
+def project_image_path(instance, filename):
+    return safe_upload_path(timezone.now().strftime('projects/%Y'), instance.image, filename)
 
 
 # Publicity logos per programming period, keyed by the contract-number prefix
@@ -36,8 +42,8 @@ class Project(SluggedModel):
     SLUG_SOURCE = 'title'
 
     class Kind(models.TextChoices):
-        EU_FUNDED = 'eu', 'Европейско финансиране'
-        CLIENT = 'client', 'Реализиран проект'
+        EU_FUNDED = 'eu', _('Европейско финансиране')
+        CLIENT = 'client', _('Реализиран проект')
 
     title = models.CharField('заглавие', max_length=220)
     kind = models.CharField('вид', max_length=12, choices=Kind.choices, default=Kind.CLIENT)
@@ -68,9 +74,11 @@ class Project(SluggedModel):
                                  help_text='[{"title": "Публична покана", "url": "https://..."}]')
     start_date = models.DateField('начало', null=True, blank=True)
     end_date = models.DateField('край', null=True, blank=True)
-    image = models.ImageField('снимка', upload_to='projects/%Y/', blank=True,
+    image = models.ImageField('снимка', upload_to=project_image_path, blank=True,
                               validators=[validate_image_size])
     image_alt = models.CharField('алтернативен текст', max_length=200, blank=True)
+    meta_title = models.CharField('SEO заглавие', max_length=65, blank=True,
+                                  help_text='По-кратко заглавие за Google, ако основното е над 55 знака.')
     is_published = models.BooleanField('публикуван', default=True)
     order = models.PositiveSmallIntegerField('подредба', default=0)
 

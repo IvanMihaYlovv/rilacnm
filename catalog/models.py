@@ -6,6 +6,9 @@ from django.urls import reverse
 from django.utils.text import Truncator
 
 from core.models import SluggedModel, TimeStampedModel
+from core.uploads import safe_upload_path
+
+from .labels import label
 from core.validators import validate_image_size
 
 
@@ -24,6 +27,9 @@ class Category(SluggedModel):
                                    help_text='Кратък увод в началото на страницата.')
     body = models.TextField('текст за категорията', blank=True,
                             help_text='Показва се под продуктите. Абзаците се разделят с празен ред.')
+    note = models.CharField('бележка под увода', max_length=220, blank=True,
+                            help_text='Едно изречение, показано на видно място под увода — например, че '
+                                      'изделията се правят в цвят по избор. Частта до двоеточието е с удебелен шрифт.')
     meta_description = models.CharField('SEO описание', max_length=160, blank=True)
     order = models.PositiveSmallIntegerField('подредба', default=0, db_index=True)
     is_active = models.BooleanField('активна', default=True)
@@ -47,7 +53,7 @@ class Category(SluggedModel):
 
 
 def product_drawing_path(instance, filename):
-    return f'products/{instance.slug}/drawing/{filename}'
+    return safe_upload_path(f'products/{instance.slug}/drawing', instance.drawing, filename)
 
 
 class ProductQuerySet(ActiveQuerySet):
@@ -127,16 +133,23 @@ class Product(SluggedModel):
             if not parts[0]:
                 continue
             hex_code = parts[1] if len(parts) > 1 else ''
+            note = parts[2] if len(parts) > 2 else ''
             result.append({
-                'name': parts[0],
+                'name': parts[0],  # the key photos are tagged with
+                'label': label(parts[0]),
                 'hex': hex_code if HEX_COLOR.fullmatch(hex_code) else None,
-                'note': parts[2] if len(parts) > 2 else '',
+                'note': label(note),
             })
         return result
 
     @property
     def variant_list(self):
         return [v.strip() for v in self.variants.splitlines() if v.strip()]
+
+    @property
+    def variant_choices(self):
+        """(key, label) per variant; the key is what photos are tagged with."""
+        return [(v, label(v)) for v in self.variant_list]
 
     def photos(self, images):
         """`images` narrowed to the default variant (all of them if the product has no variants)."""
@@ -148,7 +161,15 @@ class Product(SluggedModel):
     @property
     def color_on_request(self):
         """True when an option offers a colour of the customer's choice."""
-        return any('цвят' in o.lower() for o in self.options_list)
+        # Read from the Bulgarian text, so the answer is the same in every language.
+        options = getattr(self, 'options_bg', None) or self.options
+        return any('цвят' in o.lower() for o in options.splitlines())
+
+    @property
+    def pvc_cover(self):
+        """True when an option offers the PVC cover, so the product page can say so up front."""
+        options = getattr(self, 'options_bg', None) or self.options
+        return any('pvc' in o.lower() for o in options.splitlines())
 
     def get_spec_sheet_url(self):
         return reverse('catalog:spec_sheet', kwargs={'category': self.category.slug, 'slug': self.slug})
@@ -169,8 +190,9 @@ class Product(SluggedModel):
 
 
 def product_image_path(instance, filename):
-    # One folder per product, so the media directory mirrors the catalog.
-    return f'products/{instance.product.slug}/{filename}'
+    # One folder per product, so the media directory mirrors the catalog; the name is a safe,
+    # content-hashed one (core.uploads), so a replaced photo never shows from a stale cache.
+    return safe_upload_path(f'products/{instance.product.slug}', instance.image, filename)
 
 
 class ProductImage(TimeStampedModel):

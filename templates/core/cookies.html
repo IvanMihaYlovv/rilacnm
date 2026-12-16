@@ -1,0 +1,12 @@
+{% extends 'base.html' %}
+
+{% block content %}
+{% include 'partials/page_hero.html' %}
+
+<section class="section section--flush">
+  <div class="container legal prose">
+    {# The text is long and legal: each language has its own file instead of hundreds of msgids. #}
+    {% if LANGUAGE_CODE == 'en' %}{% include 'core/legal/cookies_en.html' %}{% else %}{% include 'core/legal/cookies_bg.html' %}{% endif %}
+  </div>
+</section>
+{% endblock %}
