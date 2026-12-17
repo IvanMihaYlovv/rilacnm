@@ -33,6 +33,8 @@ KNOWN = [
     gettext_noop('6 плоски капака'),
     gettext_noop('Стандартен капак'),
     gettext_noop('Капак с кръгъл отвор'),
+    gettext_noop('Пластмасов капак'),
+    gettext_noop('Поцинкован капак'),
     gettext_noop('Без надпис'),
     gettext_noop('С надпис'),
 ]

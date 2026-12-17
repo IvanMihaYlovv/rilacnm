@@ -212,7 +212,7 @@
     if (!message) return;
     $$('[data-color-picker], [data-variant-picker]').forEach((picker) => {
       const input = $('input:checked', picker);
-      if (!input) return;
+      if (!input || picker.hidden) return;
       const label = picker.dataset.colorLabel || T.colour;
       const rest = message.value.split('\n').filter((l) => !l.startsWith(`${label}: `));
       message.value = [`${label}: ${input.dataset.label || input.value}`, ...rest].join('\n').trimEnd();
@@ -364,8 +364,10 @@
       thumbs.appendSlide(pick(spare.thumbs));
       thumbs.update();
       gallery.update();
+      // A variant without coloured photos (the galvanised lid) has no colours to pick.
+      if (colorPicker) colorPicker.hidden = !gallery.slides.some((s) => s.dataset.color);
       // Keep the chosen colour: land on its photo in the new variant, else on the first one.
-      const color = colorPicker && $('input:checked', colorPicker)?.value;
+      const color = colorPicker && !colorPicker.hidden && $('input:checked', colorPicker)?.value;
       const index = color ? gallery.slides.findIndex((s) => key(s.dataset.color) === key(color)) : -1;
       gallery.slideTo(Math.max(index, 0), 0);
     };

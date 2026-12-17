@@ -352,9 +352,16 @@ class RaklaLineupTests(TestCase):
         # The recoloured photos live in media/ (outside git), so check the migration that adds them.
         import importlib
         lids = importlib.import_module('catalog.migrations.0035_rakla_lid_colours')
-        own = {'podvizhen-konteyner-tip-rakla': {'Зелен', 'Поцинкован'},
+        own = {'podvizhen-konteyner-tip-rakla': {'Зелен'},
                'podvizhen-konteyner-tip-rakla-ii': {'Черен'}, 'podvizhen-konteyner-tip-rakla-iii': {'Черно-син'}}
         for slug, (_, files) in lids.PRODUCTS.items():
             swatches = {c['name'] for c in Product.objects.get(slug=slug).color_list}
             photos = {lids.NAMES[k][0] for k in files} | own[slug]
             self.assertEqual(swatches, photos, slug)
+
+    def test_galvanised_lid_is_its_own_button_not_a_colour(self):
+        r1 = Product.objects.get(slug='podvizhen-konteyner-tip-rakla')
+        self.assertEqual(r1.variant_list, ['Пластмасов капак', 'Поцинкован капак'])
+        self.assertNotIn('Поцинкован', [c['name'] for c in r1.color_list])
+        page = self.client.get('/en/produkti/konteyneri-za-otpadatsi/podvizhen-konteyner-tip-rakla/')
+        self.assertContains(page, 'Galvanised lid')

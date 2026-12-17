@@ -102,6 +102,12 @@ msgstr "Standard lid"
 msgid "Капак с кръгъл отвор"
 msgstr "Lid with a round opening"
 
+msgid "Пластмасов капак"
+msgstr "Plastic lid"
+
+msgid "Поцинкован капак"
+msgstr "Galvanised lid"
+
 #: .\catalog\labels.py:35
 msgid "Без надпис"
 msgstr "Without lettering"

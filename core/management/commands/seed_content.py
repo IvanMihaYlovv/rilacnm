@@ -349,8 +349,13 @@ def lid_colors(*first):
     return '\n'.join(f'{n} | {h}' for n, h in (*first, *(c for c in CONTAINER_PALETTE if c[0] not in names)))
 
 
+# Photo variants: a button each, and the gallery shows only that variant's photos.
+PRODUCT_VARIANTS = {
+    'Подвижен контейнер тип „Ракла I“': 'Пластмасов капак\nПоцинкован капак',
+}
+
 PRODUCT_COLORS = {
-    'Подвижен контейнер тип „Ракла I“': lid_colors(('Зелен', '#2e7d32'), ('Поцинкован', '#b9bdc0')),
+    'Подвижен контейнер тип „Ракла I“': lid_colors(('Зелен', '#2e7d32')),
     'Подвижен контейнер тип „Ракла II“': lid_colors(('Черен', '#2b2c2b')),
     'Подвижен контейнер тип „Ракла III“': lid_colors(('Черно-син', '#27406b')),
     'Стоманен контейнер, битов': HOUSEHOLD_CONTAINER_COLORS,
@@ -383,6 +388,7 @@ class Command(BaseCommand):
                           'description': desc, 'specifications': specs,
                           'standards': '\n'.join(standards), 'options': '\n'.join(options),
                           'colors': PRODUCT_COLORS.get(name, ''),
+                          'variants': PRODUCT_VARIANTS.get(name, ''),
                           'order': c_order * 100 + p_order}
                 Product.objects.update_or_create(
                     name=name, category=category, defaults=fields,
