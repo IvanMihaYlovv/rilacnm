@@ -23,11 +23,11 @@ NAMES = {
 }
 PRODUCTS = {
     'podvizhen-konteyner-tip-rakla': ('I', {
-        'siv': '66b55322', 'cherven': '8930af0b', 'cheren': '5e8d1e9e', 'sin': '386586b6',
-        'oranzhev': '0cfeca6c'}),
+        'siv': '71b09af7', 'cherven': '1024c895', 'cheren': 'fb1d89d6', 'sin': '07540c4b',
+        'oranzhev': '4897cbee'}),
     'podvizhen-konteyner-tip-rakla-ii': ('II', {
-        'siv': '0aa7385e', 'cherven': 'b1151a93', 'zelen': '3df96ac9', 'sin': 'd0251c94',
-        'oranzhev': '5d07ebfe'}),
+        'siv': 'ef3b97bb', 'cherven': '07d02c7f', 'zelen': '1435e7ff', 'sin': '8c197b53',
+        'oranzhev': '5c042028'}),
     'podvizhen-konteyner-tip-rakla-iii': ('III', {
         'siv': '2f9ee92f', 'cherven': 'a4e09166', 'cheren': '4718e292', 'zelen': '023145c0',
         'sin': '3df2a632', 'oranzhev': '0691158b'}),

@@ -11,9 +11,9 @@ from django.db import migrations
 
 SWAP = {
     'products/podvizhen-konteyner-tip-rakla/studio-zelen-kapak-30816850.jpg':
-        'products/podvizhen-konteyner-tip-rakla/studio-zelen-kapak-8725ab97.jpg',
+        'products/podvizhen-konteyner-tip-rakla/studio-zelen-kapak-c72edf17.jpg',
     'products/podvizhen-konteyner-tip-rakla-ii/cheren-obsht-izgled-0f8653ab.jpg':
-        'products/podvizhen-konteyner-tip-rakla-ii/cheren-obsht-izgled-0d1a9b67.jpg',
+        'products/podvizhen-konteyner-tip-rakla-ii/cheren-obsht-izgled-98cc19d5.jpg',
 }
 
 
