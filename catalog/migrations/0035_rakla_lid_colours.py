@@ -26,8 +26,8 @@ PRODUCTS = {
         'siv': '0167cd9e', 'cherven': '2398c22f', 'cheren': 'e4d7547a', 'sin': 'd6f5d865',
         'oranzhev': '14880c84'}),
     'podvizhen-konteyner-tip-rakla-ii': ('II', {
-        'siv': '1ae117b2', 'cherven': '2c4a8bab', 'zelen': '9b685f2c', 'sin': 'e233b60f',
-        'oranzhev': '25ac249a'}),
+        'siv': 'c402c0b6', 'cherven': 'f1596638', 'zelen': '5ecf54f8', 'sin': 'dff88052',
+        'oranzhev': 'b395210b'}),
     'podvizhen-konteyner-tip-rakla-iii': ('III', {
         'siv': '2f9ee92f', 'cherven': 'a4e09166', 'cheren': '4718e292', 'zelen': '023145c0',
         'sin': '3df2a632', 'oranzhev': '0691158b'}),
