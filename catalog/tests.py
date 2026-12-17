@@ -347,3 +347,14 @@ class RaklaLineupTests(TestCase):
         # English product texts come from the migrations, not seed_content; the swatch label is gettext.
         page = self.client.get('/en/produkti/konteyneri-za-otpadatsi/podvizhen-konteyner-tip-rakla-iii/')
         self.assertContains(page, 'Black and blue')
+
+    def test_every_rakla_swatch_has_a_lid_photo(self):
+        # The recoloured photos live in media/ (outside git), so check the migration that adds them.
+        import importlib
+        lids = importlib.import_module('catalog.migrations.0035_rakla_lid_colours')
+        own = {'podvizhen-konteyner-tip-rakla': {'Зелен', 'Поцинкован'},
+               'podvizhen-konteyner-tip-rakla-ii': {'Черен'}, 'podvizhen-konteyner-tip-rakla-iii': {'Черно-син'}}
+        for slug, (_, files) in lids.PRODUCTS.items():
+            swatches = {c['name'] for c in Product.objects.get(slug=slug).color_list}
+            photos = {lids.NAMES[k][0] for k in files} | own[slug]
+            self.assertEqual(swatches, photos, slug)
