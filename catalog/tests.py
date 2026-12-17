@@ -372,6 +372,15 @@ class RaklaLineupTests(TestCase):
         self.assertContains(page, 'Painted lid')
         self.assertContains(page, 'Brown')
 
+    def test_new_products_are_in_the_home_page_products_section(self):
+        import importlib
+        mig = importlib.import_module('catalog.migrations.0039_feature_new_products')
+        Product.objects.filter(slug__in=mig.SLUGS).update(is_featured=False)
+        mig.forwards(__import__('django.apps', fromlist=['apps']).apps, None)
+        home = self.client.get('/')
+        for slug in mig.SLUGS:
+            self.assertContains(home, f'/{slug}/')
+
     def test_galvanised_lid_is_its_own_button_not_a_colour(self):
         r1 = Product.objects.get(slug='podvizhen-konteyner-tip-rakla')
         self.assertEqual(r1.variant_list, ['Пластмасов капак', 'Поцинкован капак'])
