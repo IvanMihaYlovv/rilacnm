@@ -55,6 +55,10 @@ msgid "Поцинкован"
 msgstr "Galvanised"
 
 #: .\catalog\labels.py:22
+msgid "Черно-син"
+msgstr "Black and blue"
+
+#: .\catalog\labels.py:22
 msgid "Кафяв капак"
 msgstr "Brown lid"
 

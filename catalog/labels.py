@@ -20,6 +20,7 @@ KNOWN = [
     gettext_noop('Графит'),
     gettext_noop('Поцинкован'),
     gettext_noop('Кафяв капак'),
+    gettext_noop('Черно-син'),
     # Colour notes
     gettext_noop('без боя'),
     gettext_noop('хартиени отпадъци'),

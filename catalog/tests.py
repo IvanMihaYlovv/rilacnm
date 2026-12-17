@@ -318,3 +318,32 @@ class GentlemanBinTests(TestCase):
         page = self.client.get('/produkti/parkovo-obzavezhdane/parkovo-koshche-dzhentalmen/')
         self.assertContains(page, 'Парково кошче „Джентълмен“')
         self.assertContains(page, 'пепелник на бастун')
+
+
+class RaklaLineupTests(TestCase):
+    """Ракла I (standard lid), II (round opening) and III (black and blue lid), each with swatches."""
+
+    @classmethod
+    def setUpTestData(cls):
+        call_command('seed_content', verbosity=0)
+
+    def test_three_raklas_in_order(self):
+        slugs = list(Product.objects.filter(category__slug='konteyneri-za-otpadatsi')
+                     .order_by('order').values_list('slug', flat=True))
+        r1 = slugs.index('podvizhen-konteyner-tip-rakla')
+        self.assertEqual(slugs[r1 + 1:r1 + 3], ['podvizhen-konteyner-tip-rakla-ii', 'podvizhen-konteyner-tip-rakla-iii'])
+        self.assertIn('кръгъл отвор', Product.objects.get(slug='podvizhen-konteyner-tip-rakla-ii').short_description)
+        self.assertIn('черно-син', Product.objects.get(slug='podvizhen-konteyner-tip-rakla-iii').short_description)
+
+    def test_each_rakla_offers_the_container_palette_with_its_own_colour_first(self):
+        first = {'podvizhen-konteyner-tip-rakla': 'Зелен', 'podvizhen-konteyner-tip-rakla-ii': 'Черен',
+                 'podvizhen-konteyner-tip-rakla-iii': 'Черно-син'}
+        for slug, colour in first.items():
+            names = [c['name'] for c in Product.objects.get(slug=slug).color_list]
+            self.assertEqual(names[0], colour)
+            self.assertTrue({'Сив', 'Червен', 'Черен', 'Зелен', 'Син', 'Оранжев'} <= set(names), slug)
+
+    def test_rakla_iii_page_names_its_colour_in_english(self):
+        # English product texts come from the migrations, not seed_content; the swatch label is gettext.
+        page = self.client.get('/en/produkti/konteyneri-za-otpadatsi/podvizhen-konteyner-tip-rakla-iii/')
+        self.assertContains(page, 'Black and blue')
