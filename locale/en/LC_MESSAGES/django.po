@@ -108,6 +108,12 @@ msgstr "Plastic lid"
 msgid "Поцинкован капак"
 msgstr "Galvanised lid"
 
+msgid "Боядисан капак"
+msgstr "Painted lid"
+
+msgid "Кафяв"
+msgstr "Brown"
+
 #: .\catalog\labels.py:35
 msgid "Без надпис"
 msgstr "Without lettering"

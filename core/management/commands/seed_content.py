@@ -352,9 +352,11 @@ def lid_colors(*first):
 # Photo variants: a button each, and the gallery shows only that variant's photos.
 PRODUCT_VARIANTS = {
     'Подвижен контейнер тип „Ракла I“': 'Пластмасов капак\nПоцинкован капак',
+    'Подвижен контейнер тип „Бобър“': 'Поцинкован капак\nБоядисан капак',
 }
 
 PRODUCT_COLORS = {
+    'Подвижен контейнер тип „Бобър“': lid_colors(('Кафяв', '#8a4b2a')),
     'Подвижен контейнер тип „Ракла I“': lid_colors(('Зелен', '#2e7d32')),
     'Подвижен контейнер тип „Ракла II“': lid_colors(('Черен', '#2b2c2b')),
     'Подвижен контейнер тип „Ракла III“': lid_colors(('Черно-син', '#27406b')),

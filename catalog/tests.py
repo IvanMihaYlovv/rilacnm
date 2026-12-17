@@ -359,6 +359,19 @@ class RaklaLineupTests(TestCase):
             photos = {lids.NAMES[k][0] for k in files} | own[slug]
             self.assertEqual(swatches, photos, slug)
 
+    def test_bobar_has_lid_buttons_and_a_photo_per_painted_colour(self):
+        import importlib
+        mig = importlib.import_module('catalog.migrations.0038_bobar_lid_buttons_and_colours')
+        bobar = Product.objects.get(slug='podvizhen-konteyner-tip-bobar')
+        self.assertEqual(bobar.variant_list, ['Поцинкован капак', 'Боядисан капак'])
+        swatches = [c['name'] for c in bobar.color_list]
+        self.assertEqual(swatches[0], 'Кафяв')
+        self.assertEqual(set(swatches), {'Кафяв'} | {colour for colour, _, _ in mig.NAMES.values()})
+        self.assertEqual(bobar.colors, mig.COLORS)
+        page = self.client.get('/en/produkti/konteyneri-za-otpadatsi/podvizhen-konteyner-tip-bobar/')
+        self.assertContains(page, 'Painted lid')
+        self.assertContains(page, 'Brown')
+
     def test_galvanised_lid_is_its_own_button_not_a_colour(self):
         r1 = Product.objects.get(slug='podvizhen-konteyner-tip-rakla')
         self.assertEqual(r1.variant_list, ['Пластмасов капак', 'Поцинкован капак'])
