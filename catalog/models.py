@@ -93,6 +93,9 @@ class Product(SluggedModel):
         validators=[validate_image_size],
         help_text='JPG или PNG. Показва се до характеристиките и в PDF спецификацията.')
     is_featured = models.BooleanField('на начална страница', default=True)
+    is_imported = models.BooleanField(
+        'внос', default=False,
+        help_text='Продуктът не се произвежда от нас: страницата не го показва като собствено производство.')
     is_active = models.BooleanField('активен', default=True)
     order = models.PositiveSmallIntegerField('подредба', default=0)
     meta_title = models.CharField('SEO заглавие', max_length=70, blank=True)

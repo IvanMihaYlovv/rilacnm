@@ -38,6 +38,6 @@ class ProductAdmin(TranslationAdmin):
         (None, {'fields': ['category', 'name', 'slug', 'short_description', 'description',
                            'highlight', 'specifications', 'standards', 'options']}),
         ('Цветове, варианти и чертеж', {'fields': ['colors', 'variants', 'drawing']}),
-        ('Видимост', {'fields': ['is_active', 'is_featured', 'order']}),
+        ('Видимост', {'fields': ['is_active', 'is_featured', 'is_imported', 'order']}),
         ('SEO', {'fields': ['meta_title', 'meta_description'], 'classes': ['collapse']}),
     ]

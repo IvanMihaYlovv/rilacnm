@@ -387,3 +387,26 @@ class RaklaLineupTests(TestCase):
         self.assertNotIn('Поцинкован', [c['name'] for c in r1.color_list])
         page = self.client.get('/en/produkti/konteyneri-za-otpadatsi/podvizhen-konteyner-tip-rakla/')
         self.assertContains(page, 'Galvanised lid')
+
+
+class ImportedPlasticBinTests(TestCase):
+    @classmethod
+    def setUpTestData(cls):
+        call_command('seed_content', verbosity=0)
+
+    def test_after_the_metal_bin_and_on_the_home_page(self):
+        slugs = list(Product.objects.filter(category__slug='kofi-i-sadove')
+                     .order_by('order').values_list('slug', flat=True))
+        self.assertEqual(slugs, ['metalna-kofa', 'plastmasova-kofa-s-kolela', 'sad-za-pepel'])
+        self.assertContains(self.client.get('/'), '/produkti/kofi-i-sadove/plastmasova-kofa-s-kolela/')
+
+    def test_not_presented_as_our_own_production(self):
+        own, imported = 'Собствено производство в гр. Рила', 'Вносен продукт'
+        page = self.client.get('/produkti/kofi-i-sadove/plastmasova-kofa-s-kolela/')
+        self.assertContains(page, imported)
+        for claim in (own, 'Сертифицирано качество', '"manufacturer"'):
+            self.assertNotContains(page, claim)
+        page = self.client.get('/produkti/kofi-i-sadove/metalna-kofa/')
+        self.assertContains(page, own)
+        self.assertContains(page, '"manufacturer"')
+        self.assertNotContains(page, imported)

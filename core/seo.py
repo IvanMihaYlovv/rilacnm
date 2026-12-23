@@ -166,9 +166,6 @@ def product_node(product):
         'category': product.category.name,
         'url': url,
         'mainEntityOfPage': {'@id': f'{url}#webpage'},
-        'brand': {'@type': 'Brand', 'name': COMPANY['name']},
-        'manufacturer': {'@id': org_id()},
-        'countryOfOrigin': {'@type': 'Country', 'name': COMPANY['country']},
         'subjectOf': {
             '@type': 'DigitalDocument',
             'name': _('%(name)s — техническа спецификация') % {'name': product.name},
@@ -180,6 +177,12 @@ def product_node(product):
             for k, v in product.specifications.items()
         ],
     }
+    if not product.is_imported:
+        data.update({
+            'brand': {'@type': 'Brand', 'name': COMPANY['name']},
+            'manufacturer': {'@id': org_id()},
+            'countryOfOrigin': {'@type': 'Country', 'name': COMPANY['country']},
+        })
     images = [absolute(i.image.url) for i in product.images.all()]
     if product.drawing:
         images.append(absolute(product.drawing.url))
