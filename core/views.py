@@ -15,12 +15,24 @@ from news.models import News
 from projects.models import Project
 
 from .content import (ABOUT_TEXT, CAPACITY, CLIENTS, COMPANY, FAQ, HISTORY, LEGACY_PAGES, LEGACY_PRODUCTS,
-                      MISSION, PRODUCT_CERTIFICATES, QUALITY_POLICY, SERVICES, SERVICES_BY_SLUG, STATS)
+                      MISSION, PRODUCT_CERTIFICATES, QUALITY_POLICY, REVIEWS, SAMPLE_REVIEWS, SERVICES,
+                      SERVICES_BY_SLUG, STATS)
 from .seo import SeoPageMixin, faq_node, item_list_node, service_node
 
 
 def service_url(service):
     return reverse('core:service', kwargs={'slug': service['slug']})
+
+
+def home_reviews():
+    """The home page's reviews, or None. Samples appear only where SHOW_SAMPLE_REVIEWS is on."""
+    source, is_sample = REVIEWS, False
+    if not source['items'] and settings.SHOW_SAMPLE_REVIEWS:
+        source, is_sample = SAMPLE_REVIEWS, True
+    if not source['items']:
+        return None
+    return {**source, 'is_sample': is_sample,
+            'items_list': [{**r, 'stars_range': range(r['stars'])} for r in source['items']]}
 
 
 class SitePageView(SeoPageMixin, TemplateView):
@@ -54,6 +66,7 @@ class HomeView(SitePageView):
             custom_project_count=Project.objects.custom_examples().count(),
             services=SERVICES,
             stats=STATS,
+            reviews=home_reviews(),
         )
         return ctx
 

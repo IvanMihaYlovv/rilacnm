@@ -1127,3 +1127,18 @@ a.tile.tile--custom:hover { border-color: var(--emerald-glint); }
 .contact__fb:hover .contact__fb-cta { background: rgb(255 255 255 / .88); }
 @media (prefers-reduced-motion: reduce) { .contact__fb, .contact__fb:hover { transition: none; transform: none; } }
 .contact__card a[href^="tel:"] { white-space: nowrap; }
+
+/* Customer reviews on the home page */
+.reviews__score { display: flex; align-items: center; gap: .9rem; color: var(--muted); font-size: .92rem; }
+.reviews__score strong { color: var(--text); font: 600 3rem/1 var(--font-display); }
+.reviews__score > span { display: grid; gap: .15rem; }
+.reviews__stars { color: #c98a12; font-size: 1.1rem; line-height: 1; letter-spacing: .12em; }
+.review { position: relative; flex: 1; display: flex; flex-direction: column; gap: 1.1rem; margin: 0; padding: 2rem; border: 1px solid var(--line); border-radius: 14px; background: var(--surface); }
+.review__text { margin: 0; font-size: 1.05rem; line-height: 1.65; }
+.review__by { display: grid; gap: .1rem; margin-top: auto; padding-top: 1.1rem; border-top: 1px solid var(--line); }
+.review__by strong { font-weight: 600; }
+.review__by span { color: var(--muted); font-size: .92rem; }
+.review__sample { align-self: flex-start; padding: .25rem .7rem; border: 1px dashed rgb(var(--tint) / .45); border-radius: 999px; color: var(--muted); font-size: .8rem; font-weight: 600; }
+.reviews__more { margin-top: 2rem; }
+@media (max-width: 900px) { .tiles.reviews__list { grid-template-columns: 1fr; } }
+@media (max-width: 700px) { .reviews .section__head { flex-direction: column; align-items: flex-start; gap: 1.25rem; } }

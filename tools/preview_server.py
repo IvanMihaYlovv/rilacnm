@@ -49,6 +49,7 @@ def configure():
         'DJANGO_PRIVATE_MEDIA_ROOT': str(PREVIEW_DIR / 'private'),
         'DJANGO_CACHE_DIR': str(PREVIEW_DIR / 'cache'),
         'EMAIL_HOST': '',
+        'SHOW_SAMPLE_REVIEWS': '1',
     })
 
 

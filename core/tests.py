@@ -328,3 +328,13 @@ class ProductCertificateTests(TestCase):
                 path = f'img/certificates/{sub}/{stem}.webp'
                 self.assertTrue(finders.find(path), path)
                 self.assertContains(page, path)
+
+
+class HomeReviewsTests(TestCase):
+    def test_hidden_until_there_are_real_reviews(self):
+        with self.settings(SHOW_SAMPLE_REVIEWS=False):
+            self.assertNotContains(self.client.get('/'), 'id="otzivi"')
+
+    def test_samples_are_labelled(self):
+        with self.settings(SHOW_SAMPLE_REVIEWS=True):
+            self.assertContains(self.client.get('/'), 'Примерен отзив', count=3)

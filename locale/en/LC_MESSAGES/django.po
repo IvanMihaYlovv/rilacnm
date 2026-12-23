@@ -2781,3 +2781,25 @@ msgstr "Metal waste bin, model 110-A-44, galvanised, with a hand-opened lid"
 
 msgid "БДС EN 840-1:2020, БДС EN 840-5:2020 и БДС EN 840-6:2020"
 msgstr "BDS EN 840-1:2020, BDS EN 840-5:2020 and BDS EN 840-6:2020"
+
+msgid "Отзиви"
+msgstr "Reviews"
+
+msgid "Какво казват клиентите ни"
+msgstr "What our customers say"
+
+msgid "Примерен отзив"
+msgstr "Sample review"
+
+#, python-format
+msgid "Оценка %(n)s от 5"
+msgstr "Rated %(n)s out of 5"
+
+msgid "Вижте всички отзиви в Google"
+msgstr "See all reviews on Google"
+
+msgid "Вносен продукт, предлаган от РИЛА-СНМ"
+msgstr "Imported product offered by RILA-SNM"
+
+msgid "Кажете ни какво количество ви трябва — ще ви върнем цена и срок за доставка."
+msgstr "Tell us how many you need and we will reply with a price and a delivery time."

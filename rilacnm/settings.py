@@ -238,6 +238,9 @@ SITE_URL = os.getenv('SITE_URL', 'https://www.rila-cnm.eu').rstrip('/')
 # The token from Search Console's "HTML tag" method; the meta tag is omitted when empty.
 GOOGLE_SITE_VERIFICATION = os.getenv('GOOGLE_SITE_VERIFICATION', '')
 
+# Placeholder reviews on the home page, to preview the layout. Never turn on in production.
+SHOW_SAMPLE_REVIEWS = env_bool('SHOW_SAMPLE_REVIEWS')
+
 # Outgoing email. Without EMAIL_HOST nothing is sent: in development each email is saved
 # as a file in sent-emails/, in production it is printed to the server log.
 EMAIL_HOST = os.getenv('EMAIL_HOST', '')

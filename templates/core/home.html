@@ -233,6 +233,9 @@
   </div>
 </section>
 
+{# ───────────────────────── REVIEWS (only when there are any) ───────────────────────── #}
+{% if reviews %}{% include 'partials/reviews.html' %}{% endif %}
+
 {# ───────────────────────── HOW TO ORDER ───────────────────────── #}
 {# TODO: no turnaround times, prices or delivery terms are stated on purpose - add them here once confirmed. #}
 <section class="section how-to" aria-labelledby="how-to-title">

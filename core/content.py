@@ -156,6 +156,32 @@ CLIENTS = {
     'quote': '',     # one real testimonial, with the client's permission
 }
 
+# Home page, reviews: real ones only, copied from Google with the author's name as shown there.
+# The section stays hidden while `items` is empty.
+REVIEWS = {
+    'rating': '',   # e.g. '4,9'
+    'count': '',    # e.g. _('… отзива в Google')
+    'url': '',      # the Google Business Profile reviews link
+    'items': [],    # {'stars': 5, 'text': '…', 'name': '…', 'role': '…'}
+}
+
+# Layout samples, shown only with SHOW_SAMPLE_REVIEWS=1 (tools/preview_server.py) and labelled as samples.
+SAMPLE_REVIEWS = {
+    'rating': '5,0',
+    'count': 'примерна оценка в Google',
+    'url': '',
+    'items': [
+        {'stars': 5, 'name': 'Име и фамилия', 'role': 'Община, длъжност',
+         'text': 'Тук ще стои отзив от община: какви контейнери са доставени, спазен ли е срокът и как '
+                 'се държат в ежедневна работа.'},
+        {'stars': 5, 'name': 'Име и фамилия', 'role': 'Фирма, град',
+         'text': 'Тук ще стои отзив от фирма: каква конструкция е поръчана по чертеж, как е минала '
+                 'комуникацията с цеха и доволни ли са от изработката.'},
+        {'stars': 5, 'name': 'Име и фамилия', 'role': 'Частен клиент, град',
+         'text': 'Тук ще стои кратък отзив от частен клиент за кофа или съд за пепел.'},
+    ],
+}
+
 CAPACITY = [
     _('Разкрой на рулони с дебелина до 6 мм и тегло до 12 тона'),
     _('Огъване с абкант и разкрой с гилотина на детайли с дебелина до 12 мм и дължина до 3 м'),

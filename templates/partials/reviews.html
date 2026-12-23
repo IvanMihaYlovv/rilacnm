@@ -1,0 +1,40 @@
+{% load i18n %}
+{% comment %}Customer reviews on the home page. Hidden until core.content.REVIEWS has real ones. The samples
+(core.content.SAMPLE_REVIEWS) show only on the preview server and are always labelled as samples.{% endcomment %}
+<section class="section section--flush reviews" id="otzivi" aria-labelledby="reviews-title">
+  <div class="container">
+    <header class="section__head">
+      <div>
+        <p class="eyebrow" data-reveal>{% translate "Отзиви" %}</p>
+        <h2 class="section__title" id="reviews-title" data-reveal>{% translate "Какво казват клиентите ни" %}</h2>
+      </div>
+      {% if reviews.rating %}
+      <div class="reviews__score" data-reveal>
+        <strong>{{ reviews.rating }}</strong>
+        <span>
+          <span class="reviews__stars" aria-hidden="true">★★★★★</span>
+          {{ reviews.count }}
+        </span>
+      </div>
+      {% endif %}
+    </header>
+    <ul class="tiles reviews__list">
+      {% for review in reviews.items_list %}
+        <li data-reveal>
+          <figure class="review">
+            {% if reviews.is_sample %}<span class="review__sample">{% translate "Примерен отзив" %}</span>{% endif %}
+            <span class="reviews__stars" role="img" aria-label="{% blocktranslate with n=review.stars %}Оценка {{ n }} от 5{% endblocktranslate %}">{% for _ in review.stars_range %}★{% endfor %}</span>
+            <blockquote class="review__text">{{ review.text }}</blockquote>
+            <figcaption class="review__by"><strong>{{ review.name }}</strong><span>{{ review.role }}</span></figcaption>
+          </figure>
+        </li>
+      {% endfor %}
+    </ul>
+    {% if reviews.url or reviews.is_sample %}
+    <p class="reviews__more" data-reveal>
+      {% if reviews.url %}<a class="btn btn--ghost" href="{{ reviews.url }}" target="_blank" rel="noopener">{% translate "Вижте всички отзиви в Google" %}</a>
+      {% else %}<span class="btn btn--ghost">{% translate "Вижте всички отзиви в Google" %}</span>{% endif %}
+    </p>
+    {% endif %}
+  </div>
+</section>
