@@ -500,11 +500,32 @@
     });
   });
 
+  // Services: pinned horizontal scroll on wide screens only. Set up before the reveals and refreshed
+  // first: the pin makes the page longer, and everything below must count that length.
+  const mm = gsap.matchMedia();
+  mm.add('(min-width: 1024px)', () => {
+    const section = $('[data-services]');
+    const track = $('[data-services-track]');
+    if (!section || !track) return;
+    section.classList.add('is-horizontal');
+    gsap.set($$('.service', track), { opacity: 1, y: 0 });
+    const distance = () => Math.max(0, track.scrollWidth - innerWidth);
+    const tween = gsap.to(track, {
+      x: () => -distance(), ease: 'none',
+      scrollTrigger: {
+        trigger: section, pin: '[data-services-pin]', start: 'top top',
+        end: () => `+=${distance()}`, scrub: 1, invalidateOnRefresh: true, refreshPriority: 1,
+      },
+    });
+    return () => { tween.scrollTrigger?.kill(); tween.kill(); section.classList.remove('is-horizontal'); gsap.set(track, { clearProps: 'transform' }); };
+  });
+
   // Generic reveals, batched so items entering together stagger nicely
+  // A jump far down brings in dozens at once: the whole group still starts within half a second.
   ScrollTrigger.batch('[data-reveal]', {
     start: 'top 88%',
     once: true,
-    onEnter: (els) => gsap.to(els, { opacity: 1, y: 0, duration: 1, stagger: 0.08, ease: 'power3.out', overwrite: true }),
+    onEnter: (els) => gsap.to(els, { opacity: 1, y: 0, duration: 1, stagger: Math.min(0.08, 0.5 / els.length), ease: 'power3.out', overwrite: true }),
   });
 
   // Marquee: endless loop that speeds up and flips with scroll direction
@@ -536,25 +557,6 @@
       opacity: 1, stagger: 0.05, ease: 'none',
       scrollTrigger: { trigger: p, start: 'top 80%', end: 'bottom 45%', scrub: true },
     });
-  });
-
-  // Services: pinned horizontal scroll on wide screens only
-  const mm = gsap.matchMedia();
-  mm.add('(min-width: 1024px)', () => {
-    const section = $('[data-services]');
-    const track = $('[data-services-track]');
-    if (!section || !track) return;
-    section.classList.add('is-horizontal');
-    gsap.set($$('.service', track), { opacity: 1, y: 0 });
-    const distance = () => Math.max(0, track.scrollWidth - innerWidth);
-    const tween = gsap.to(track, {
-      x: () => -distance(), ease: 'none',
-      scrollTrigger: {
-        trigger: section, pin: '[data-services-pin]', start: 'top top',
-        end: () => `+=${distance()}`, scrub: 1, invalidateOnRefresh: true,
-      },
-    });
-    return () => { tween.scrollTrigger?.kill(); tween.kill(); section.classList.remove('is-horizontal'); gsap.set(track, { clearProps: 'transform' }); };
   });
 
   // Magnetic buttons
