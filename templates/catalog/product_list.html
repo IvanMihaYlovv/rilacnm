@@ -1,11 +1,10 @@
 {% extends 'base.html' %}
-{% load site_tags %}
 
 {% block content %}
-{% include 'partials/page_hero.html' %}
+{% include 'partials/page_hero.html' with hero_class='page-hero--catalog' %}
 
 <div class="container">
-  <nav class="chips" aria-label="{% translate "Категории" %}">
+  <nav class="chips chips--catalog" aria-label="{% translate "Категории" %}">
     {% for category in categories %}
       <a class="chip" href="#{{ category.slug }}">{{ category.name }}</a>
     {% endfor %}
@@ -17,8 +16,17 @@
     <div class="container">
       <header class="section__head">
         <div>
-          <h2 class="section__title" id="cat-{{ category.pk }}" data-reveal><a href="{{ category.get_absolute_url }}">{{ category.name }}</a></h2>
-          <p class="section__lead" data-reveal>{{ category.description|emphasize_colours }}</p>
+          <div>
+            <h2 class="section__title" id="cat-{{ category.pk }}" data-reveal><a href="{{ category.get_absolute_url }}">{{ category.name }}</a></h2>
+            {# Category.note says the range is made in the customer's colours; its full text is on the category page. #}
+            {% if category.note %}
+              <p class="catalog-group__colours" data-reveal>
+                <span class="page-hero__swatches" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+                {% translate "Предлагат се в избор от гама цветове" %}
+              </p>
+            {% endif %}
+          </div>
+          <p class="section__lead" data-reveal>{{ category.description }}</p>
         </div>
       </header>
       <ul class="product-grid">
@@ -40,7 +48,7 @@
         <p class="section__lead" data-reveal>{% translate "Изделия и конструкции, които сме произвели по чертеж или идея на клиента." %}</p>
       </div>
       {% if more_custom_examples %}
-        <a class="btn btn--ghost btn--sm" href="{% url 'projects:realized' %}?vid=po-porachka" data-reveal>{% translate "Всички индивидуални проекти" %}</a>
+        <a class="btn btn--ghost btn--sm" href="{% url 'projects:clients' %}#izraboteno" data-reveal>{% translate "Всички индивидуални проекти" %}</a>
       {% endif %}
     </header>
     <div class="projects__list">

@@ -7,6 +7,7 @@ from xml.sax.saxutils import escape
 from django.conf import settings
 from django.contrib.staticfiles import finders
 from django.utils.translation import gettext as _
+from reportlab import rl_config
 from reportlab.lib import colors
 from reportlab.lib.pagesizes import A4
 from reportlab.lib.styles import ParagraphStyle
@@ -17,7 +18,10 @@ from reportlab.platypus import (
     Image, KeepTogether, Paragraph, SimpleDocTemplate, Spacer, Table, TableStyle,
 )
 
+from core import thumbs
 from core.content import COMPANY
+
+rl_config.useA85 = 0   # binary streams: text-encoding them makes every PDF a quarter bigger
 
 FONT_DIR = Path(__file__).resolve().parent / 'fonts'
 BODY, BOLD, DISPLAY = 'Manrope', 'Manrope-Bold', 'Playfair'
@@ -48,6 +52,8 @@ def _register_fonts():
 
 
 MAX_EXTRA_PHOTOS = 4
+# Pixel widths of the photos in the PDF: over 300 per inch at the largest size each is printed.
+MAIN_PHOTO_PX, EXTRA_PHOTO_PX = 1200, 600
 
 
 def _styles():
@@ -87,6 +93,10 @@ def _file_path(field_file):
         return field_file.path if field_file else None
     except (NotImplementedError, ValueError):
         return None
+
+
+def _photo_path(field_file, width):
+    return thumbs.print_path(field_file.name, width) if _file_path(field_file) else None
 
 
 def _page_frame(product):
@@ -193,7 +203,7 @@ def render_spec_sheet(product, images):
 
     # Photo and drawing side by side when both exist, otherwise one wide.
     pictures = []
-    photo = _file_path(images[0].image) if images else None
+    photo = _photo_path(images[0].image, MAIN_PHOTO_PX) if images else None
     drawing = _file_path(product.drawing)
     boxes = [(photo, _('Снимка')), (drawing, _('Чертеж с размери'))]
     boxes = [(path, caption) for path, caption in boxes if path]
@@ -217,7 +227,7 @@ def render_spec_sheet(product, images):
 
     # The other photos (colours, open lid, other angles) as a strip under the main one.
     extra = [_image(p, (CONTENT_W - 3 * 4 * mm) / 4, 34 * mm)
-             for p in (_file_path(i.image) for i in images[1:1 + MAX_EXTRA_PHOTOS]) if p]
+             for p in (_photo_path(i.image, EXTRA_PHOTO_PX) for i in images[1:1 + MAX_EXTRA_PHOTOS]) if p]
     extra = [img for img in extra if img]
     if extra:
         strip = Table([extra + [''] * (MAX_EXTRA_PHOTOS - len(extra))],
@@ -225,6 +235,9 @@ def render_spec_sheet(product, images):
         strip.setStyle(TableStyle([('ALIGN', (0, 0), (-1, -1), 'CENTER'),
                                    ('VALIGN', (0, 0), (-1, -1), 'MIDDLE')]))
         story += [strip, Spacer(1, 4 * mm)]
+
+    if product.suitable_for:
+        story += [_p(_('Подходящо за'), st['h2']), _p(product.suitable_for, st['body'])]
 
     if product.specifications:
         story += [_p(_('Технически данни'), st['h2']), _spec_table(product, st)]
@@ -234,7 +247,9 @@ def render_spec_sheet(product, images):
         if product.color_list:
             block.append(_color_table(product, st))
         if product.color_on_request:
-            block.append(_p(_('Друг цвят — по избор на клиента.'), st['body']))
+            text = (_('Друг цвят — по избор на клиента.') if product.color_choices
+                    else _('Цвят по избор на клиента.'))
+            block.append(_p(text, st['body']))
         story.append(KeepTogether(block))
 
     for heading, items in ((_('Стандарти и документи'), product.standards_list),

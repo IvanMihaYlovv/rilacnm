@@ -36,8 +36,10 @@
       <a class="btn btn--ghost" href="{% url 'core:services' %}" data-magnetic>{% translate "Разгледайте услугите" %}</a>
     </div>
 
-    <img class="hero__art" data-hero-fade src="{% static 'img/hero-products.webp' %}" width="1600" height="1006"
-         alt="{% translate "Продукти на РИЛА-СНМ: стоманен контейнер и две паркови кошчета със стикер „РИЛА-СНМ 1971“" %}" fetchpriority="high">
+    <img class="hero__art" data-hero-fade src="{% static 'img/hero-products.webp' %}"
+         srcset="{% static 'img/hero-products-800.webp' %} 800w, {% static 'img/hero-products-1200.webp' %} 1200w, {% static 'img/hero-products.webp' %} 1600w"
+         sizes="(min-width: 1760px) 672px, (min-width: 1200px) 32vw, (min-width: 761px) 576px, min(92vw, 416px)" width="1600" height="944"
+         alt="{% translate "Продукти на РИЛА-СНМ: стоманен контейнер, пластмасова кофа с колела и парково кошче със стикер „РИЛА-СНМ 1971“" %}" fetchpriority="high">
 
     <dl class="stats">
       {% for stat in stats %}
@@ -109,6 +111,30 @@
 </section>
 {% endif %}
 
+{# ───────────────────────── CLIENTS (only when there are any) ───────────────────────── #}
+{% if clients %}
+<section class="section section--flush" id="klienti" aria-labelledby="clients-title">
+  <div class="container">
+    <div class="cta__inner clients-panel" data-reveal>
+      <div>
+        <p class="eyebrow">{% translate "Клиенти" %}</p>
+        <h2 class="clients-panel__title" id="clients-title">{% translate "Доволни клиенти" %}</h2>
+        <p class="cta__text">{% translate "Общини и фирми, за които сме произвели контейнери, паркови кошчета и метални конструкции." %}</p>
+        <div class="cta__actions clients-panel__actions">
+          <a class="btn btn--accent" href="{% url 'projects:clients' %}" data-magnetic>{% translate "Вижте всички клиенти" %}</a>
+        </div>
+      </div>
+      <div>
+        {% if clients_are_samples %}<span class="review__sample">{% translate "Примерни клиенти" %}</span>{% endif %}
+        <ul class="clients-panel__names">
+          {% for client in clients %}<li>{{ client.name }}</li>{% endfor %}
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+{% endif %}
+
 {# ───────────────────────── CATEGORIES ───────────────────────── #}
 <section class="section section--flush" id="kategorii" aria-labelledby="categories-title">
   <div class="container">
@@ -129,7 +155,7 @@
       {% endfor %}
       {# Made to order: the examples when there are some, otherwise how a custom order works. #}
       <li data-reveal>
-        <a class="tile tile--custom" href="{% if custom_project_count %}{% url 'projects:realized' %}?vid=po-porachka{% else %}{% url 'projects:realized' %}#po-porachka{% endif %}">
+        <a class="tile tile--custom" href="{% url 'projects:clients' %}#{% if custom_project_count %}izraboteno{% else %}po-porachka{% endif %}">
           <span class="tile__top">
             {% if custom_project_count %}<span class="tile__count">{% blocktranslate count n=custom_project_count %}{{ n }} проект{% plural %}{{ n }} проекта{% endblocktranslate %}</span>{% endif %}
             <span class="tile__badge">{% translate "По поръчка" %}</span>
@@ -199,10 +225,10 @@
         </a>
       </li>
       <li data-reveal>
-        <a class="tile" href="{% url 'projects:realized' %}">
-          <h3 class="tile__title">{% translate "Реализирани Проекти" %}</h3>
+        <a class="tile" href="{% url 'projects:clients' %}">
+          <h3 class="tile__title">{% translate "Доволни клиенти" %}</h3>
           <p class="tile__text">{% translate "Метални конструкции и изделия, произведени в завода за общини и фирми." %}</p>
-          <span class="card__cta">{% translate "Вижте проектите" %} <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+          <span class="card__cta">{% translate "Вижте клиентите" %} <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
         </a>
       </li>
     </ul>

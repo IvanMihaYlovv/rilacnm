@@ -49,8 +49,8 @@ class LanguageUrlTests(SeededTestCase):
     def test_language_switch_links_to_the_same_page(self):
         html = self.client.get('/en/kontakti/').content.decode()
         self.assertRegex(html, r'<a [^>]*href="/kontakti/"[^>]*hreflang="bg"')
-        html = self.client.get('/proekti/realizirani/?vid=standartni').content.decode()
-        self.assertRegex(html, r'<a [^>]*href="/en/proekti/realizirani/\?vid=standartni"[^>]*hreflang="en"')
+        html = self.client.get('/dovolni-klienti/?vid=standartni').content.decode()
+        self.assertRegex(html, r'<a [^>]*href="/en/dovolni-klienti/\?vid=standartni"[^>]*hreflang="en"')
 
     def test_sitemap_lists_both_languages_with_alternates(self):
         body = self.client.get('/sitemap.xml').content.decode()

@@ -4,9 +4,10 @@ from django.utils.translation import gettext_lazy as _
 
 from core.seo import SeoPageMixin, item_list_node
 
-from .models import Project
+from .clients import client_groups, client_list
+from .models import Client, Project
 
-# How a custom order goes, shown in the "Изработка по поръчка" section of the realized projects page.
+# How a custom order goes, shown in the "Изработка по поръчка" section of the clients page.
 CUSTOM_STEPS = [
     (_('Изпращате идея или чертеж'),
      _('Скица на ръка, PDF или CAD файл (DWG, DXF, STEP), снимка на образец — каквото имате.')),
@@ -46,53 +47,26 @@ class EuProjectListView(ProjectListView):
                         '„Иновации и конкурентоспособност“ и „Конкурентоспособност и иновации“.')
 
 
-class RealizedProjectListView(ProjectListView):
+class ClientsView(ProjectListView):
+    """Satisfied clients, then examples of work made for them (projects of kind CLIENT), if any."""
+    template_name = 'projects/clients.html'
     kind = Project.Kind.CLIENT
-    list_url_name = 'projects:realized'
-    page_title = _('Реализирани проекти — метални конструкции и изделия')
-    page_heading = _('Реализирани Проекти')
-    page_lead = _('Метални конструкции и изделия, които сме произвели за общини, фирми и '
-                 'строителни обекти — от чертежа до готовото изделие.')
-    page_description = _('Реализирани проекти на РИЛА-СНМ: метални конструкции и изделия, '
-                        'произведени за общини и фирми в завода ни в гр. Рила.')
-
-    # ?vid=<slug> narrows the list; links, not script, so filtered views can be shared.
-    FILTERS = [
-        ('', _('Всички'), None),
-        ('standartni', _('Стандартни'), False),
-        ('po-porachka', _('По поръчка'), True),
-    ]
-
-    def get_active_filter(self):
-        value = self.request.GET.get('vid', '')
-        return value if value in {slug for slug, _, _ in self.FILTERS} else ''
-
-    def get_queryset(self):
-        qs = super().get_queryset()
-        is_custom = dict((slug, flag) for slug, _, flag in self.FILTERS)[self.get_active_filter()]
-        return qs if is_custom is None else qs.filter(is_custom=is_custom)
+    list_url_name = 'projects:clients'
+    page_eyebrow = _('Клиенти')
+    page_title = _('Доволни клиенти — общини и фирми')
+    page_heading = _('Доволни клиенти')
+    page_lead = _('Общини и фирми, за които сме произвели контейнери, паркови кошчета и метални конструкции.')
+    page_description = _('Общини и фирми, които работят с РИЛА-СНМ: контейнери за отпадъци, паркови кошчета '
+                         'и метални конструкции от завода в гр. Рила.')
 
     def get_noindex(self):
-        # An empty page would only be thin content; it joins the index with its first project.
-        # Filtered views repeat the full list, so only the unfiltered page is indexed.
-        return not self.object_list or bool(self.get_active_filter())
+        # An empty page would only be thin content; it joins the index with its first client.
+        return not self.object_list and not Client.objects.filter(is_published=True).exists()
 
     def get_context_data(self, **kwargs):
-        ctx = super().get_context_data(**kwargs)
-        everything = super().get_queryset()
-        counts = {'': everything.count(), 'standartni': everything.filter(is_custom=False).count()}
-        counts['po-porachka'] = counts[''] - counts['standartni']
-        active = self.get_active_filter()
-        base = reverse(self.list_url_name)
-        ctx.update(
-            # Hidden until the first project is published: three zero counts look broken.
-            filters=[dict(slug=slug, label=label, count=counts[slug], active=slug == active,
-                          url=f'{base}?vid={slug}' if slug else base)
-                     for slug, label, _ in self.FILTERS] if counts[''] else [],
-            active_filter=active,
-            custom_steps=CUSTOM_STEPS,
-        )
-        return ctx
+        clients, is_sample = client_list()
+        return super().get_context_data(client_groups=client_groups(clients), is_sample=is_sample,
+                                        custom_steps=CUSTOM_STEPS, **kwargs)
 
 
 class ProjectDetailView(SeoPageMixin, DetailView):
@@ -136,4 +110,5 @@ class EuProjectDetailView(ProjectDetailView):
 
 
 class RealizedProjectDetailView(ProjectDetailView):
-    list_view = RealizedProjectListView
+    list_view = ClientsView
+    page_eyebrow = _('Доволни клиенти')

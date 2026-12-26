@@ -15,6 +15,8 @@ _NAV_SECTIONS = {
     'core:services': 'services',
     'core:service': 'services',
     'catalog': 'products',
+    'projects:clients': 'clients',
+    'projects:realized_detail': 'clients',
     'projects': 'projects',
     'contacts': 'contacts',
 }

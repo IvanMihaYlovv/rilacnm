@@ -9,6 +9,10 @@ from core.uploads import safe_upload_path
 from core.validators import validate_documents, validate_image_size
 
 
+def client_logo_path(instance, filename):
+    return safe_upload_path('clients', instance.logo, filename)
+
+
 def project_image_path(instance, filename):
     return safe_upload_path(timezone.now().strftime('projects/%Y'), instance.image, filename)
 
@@ -117,3 +121,28 @@ class Project(SluggedModel):
     @property
     def seo_description(self):
         return Truncator(self.summary).chars(160)
+
+
+class Client(models.Model):
+    """A satisfied client on the "Доволни клиенти" page. Real ones only, entered in the admin."""
+
+    class Kind(models.TextChoices):
+        MUNICIPALITY = 'municipality', _('Общини')
+        COMPANY = 'company', _('Фирми и организации')
+
+    name = models.CharField('име', max_length=160, help_text='Напр. „Община Рила“.')
+    kind = models.CharField('вид', max_length=12, choices=Kind.choices, default=Kind.MUNICIPALITY)
+    text = models.CharField('какво сме доставили', max_length=255, blank=True,
+                            help_text='Едно изречение. По желание.')
+    logo = models.ImageField('герб или лого', upload_to=client_logo_path, blank=True,
+                             validators=[validate_image_size])
+    is_published = models.BooleanField('публикуван', default=True)
+    order = models.PositiveSmallIntegerField('подредба', default=0)
+
+    class Meta:
+        ordering = ['order', 'name']
+        verbose_name = 'доволен клиент'
+        verbose_name_plural = 'доволни клиенти'
+
+    def __str__(self):
+        return self.name

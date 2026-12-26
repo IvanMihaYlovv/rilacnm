@@ -35,7 +35,7 @@ class ProductAdmin(TranslationAdmin):
     search_fields = ['name', 'short_description']
     inlines = [ProductImageInline]
     fieldsets = [
-        (None, {'fields': ['category', 'name', 'slug', 'short_description', 'description',
+        (None, {'fields': ['category', 'name', 'slug', 'short_description', 'suitable_for', 'description',
                            'highlight', 'specifications', 'standards', 'options']}),
         ('Цветове, варианти и чертеж', {'fields': ['colors', 'variants', 'drawing']}),
         ('Видимост', {'fields': ['is_active', 'is_featured', 'is_imported', 'order']}),

@@ -6,68 +6,18 @@
 
 <section class="section section--flush projects" aria-label="{{ page_heading }}">
   <div class="container">
-    {% if view.kind == 'eu' %}
       <p class="eu-note" data-reveal>
         <img src="{% static 'img/eu-flag.svg' %}" alt="{% translate "Флаг на Европейския съюз" %}" width="54" height="36" loading="lazy">
         <span>{% translate "Проектите са съфинансирани от Европейския съюз и от националния бюджет на Република България." %}</span>
       </p>
-    {% endif %}
-
-    {% if filters %}
-      <nav class="chips" aria-label="{% translate "Филтър на проектите" %}" data-reveal>
-        {% for f in filters %}
-          <a class="chip{% if f.active %} is-active{% endif %}" href="{{ f.url }}"{% if f.active %} aria-current="page"{% endif %}>{{ f.label }} <span class="chip__count">{{ f.count }}</span></a>
-        {% endfor %}
-      </nav>
-    {% endif %}
 
     <div class="projects__list">
       {% for project in projects %}
         {% include 'partials/project_card.html' %}
-      {% empty %}
-        {% if active_filter %}
-        <div class="empty-state" data-reveal>
-          <h2>{% translate "Няма проекти в този раздел" %}</h2>
-          <p>{% translate "Все още не сме публикували проекти от този вид." %}</p>
-          <div class="hero__actions">
-            <a class="btn btn--ghost" href="{% url 'projects:realized' %}">{% translate "Вижте всички проекти" %}</a>
-          </div>
-        </div>
-        {% else %}
-        <div class="empty-state" data-reveal>
-          <h2>{% translate "Подготвяме портфолиото ни" %}</h2>
-          <p>{% translate "Скоро ще покажем тук реализирани проекти. Междувременно разгледайте какво можем да произведем за вас." %}</p>
-          <div class="hero__actions">
-            <a class="btn btn--accent" href="{% url 'core:services' %}">{% translate "Вижте услугите" %}</a>
-            <a class="btn btn--ghost" href="{% url 'projects:eu' %}">{% translate "Проекти с Европейско финансиране" %}</a>
-          </div>
-        </div>
-        {% endif %}
       {% endfor %}
     </div>
   </div>
 </section>
-
-{% if custom_steps %}
-<section class="section custom-work" id="po-porachka" aria-labelledby="custom-work-title">
-  <div class="container split">
-    <div>
-      <p class="eyebrow" data-reveal>{% translate "Изработка по поръчка" %}</p>
-      <h2 class="section__title" id="custom-work-title" data-reveal>{% translate "Нещо, което го няма в каталога?" %}</h2>
-      <p class="section__lead" data-reveal>{% translate "Произвеждаме метални изделия и конструкции по ваш чертеж, скица или идея — от единични бройки до серии." %}</p>
-      <p class="split__more" data-reveal><a class="btn btn--accent" href="{% url 'contacts:page' %}#formulyar">{% translate "Изпратете чертеж" %}</a></p>
-    </div>
-    <ol class="steps" data-reveal>
-      {% for title, text in custom_steps %}
-        <li class="steps__item">
-          <h3 class="steps__title">{{ title }}</h3>
-          <p>{{ text }}</p>
-        </li>
-      {% endfor %}
-    </ol>
-  </div>
-</section>
-{% endif %}
 
 {% translate 'Планирате проект?' as cta_title %}{% translate 'Изпратете ни чертеж или идея — инженерите ни ще предложат решение.' as cta_text %}
 {% include 'partials/cta.html' with cta_title=cta_title cta_text=cta_text %}

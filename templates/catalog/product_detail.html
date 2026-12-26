@@ -26,7 +26,7 @@
               {% for image in images %}
                 <li class="swiper-slide"{% if image.color %} data-color="{{ image.color }}"{% endif %}{% if product.variant_list %} data-variant="{{ image.variant|default:product.variant_list.0 }}"{% endif %}>
                   <img src="{{ image.image.url }}"{% responsive image 'gallery' %} alt="{{ image.alt_text }}" width="{{ image.width }}" height="{{ image.height }}"
-                       data-zoom-src="{{ image.image.url }}"
+                       data-zoom-src="{% zoom_url image.image %}"
                        {% if forloop.first %}fetchpriority="high"{% else %}loading="lazy"{% endif %} decoding="async">
                 </li>
               {% endfor %}
@@ -42,7 +42,7 @@
           </div>
         {% elif images %}
           <img class="gallery__single" src="{{ images.0.image.url }}"{% responsive images.0 'gallery' %} alt="{{ images.0.alt_text }}" width="{{ images.0.width }}" height="{{ images.0.height }}"
-               data-zoom-src="{{ images.0.image.url }}" fetchpriority="high">
+               data-zoom-src="{% zoom_url images.0.image %}" fetchpriority="high">
         {% else %}
           <div class="gallery__placeholder card__placeholder" aria-hidden="true">
             <span class="card__index">{{ product.category.name }}</span>
@@ -60,6 +60,7 @@
         <p class="eyebrow"><a href="{{ product.category.get_absolute_url }}">{{ product.category.name }}</a></p>
         <h1 class="product-hero__title">{{ product.name }}</h1>
         <p class="product-hero__lead">{{ product.short_description }}</p>
+        {% if product.suitable_for %}<p class="product-hero__for"><strong>{% translate "Подходящо за:" %}</strong> {{ product.suitable_for }}</p>{% endif %}
 
         {% if product.key_specs %}
           <dl class="spec-tiles">
@@ -107,7 +108,7 @@
               </div>
             {% endif %}
             {% if product.color_on_request %}
-              <p class="colors__custom">{% if colors %}{% translate 'Друг цвят — по ваш избор.' %}{% else %}{% translate 'Боядисваме в цвят по ваш избор — посочете го в запитването.' %}{% endif %}</p>
+              <p class="colors__custom">{% if product.color_choices %}{% translate 'Друг цвят — по ваш избор.' %}{% else %}{% translate 'Предлага се в цвят по ваш избор — посочете го в запитването.' %}{% endif %}</p>
             {% endif %}
           </fieldset>
           {% endwith %}
@@ -177,7 +178,7 @@
     {% if product.drawing %}
       <figure class="drawing" data-reveal>
         <a href="{{ product.drawing.url }}" target="_blank" rel="noopener">
-          <img src="{{ product.drawing.url }}" alt="{% blocktranslate with name=product.name %}Чертеж с размери на {{ name }}{% endblocktranslate %}"
+          <img src="{% zoom_url product.drawing %}" alt="{% blocktranslate with name=product.name %}Чертеж с размери на {{ name }}{% endblocktranslate %}"
                width="{{ product.drawing.width }}" height="{{ product.drawing.height }}" loading="lazy" decoding="async">
         </a>
         <figcaption>{% translate "Чертеж с размери · натиснете за пълен размер" %}</figcaption>

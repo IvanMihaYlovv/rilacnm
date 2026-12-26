@@ -55,7 +55,7 @@ class SeededTestCase(TestCase):
 
     def _public_urls(self):
         urls = ['/', '/za-nas/', '/uslugi/', '/vaprosi/', '/sertifikati/', '/poveritelnost/', '/biskvitki/',
-                '/produkti/', '/proekti/evropeysko-finansirane/', '/proekti/realizirani/',
+                '/produkti/', '/proekti/evropeysko-finansirane/', '/dovolni-klienti/',
                 '/kontakti/', '/novini/']
         urls += [reverse('core:service', kwargs={'slug': s['slug']}) for s in SERVICES]
         urls += [c.get_absolute_url() for c in Category.objects.all()]
@@ -105,17 +105,9 @@ class EveryPageTests(SeededTestCase):
         html = self.client.get('/').content.decode()
         nav = html[html.index('<nav class="nav"'):html.index('</nav>')]
         for name in ['core:home', 'core:about', 'catalog:list', 'core:services', 'projects:eu',
-                     'projects:realized', 'contacts:page']:
+                     'projects:clients', 'contacts:page']:
             self.assertIn(f'href="{reverse(name)}"', nav)
         self.assertFalse([href for href in re.findall(r'href="([^"]*)"', nav) if '#' in href])
-
-    def test_projects_menu_is_a_dropdown_with_two_options(self):
-        html = self.client.get('/').content.decode()
-        menu = html[html.index('id="projects-menu"'):]
-        menu = menu[:menu.index('</ul>')]
-        self.assertIn('Проекти с Европейско финансиране', menu)
-        self.assertIn('Реализирани Проекти', menu)
-        self.assertEqual(menu.count('<li>'), 2)
 
     def test_home_is_not_the_whole_site_any_more(self):
         html = self.client.get('/').content.decode()
@@ -126,8 +118,8 @@ class EveryPageTests(SeededTestCase):
 
 class HomePageTests(SeededTestCase):
     def test_renders_with_bounded_queries(self):
-        # products, product images, categories, news, custom projects, footer categories
-        with self.assertNumQueries(6):
+        # products, product images, categories, clients, news, custom projects, footer categories
+        with self.assertNumQueries(7):
             response = self.client.get(reverse('core:home'))
         self.assertEqual(response.status_code, 200)
 
@@ -208,7 +200,7 @@ class CrawlerFilesTests(SeededTestCase):
     def test_sitemap_lists_every_indexable_page_on_the_canonical_host(self):
         body = self.client.get('/sitemap.xml').content.decode()
         for url in self.public_urls():
-            if url == '/proekti/realizirani/':
+            if url == '/dovolni-klienti/':
                 continue
             self.assertIn(f'<loc>https://www.rila-cnm.eu{url}</loc>', body)
         self.assertNotIn('testserver', body)
@@ -229,13 +221,13 @@ class HomeCustomTileTests(SeededTestCase):
     def test_links_to_the_custom_work_section_without_examples(self):
         response = self.client.get('/')
         self.assertContains(response, 'Примери за индивидуални проекти')
-        self.assertContains(response, 'href="/proekti/realizirani/#po-porachka"')
+        self.assertContains(response, 'href="/dovolni-klienti/#po-porachka"')
 
     def test_links_to_the_examples_once_there_are_some(self):
         from projects.models import Project
         Project.objects.create(title='Навес', kind=Project.Kind.CLIENT, summary='-', is_custom=True)
         response = self.client.get('/')
-        self.assertContains(response, 'href="/proekti/realizirani/?vid=po-porachka"')
+        self.assertContains(response, 'href="/dovolni-klienti/#izraboteno"')
         self.assertContains(response, '1 проект<')
         self.assertContains(response, 'tile__badge')
 
@@ -248,6 +240,17 @@ class ServicesPageTests(SeededTestCase):
         self.assertIn('Метални конструкции по проект', featured)
         self.assertIn('Изпратете чертеж', featured)
         self.assertNotIn('class="service"', featured)  # nothing comes after it
+
+
+class AboutPageTests(SeededTestCase):
+    def test_says_what_and_where_and_links_to_the_products(self):
+        page = self.client.get(reverse('core:about'))
+        self.assertContains(page, 'производител на контейнери за отпадъци')
+        self.assertContains(page, 'Завод за метални изделия в гр.&nbsp;Рила')
+        for url in ['/produkti/konteyneri-za-otpadatsi/', '/produkti/kofi-i-sadove/',
+                    '/produkti/parkovo-obzavezhdane/', '/uslugi/metalni-konstruktsii-po-proekt/']:
+            self.assertContains(page, f'href="{url}"')
+            self.assertEqual(self.client.get(url).status_code, 200)
 
 
 class CertificateLinkTests(SeededTestCase):

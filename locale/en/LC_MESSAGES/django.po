@@ -161,6 +161,10 @@ msgstr "Colours"
 msgid "Друг цвят — по избор на клиента."
 msgstr "Other colours on request."
 
+#: .\catalog\pdf.py:241
+msgid "Цвят по избор на клиента."
+msgstr "Any colour of your choice."
+
 #: .\catalog\pdf.py:240 .\core\seo.py:188
 #: .\templates\catalog\product_detail.html:155
 msgid "Стандарти и документи"
@@ -499,36 +503,6 @@ msgstr "maximum coil weight"
 #: .\core\content.py:107
 msgid "сертификата за качество"
 msgstr "ISO certificates"
-
-#: .\core\content.py:111
-msgid ""
-"„РИЛА-СНМ“ ЕООД е български производител на метални изделия и конструкции. "
-"Дружеството е собственик на бившата фабрика „РИЛА-ЗСНМ“, част от "
-"металургичния гигант „Кремиковци“ АД, основана през 1971 г."
-msgstr ""
-"RILA-SNM EOOD is a Bulgarian manufacturer of metal products and structures. "
-"The company owns the former RILA-ZSNM factory, part of the Kremikovtzi steel"
-" group, founded in 1971."
-
-#: .\core\content.py:114
-msgid ""
-"Заводът е разположен в подножието на Рила планина, в област Кюстендил, на "
-"пътя за Рилския манастир и в близост до гр. Благоевград. Днес сме семейно "
-"предприятие, но сме на същото място и правим метални изделия, които "
-"общините, фирмите и хората използват всеки ден."
-msgstr ""
-"The plant lies at the foot of the Rila mountains in Kyustendil Province, on "
-"the road to Rila Monastery and close to Blagoevgrad. Today we are a family "
-"business, still in the same place, making metal products that "
-"municipalities, companies and people use every day."
-
-#: .\core\content.py:117
-msgid ""
-"Освен готовите продукти от каталога произвеждаме всички видове метални "
-"конструкции и изделия по ваш проект или дизайн."
-msgstr ""
-"Besides the products in our catalogue, we make all kinds of metal structures"
-" and products to your project or design."
 
 #: .\core\content.py:122
 msgid "Основан като завод „РИЛА-ЗСНМ“ към „Кремиковци“ АД."
@@ -1476,10 +1450,6 @@ msgstr ""
 msgid "Метални контейнери и конструкции | %(name)s, гр. Рила"
 msgstr "Metal containers and structures | %(name)s, Bulgaria"
 
-#: .\core\views.py:64
-msgid "За нас — завод за метални изделия в гр. Рила от 1971 г."
-msgstr "About us — metal products plant in Rila, Bulgaria, since 1971"
-
 #: .\core\views.py:65 .\templates\core\home.html:151
 msgid "Повече от 50 години занаят. Същата грижа за всеки детайл."
 msgstr "More than 50 years of craft. The same care for every detail."
@@ -1488,15 +1458,6 @@ msgstr "More than 50 years of craft. The same care for every detail."
 #: .\templates\partials\footer.html:69 .\templates\partials\header.html:12
 msgid "За нас"
 msgstr "About us"
-
-#: .\core\views.py:67
-msgid ""
-"Семейно предприятие и завод за метални изделия в подножието на Рила, основан"
-" през 1971 г. Вижте историята, капацитета и мисията на РИЛА-СНМ."
-msgstr ""
-"A family business and metal products plant at the foot of the Rila "
-"mountains, founded in 1971. Read about the history, capacity and mission of "
-"RILA-SNM."
 
 #: .\core\views.py:79
 msgid "Услуги за метална обработка — рязане, огъване, заваряване"
@@ -1725,15 +1686,6 @@ msgstr ""
 "RILA-SNM EOOD projects co-funded by the European Union under the “Innovation"
 " and Competitiveness” and “Competitiveness and Innovation” programmes."
 
-#: .\projects\views.py:52
-msgid "Реализирани проекти — метални конструкции и изделия"
-msgstr "Completed projects — metal structures and products"
-
-#: .\projects\views.py:53 .\templates\core\home.html:203
-#: .\templates\partials\footer.html:71 .\templates\partials\header.html:23
-msgid "Реализирани Проекти"
-msgstr "Completed projects"
-
 #: .\projects\views.py:54
 msgid ""
 "Метални конструкции и изделия, които сме произвели за общини, фирми и "
@@ -1753,10 +1705,6 @@ msgstr ""
 #: .\projects\views.py:61 .\templates\core\home.html:89
 msgid "Всички"
 msgstr "All"
-
-#: .\projects\views.py:62
-msgid "Стандартни"
-msgstr "Standard"
 
 #: .\projects\views.py:63 .\templates\catalog\product_list.html:38
 #: .\templates\core\home.html:135 .\templates\core\services.html:12
@@ -1822,8 +1770,8 @@ msgid "Друг цвят — по ваш избор."
 msgstr "Other colours of your choice."
 
 #: .\templates\catalog\product_detail.html:110
-msgid "Боядисваме в цвят по ваш избор — посочете го в запитването."
-msgstr "We paint in the colour of your choice; mention it in your enquiry."
+msgid "Предлага се в цвят по ваш избор — посочете го в запитването."
+msgstr "Available in the colour of your choice; mention it in your enquiry."
 
 #: .\templates\catalog\product_detail.html:117
 #: .\templates\contacts\contact.html:42 .\templates\core\home.html:34
@@ -2047,10 +1995,6 @@ msgstr "The map loads from Google Maps when you press the button."
 msgid "Завод РИЛА-СНМ в цифри"
 msgstr "The RILA-SNM plant in figures"
 
-#: .\templates\core\about.html:22
-msgid "Историята ни"
-msgstr "Our history"
-
 #: .\templates\core\about.html:23
 msgid "От завод на „Кремиковци“ до семейно предприятие"
 msgstr "From a Kremikovtzi plant to a family business"
@@ -2225,14 +2169,6 @@ msgstr "See the products"
 #: .\templates\core\home.html:36
 msgid "Разгледайте услугите"
 msgstr "See the services"
-
-#: .\templates\core\home.html:40
-msgid ""
-"Продукти на РИЛА-СНМ: стоманен контейнер и две паркови кошчета със стикер "
-"„РИЛА-СНМ 1971“"
-msgstr ""
-"RILA-SNM products: a steel container and two park litter bins with a “RILA-"
-"SNM 1971” sticker"
 
 #: .\templates\core\home.html:52
 msgid "Превъртете надолу"
@@ -2675,34 +2611,6 @@ msgstr ""
 "The projects are co-funded by the European Union and the national budget of "
 "the Republic of Bulgaria."
 
-#: .\templates\projects\project_list.html:17
-msgid "Филтър на проектите"
-msgstr "Project filter"
-
-#: .\templates\projects\project_list.html:30
-msgid "Няма проекти в този раздел"
-msgstr "No projects in this section"
-
-#: .\templates\projects\project_list.html:31
-msgid "Все още не сме публикували проекти от този вид."
-msgstr "We have not published projects of this kind yet."
-
-#: .\templates\projects\project_list.html:33
-msgid "Вижте всички проекти"
-msgstr "See all projects"
-
-#: .\templates\projects\project_list.html:38
-msgid "Подготвяме портфолиото ни"
-msgstr "Our portfolio is on its way"
-
-#: .\templates\projects\project_list.html:39
-msgid ""
-"Скоро ще покажем тук реализирани проекти. Междувременно разгледайте какво "
-"можем да произведем за вас."
-msgstr ""
-"We will soon show completed projects here. Meanwhile, see what we can make "
-"for you."
-
 #: .\templates\projects\project_list.html:41
 msgid "Вижте услугите"
 msgstr "See the services"
@@ -2803,3 +2711,100 @@ msgstr "Imported product offered by RILA-SNM"
 
 msgid "Кажете ни какво количество ви трябва — ще ви върнем цена и срок за доставка."
 msgstr "Tell us how many you need and we will reply with a price and a delivery time."
+
+msgid "Продукти на РИЛА-СНМ: стоманен контейнер, пластмасова кофа с колела и парково кошче със стикер „РИЛА-СНМ 1971“"
+msgstr "RILA-SNM products: a steel container, a plastic bin with wheels and a park litter bin with a “RILA-SNM 1971” sticker"
+
+msgid "Доволни клиенти"
+msgstr "Satisfied clients"
+
+msgid "Клиенти"
+msgstr "Clients"
+
+msgid "Общини"
+msgstr "Municipalities"
+
+msgid "Фирми и организации"
+msgstr "Companies and organisations"
+
+msgid "Доволни клиенти — общини и фирми"
+msgstr "Satisfied clients: municipalities and companies"
+
+msgid "Общини и фирми, за които сме произвели контейнери, паркови кошчета и метални конструкции."
+msgstr "Municipalities and companies we have made containers, park litter bins and metal structures for."
+
+msgid "Общини и фирми, които работят с РИЛА-СНМ: контейнери за отпадъци, паркови кошчета и метални конструкции от завода в гр. Рила."
+msgstr "Municipalities and companies that work with RILA-SNM: waste containers, park litter bins and metal structures from our factory in Rila, Bulgaria."
+
+msgid "Вижте всички клиенти"
+msgstr "See all clients"
+
+msgid "Вижте клиентите"
+msgstr "See the clients"
+
+msgid "Примерни клиенти"
+msgstr "Sample clients"
+
+msgid "Примерен клиент"
+msgstr "Sample client"
+
+msgid "Подготвяме списъка с клиентите ни"
+msgstr "We are preparing the list of our clients"
+
+msgid "Скоро ще ги покажем тук. Междувременно разгледайте какво можем да произведем за вас."
+msgstr "We will show them here soon. Meanwhile, see what we can make for you."
+
+msgid "Какво сме изработили за тях"
+msgstr "What we have made for them"
+
+msgid "Подходящо за:"
+msgstr "Suitable for:"
+
+msgid "Подходящо за"
+msgstr "Suitable for"
+
+msgid "„РИЛА-СНМ“ ЕООД е български производител на контейнери за отпадъци, паркови кошчета и метални конструкции. Заводът ни е в гр. Рила, област Кюстендил, на пътя за Рилския манастир и близо до Благоевград. Работим за общини, фирми и частни клиенти."
+msgstr "RILA-SNM EOOD is a Bulgarian manufacturer of waste containers, park litter bins and metal structures. Our plant is in the town of Rila, Kyustendil Province, on the road to Rila Monastery and close to Blagoevgrad. We work for municipalities, companies and private customers."
+
+#, python-format
+msgid "<a href=\"%(containers_url)s\">Контейнери за отпадъци</a>: подвижни контейнери 1100&nbsp;л тип „Бобър“ и „Ракла“, стоманени контейнери за битови и строителни отпадъци, контейнери за разделно събиране."
+msgstr "<a href=\"%(containers_url)s\">Waste containers</a>: 1100 l wheeled containers, types Bobar and Rakla, steel containers for household and construction waste, and containers for separate collection."
+
+#, python-format
+msgid "<a href=\"%(bins_url)s\">Кофи и съдове</a>: метални кофи за отпадъци 110 л и съдове за пепел. Предлагаме и вносни пластмасови кофи с колела."
+msgstr "<a href=\"%(bins_url)s\">Bins and vessels</a>: 110 l metal waste bins and ash bins. We also supply imported plastic wheeled bins."
+
+#, python-format
+msgid "<a href=\"%(park_url)s\">Парково обзавеждане</a>: паркови кошчета, пейки и съдове за цветя."
+msgstr "<a href=\"%(park_url)s\">Park furniture</a>: park litter bins, benches and planters."
+
+#, python-format
+msgid "Освен готовите продукти изработваме <a href=\"%(structures_url)s\">метални конструкции по проект</a> на клиента. В собствения ни цех правим и <a href=\"%(services_url)s\">металообработка по поръчка</a>: плазмено и лазерно рязане, огъване, заваряване и прахово боядисване."
+msgstr "Besides our ready-made products, we build <a href=\"%(structures_url)s\">metal structures to the customer's design</a>. In our own workshop we also offer <a href=\"%(services_url)s\">metalworking to order</a>: plasma and laser cutting, bending, welding and powder coating."
+
+msgid "Започнахме през 1971 г. като фабрика „РИЛА-ЗСНМ“, част от металургичния гигант „Кремиковци“ АД. Днес сме семейно предприятие на същото място."
+msgstr "We started in 1971 as the RILA-ZSNM factory, part of the Kremikovtzi steel group. Today we are a family business in the same place."
+
+msgid "Кои сме ние"
+msgstr "Who we are"
+
+msgid "Завод за метални изделия в гр.&nbsp;Рила от 1971&nbsp;г."
+msgstr "Metal products plant in Rila, Bulgaria, since 1971"
+
+msgid "Метални конструкции и металообработка по поръчка"
+msgstr "Metal structures and metalworking to order"
+
+msgid "За нас — производител на метални контейнери в гр. Рила"
+msgstr "About us — metal container manufacturer in Rila, Bulgaria"
+
+msgid "Български производител на контейнери за отпадъци и метални конструкции"
+msgstr "Bulgarian manufacturer of waste containers and metal structures"
+
+msgid "РИЛА-СНМ произвежда контейнери за отпадъци, паркови кошчета и метални конструкции по проект. Семейно предприятие със завод в гр. Рила от 1971 г."
+msgstr "RILA-SNM makes waste containers, park litter bins and metal structures to order. A family business with its own plant in Rila, Bulgaria, since 1971."
+
+msgid "Предлагат се в избор от гама цветове"
+msgstr "Available in a choice of colours"
+
+msgid "Избор на цвят"
+msgstr "Choice of colours"

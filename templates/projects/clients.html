@@ -1,0 +1,70 @@
+{% extends 'base.html' %}
+
+{% block content %}
+{% include 'partials/page_hero.html' %}
+
+{% for heading, clients in client_groups %}
+<section class="section section--flush client-group" aria-labelledby="clients-{{ forloop.counter }}">
+  <div class="container">
+    <h2 class="section__title" id="clients-{{ forloop.counter }}" data-reveal>{{ heading }}</h2>
+    <ul class="tiles client-group__list">
+      {% for client in clients %}
+        <li data-reveal>
+          <div class="review">
+            {% if is_sample %}<span class="review__sample">{% translate "Примерен клиент" %}</span>{% endif %}
+            {% if client.logo %}<img class="client-group__logo" src="{{ client.logo.url }}" alt="" loading="lazy" decoding="async">{% endif %}
+            <h3 class="tile__title">{{ client.name }}</h3>
+            {% if client.text %}<p class="tile__text">{{ client.text }}</p>{% endif %}
+          </div>
+        </li>
+      {% endfor %}
+    </ul>
+  </div>
+</section>
+{% empty %}
+<section class="section section--flush">
+  <div class="container">
+    <div class="empty-state" data-reveal>
+      <h2>{% translate "Подготвяме списъка с клиентите ни" %}</h2>
+      <p>{% translate "Скоро ще ги покажем тук. Междувременно разгледайте какво можем да произведем за вас." %}</p>
+      <div class="hero__actions">
+        <a class="btn btn--accent" href="{% url 'catalog:list' %}">{% translate "Разгледайте продуктите" %}</a>
+      </div>
+    </div>
+  </div>
+</section>
+{% endfor %}
+
+{% if projects %}
+<section class="section section--flush projects" id="izraboteno" aria-labelledby="made-title">
+  <div class="container">
+    <h2 class="section__title" id="made-title" data-reveal>{% translate "Какво сме изработили за тях" %}</h2>
+    <div class="projects__list">
+      {% for project in projects %}{% include 'partials/project_card.html' with heading='h3' %}{% endfor %}
+    </div>
+  </div>
+</section>
+{% endif %}
+
+<section class="section custom-work" id="po-porachka" aria-labelledby="custom-work-title">
+  <div class="container split">
+    <div>
+      <p class="eyebrow" data-reveal>{% translate "Изработка по поръчка" %}</p>
+      <h2 class="section__title" id="custom-work-title" data-reveal>{% translate "Нещо, което го няма в каталога?" %}</h2>
+      <p class="section__lead" data-reveal>{% translate "Произвеждаме метални изделия и конструкции по ваш чертеж, скица или идея — от единични бройки до серии." %}</p>
+      <p class="split__more" data-reveal><a class="btn btn--accent" href="{% url 'contacts:page' %}#formulyar">{% translate "Изпратете чертеж" %}</a></p>
+    </div>
+    <ol class="steps" data-reveal>
+      {% for title, text in custom_steps %}
+        <li class="steps__item">
+          <h3 class="steps__title">{{ title }}</h3>
+          <p>{{ text }}</p>
+        </li>
+      {% endfor %}
+    </ol>
+  </div>
+</section>
+
+{% translate 'Планирате проект?' as cta_title %}{% translate 'Изпратете ни чертеж или идея — инженерите ни ще предложат решение.' as cta_text %}
+{% include 'partials/cta.html' with cta_title=cta_title cta_text=cta_text %}
+{% endblock %}

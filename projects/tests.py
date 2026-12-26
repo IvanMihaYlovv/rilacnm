@@ -3,7 +3,7 @@ from datetime import date, timedelta
 from django.core.management import call_command
 from django.test import TestCase
 
-from .models import Project
+from .models import Client, Project
 
 
 class ProjectPagesTests(TestCase):
@@ -24,7 +24,7 @@ class ProjectPagesTests(TestCase):
         self.assertContains(eu, self.eu_project.title)
         self.assertNotContains(eu, self.client_project.title)
 
-        realized = self.client.get('/proekti/realizirani/')
+        realized = self.client.get('/dovolni-klienti/')
         self.assertContains(realized, self.client_project.title)
         self.assertNotContains(realized, self.eu_project.title)
 
@@ -71,82 +71,49 @@ class ProjectPagesTests(TestCase):
         self.assertFalse(Project(end_date=date.today() + timedelta(days=2)).is_finished)
 
 
-class EmptyRealizedProjectsTests(TestCase):
-    """Until the first client project is published, the page exists but stays out of Google."""
+class ClientsPageTests(TestCase):
+    """The satisfied clients. Until the first real one the page exists but stays out of Google."""
+    URL = '/dovolni-klienti/'
 
     @classmethod
     def setUpTestData(cls):
         call_command('seed_content', verbosity=0)
 
-    def test_empty_page_is_noindex_and_not_in_sitemap(self):
-        response = self.client.get('/proekti/realizirani/')
-        self.assertContains(response, 'content="noindex, follow"')
-        self.assertContains(response, 'Подготвяме портфолиото ни')
-        self.assertNotContains(self.client.get('/sitemap.xml'), '/proekti/realizirani/<')
+    def test_old_address_redirects(self):
+        self.assertRedirects(self.client.get('/proekti/realizirani/'), self.URL, status_code=301)
 
-    def test_goes_live_with_the_first_project(self):
-        Project.objects.create(title='Навес', kind=Project.Kind.CLIENT, summary='x')
-        self.assertNotContains(self.client.get('/proekti/realizirani/'), 'content="noindex')
-        self.assertContains(self.client.get('/sitemap.xml'), '/proekti/realizirani/<')
+    def test_empty_page_is_noindex_and_not_in_sitemap_or_on_home(self):
+        with self.settings(SHOW_SAMPLE_REVIEWS=False):
+            page = self.client.get(self.URL)
+            self.assertContains(page, 'content="noindex, follow"')
+            self.assertContains(page, 'Подготвяме списъка с клиентите ни')
+            self.assertNotContains(page, 'Примерен клиент')
+            self.assertNotContains(self.client.get('/sitemap.xml'), self.URL)
+            self.assertNotContains(self.client.get('/'), 'id="klienti"')
 
+    def test_samples_are_labelled_and_noindex(self):
+        with self.settings(SHOW_SAMPLE_REVIEWS=True):
+            page = self.client.get(self.URL)
+            self.assertContains(page, 'Примерен клиент', count=5)
+            self.assertContains(page, 'noindex')
+            self.assertContains(self.client.get('/'), 'Примерни клиенти')
 
-class RealizedFilterTests(TestCase):
-    """Всички / Стандартни / По поръчка filter and the custom-work section."""
-
-    @classmethod
-    def setUpTestData(cls):
-        cls.standard = Project.objects.create(title='Контейнери за община Рила', kind=Project.Kind.CLIENT,
-                                              summary='Серия стандартни контейнери.')
-        cls.custom = Project.objects.create(title='Навес по чертеж на клиента', kind=Project.Kind.CLIENT,
-                                            summary='Метален навес.', is_custom=True)
-        Project.objects.create(title='Скрит проект', kind=Project.Kind.CLIENT, summary='-',
-                               is_custom=True, is_published=False)
-
-    def get(self, vid=None):
-        return self.client.get('/proekti/realizirani/', {'vid': vid} if vid else {})
-
-    def test_all_shows_both_with_counts(self):
-        response = self.get()
-        self.assertContains(response, self.standard.title)
-        self.assertContains(response, self.custom.title)
-        counts = {f['slug']: f['count'] for f in response.context['filters']}
-        self.assertEqual(counts, {'': 2, 'standartni': 1, 'po-porachka': 1})
-        self.assertContains(response, 'class="chip is-active"', count=1)
-        self.assertNotContains(response, 'noindex')
-
-    def test_custom_filter(self):
-        response = self.get('po-porachka')
-        self.assertContains(response, self.custom.title)
-        self.assertNotContains(response, self.standard.title)
-        self.assertContains(response, 'По поръчка</span>')  # the card badge
-        self.assertContains(response, 'noindex')
-
-    def test_standard_filter(self):
-        response = self.get('standartni')
-        self.assertContains(response, self.standard.title)
-        self.assertNotContains(response, self.custom.title)
-
-    def test_unknown_filter_shows_everything(self):
-        response = self.get('<script>')
-        self.assertContains(response, self.standard.title)
-        self.assertContains(response, self.custom.title)
-
-    def test_empty_filter_has_its_own_message(self):
-        Project.objects.filter(is_custom=True).delete()
-        self.assertContains(self.get('po-porachka'), 'Няма проекти в този раздел')
+    def test_real_clients_replace_the_samples_and_are_grouped(self):
+        Client.objects.create(name='Тестова фирма', kind=Client.Kind.COMPANY)
+        Client.objects.create(name='Тестова община', text='Контейнери')
+        Client.objects.create(name='Скрита община', is_published=False)
+        with self.settings(SHOW_SAMPLE_REVIEWS=True):
+            page = self.client.get(self.URL)
+            home = self.client.get('/').content.decode()
+        self.assertEqual([str(label) for label, _ in page.context['client_groups']],
+                         ['Общини', 'Фирми и организации'])
+        for absent in ('Скрита община', 'Примерен клиент', 'noindex'):
+            self.assertNotContains(page, absent)
+        self.assertLess(home.index('Тестова община'), home.index('Тестова фирма'))
+        self.assertContains(self.client.get('/sitemap.xml'), self.URL)
 
     def test_custom_work_section_links_to_the_form(self):
-        response = self.get()
-        self.assertContains(response, 'Изработка по поръчка')
-        self.assertContains(response, 'href="/kontakti/#formulyar"')
-
-    def test_eu_page_has_no_filter_or_section(self):
-        response = self.client.get('/proekti/evropeysko-finansirane/')
-        self.assertNotContains(response, 'Филтър на проектите')
-        self.assertNotContains(response, 'Изработка по поръчка')
-
-    def test_filter_is_hidden_until_there_are_projects(self):
-        Project.objects.all().delete()
-        response = self.get()
-        self.assertNotContains(response, 'Филтър на проектите')
-        self.assertContains(response, 'Изработка по поръчка')
+        page = self.client.get(self.URL)
+        self.assertContains(page, 'id="po-porachka"')
+        self.assertContains(page, 'href="/kontakti/#formulyar"')
+        self.assertNotContains(self.client.get('/proekti/evropeysko-finansirane/'), 'Изработка по поръчка')

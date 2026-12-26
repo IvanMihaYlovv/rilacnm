@@ -6,7 +6,7 @@ from django.urls import reverse
 
 from catalog.models import Category, Product
 from news.models import News
-from projects.models import Project
+from projects.models import Client, Project
 
 from .content import SERVICES
 
@@ -32,8 +32,9 @@ class StaticSitemap(SiteSitemap):
         names = ['core:home', 'core:about', 'core:services', 'core:faq', 'core:certificates',
                  'core:privacy', 'core:cookies', 'catalog:list', 'projects:eu', 'contacts:page']
         # Empty listings are noindex until there is something on them.
-        if Project.objects.published().filter(kind=Project.Kind.CLIENT).exists():
-            names.append('projects:realized')
+        if (Client.objects.filter(is_published=True).exists()
+                or Project.objects.published().filter(kind=Project.Kind.CLIENT).exists()):
+            names.append('projects:clients')
         if News.objects.published().exists():
             names.append('news:list')
         return names

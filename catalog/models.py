@@ -72,6 +72,8 @@ class Product(SluggedModel):
     name = models.CharField('име', max_length=160)
     short_description = models.CharField('кратко описание', max_length=255,
                                          help_text='Показва се в картата на продукта.')
+    suitable_for = models.CharField('подходящо за', max_length=200, blank=True,
+                                    help_text='За какво е продуктът, напр. „строителни отпадъци и хоросан“.')
     description = models.TextField('описание', blank=True)
     highlight = models.CharField('акцент', max_length=24, blank=True,
                                  help_text='Кратка стойност за картата, напр. „4 м³“ или „110 л“.')
@@ -144,6 +146,12 @@ class Product(SluggedModel):
                 'note': label(note),
             })
         return result
+
+    @property
+    def color_choices(self):
+        """The real colours to choose from; empty for one colour or for choices like "with wheels"."""
+        colors = [c for c in self.color_list if c['hex']]
+        return colors if len(colors) > 1 else []
 
     @property
     def variant_list(self):

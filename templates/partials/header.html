@@ -8,21 +8,13 @@
 
     <nav class="nav" id="site-nav" aria-label="{% translate 'Основна навигация' %}">
       <ul class="nav__list">
-        <li><a class="nav__link{% if nav_section == 'home' %} is-active{% endif %}" href="{% url 'core:home' %}"{% if nav_section == 'home' %} aria-current="page"{% endif %}>{% translate 'Начало' %}</a></li>
+        <li class="nav__item--home"><a class="nav__link{% if nav_section == 'home' %} is-active{% endif %}" href="{% url 'core:home' %}"{% if nav_section == 'home' %} aria-current="page"{% endif %}>{% translate 'Начало' %}</a></li>
         <li><a class="nav__link{% if nav_section == 'about' %} is-active{% endif %}" href="{% url 'core:about' %}"{% if nav_section == 'about' %} aria-current="page"{% endif %}>{% translate 'За нас' %}</a></li>
         <li><a class="nav__link{% if nav_section == 'products' %} is-active{% endif %}" href="{% url 'catalog:list' %}"{% if nav_section == 'products' %} aria-current="true"{% endif %}>{% translate 'Продукти' %}</a></li>
         <li><a class="nav__link{% if nav_section == 'services' %} is-active{% endif %}" href="{% url 'core:services' %}"{% if nav_section == 'services' %} aria-current="true"{% endif %}>{% translate 'Услуги' %}</a></li>
         <li><a class="nav__link{% if nav_section == 'certificates' %} is-active{% endif %}" href="{% url 'core:certificates' %}"{% if nav_section == 'certificates' %} aria-current="page"{% endif %}>{% translate 'Сертификати' %}</a></li>
-        <li class="nav__dropdown" data-dropdown>
-          <button class="nav__link nav__toggle{% if nav_section == 'projects' %} is-active{% endif %}" type="button" aria-expanded="false" aria-controls="projects-menu" data-dropdown-toggle>
-            {% translate 'Проекти' %}
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
-          </button>
-          <ul class="nav__menu" id="projects-menu">
-            <li><a class="nav__menu-link" href="{% url 'projects:eu' %}">{% translate 'Проекти с Европейско финансиране' %}</a></li>
-            <li><a class="nav__menu-link" href="{% url 'projects:realized' %}">{% translate 'Реализирани Проекти' %}</a></li>
-          </ul>
-        </li>
+        <li><a class="nav__link{% if nav_section == 'clients' %} is-active{% endif %}" href="{% url 'projects:clients' %}"{% if nav_section == 'clients' %} aria-current="true"{% endif %}>{% translate 'Доволни клиенти' %}</a></li>
+        <li><a class="nav__link{% if nav_section == 'projects' %} is-active{% endif %}" href="{% url 'projects:eu' %}"{% if nav_section == 'projects' %} aria-current="true"{% endif %}>{% translate 'Проекти' %}</a></li>
         <li><a class="nav__link{% if nav_section == 'contacts' %} is-active{% endif %}" href="{{ contact_url }}"{% if nav_section == 'contacts' %} aria-current="page"{% endif %}>{% translate 'Контакти' %}</a></li>
       </ul>
       <a class="nav__phone" href="tel:{{ company.phones.0.tel }}">{{ company.phones.0.display }}</a>

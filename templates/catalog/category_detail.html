@@ -6,7 +6,7 @@
 <section class="section section--flush" aria-label="{% translate "Продукти в категорията" %}">
   <div class="container">
     {% if products %}
-      <ul class="product-grid">
+      <ul class="product-grid product-grid--category">
         {% for product in products %}
           <li data-reveal>{% include 'partials/product_card.html' with index=forloop.counter heading='h2' %}</li>
         {% endfor %}

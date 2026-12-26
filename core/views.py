@@ -12,9 +12,10 @@ from django.utils.translation import gettext_lazy as _
 
 from catalog.models import Category, Product
 from news.models import News
+from projects.clients import client_list
 from projects.models import Project
 
-from .content import (ABOUT_TEXT, CAPACITY, CLIENTS, COMPANY, FAQ, HISTORY, LEGACY_PAGES, LEGACY_PRODUCTS,
+from .content import (CAPACITY, CLIENTS, COMPANY, FAQ, HISTORY, LEGACY_PAGES, LEGACY_PRODUCTS,
                       MISSION, PRODUCT_CERTIFICATES, QUALITY_POLICY, REVIEWS, SAMPLE_REVIEWS, SERVICES,
                       SERVICES_BY_SLUG, STATS)
 from .seo import SeoPageMixin, faq_node, item_list_node, service_node
@@ -57,6 +58,7 @@ class HomeView(SitePageView):
         # The news block only shows while the newest item is at most 12 months old.
         news = list(News.objects.published()[:3])
         recent_news = news if news and news[0].published_at >= timezone.now() - timedelta(days=365) else []
+        clients, clients_are_samples = client_list()
         ctx.update(
             category_cards=categories,
             # Only categories that actually have something to show in the slider.
@@ -67,6 +69,8 @@ class HomeView(SitePageView):
             services=SERVICES,
             stats=STATS,
             reviews=home_reviews(),
+            clients=clients[:6],
+            clients_are_samples=clients_are_samples,
         )
         return ctx
 
@@ -74,12 +78,13 @@ class HomeView(SitePageView):
 class AboutView(SitePageView):
     template_name = 'core/about.html'
     page_type = 'AboutPage'
-    page_title = _('За нас — завод за метални изделия в гр. Рила от 1971 г.')
-    page_heading = _('Повече от 50 години занаят. Същата грижа за всеки детайл.')
+    page_title = _('За нас — производител на метални контейнери в гр. Рила')
+    page_heading = _('Български производител на контейнери за отпадъци и метални конструкции')
+    page_lead = _('Повече от 50 години занаят. Същата грижа за всеки детайл.')
     page_eyebrow = _('За нас')
-    page_description = _('Семейно предприятие и завод за метални изделия в подножието на Рила, основан '
-                        'през 1971 г. Вижте историята, капацитета и мисията на РИЛА-СНМ.')
-    extra_context = {'about_text': ABOUT_TEXT, 'clients': CLIENTS, 'history': HISTORY, 'capacity': CAPACITY,
+    page_description = _('РИЛА-СНМ произвежда контейнери за отпадъци, паркови кошчета и метални '
+                         'конструкции по проект. Семейно предприятие със завод в гр. Рила от 1971 г.')
+    extra_context = {'clients': CLIENTS, 'history': HISTORY, 'capacity': CAPACITY,
                      'mission': MISSION, 'stats': STATS}
 
     def get_breadcrumbs(self):

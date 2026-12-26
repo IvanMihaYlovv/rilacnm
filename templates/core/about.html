@@ -19,19 +19,62 @@
 <section class="section about" aria-labelledby="story-title">
   <div class="container about__grid">
     <div class="about__intro">
-      <p class="eyebrow" data-reveal>{% translate "Историята ни" %}</p>
-      <h2 class="section__title" id="story-title" data-reveal>{% translate "От завод на „Кремиковци“ до семейно предприятие" %}</h2>
+      <p class="eyebrow" data-reveal>{% translate "Кои сме ние" %}</p>
+      <h2 class="section__title" id="story-title" data-reveal>{% translate "Завод за метални изделия в гр.&nbsp;Рила от 1971&nbsp;г." %}</h2>
       <div class="prose" data-reveal>
-        {% for paragraph in about_text %}<p>{{ paragraph }}</p>{% endfor %}
+        <p>{% blocktranslate trimmed %}
+          „РИЛА-СНМ“ ЕООД е български производител на контейнери за отпадъци, паркови кошчета и метални
+          конструкции. Заводът ни е в гр. Рила, област Кюстендил, на пътя за Рилския манастир и близо до
+          Благоевград. Работим за общини, фирми и частни клиенти.
+        {% endblocktranslate %}</p>
       </div>
-      <ol class="timeline" aria-label="{% translate "Основни моменти от историята" %}">
-        {% for event in history %}
-          <li data-reveal><span class="timeline__year">{{ event.year }}</span><p>{{ event.text }}</p></li>
-        {% endfor %}
-      </ol>
+
+      {% url 'catalog:category' 'konteyneri-za-otpadatsi' as containers_url %}
+      {% url 'catalog:category' 'kofi-i-sadove' as bins_url %}
+      {% url 'catalog:category' 'parkovo-obzavezhdane' as park_url %}
+      <div class="prose" data-reveal>
+        <h3>{% translate "Какво произвеждаме" %}</h3>
+        <ul class="about__list">
+          <li>{% blocktranslate trimmed %}
+            <a href="{{ containers_url }}">Контейнери за отпадъци</a>: подвижни контейнери 1100&nbsp;л тип „Бобър“ и
+            „Ракла“, стоманени контейнери за битови и строителни отпадъци, контейнери за разделно събиране.
+          {% endblocktranslate %}</li>
+          <li>{% blocktranslate trimmed %}
+            <a href="{{ bins_url }}">Кофи и съдове</a>: метални кофи за отпадъци 110 л и съдове за пепел.
+            Предлагаме и вносни пластмасови кофи с колела.
+          {% endblocktranslate %}</li>
+          <li>{% blocktranslate trimmed %}
+            <a href="{{ park_url }}">Парково обзавеждане</a>: паркови кошчета, пейки и съдове за цветя.
+          {% endblocktranslate %}</li>
+        </ul>
+      </div>
+
+      {% url 'core:services' as services_url %}
+      {% url 'core:service' 'metalni-konstruktsii-po-proekt' as structures_url %}
+      <div class="prose" data-reveal>
+        <h3>{% translate "Метални конструкции и металообработка по поръчка" %}</h3>
+        <p>{% blocktranslate trimmed %}
+          Освен готовите продукти изработваме <a href="{{ structures_url }}">метални конструкции по проект</a> на
+          клиента. В собствения ни цех правим и <a href="{{ services_url }}">металообработка по поръчка</a>:
+          плазмено и лазерно рязане, огъване, заваряване и прахово боядисване.
+        {% endblocktranslate %}</p>
+      </div>
     </div>
 
     <div class="about__side">
+      <div class="about__history" data-reveal>
+        <h3>{% translate "От завод на „Кремиковци“ до семейно предприятие" %}</h3>
+        <p>{% blocktranslate trimmed %}
+          Започнахме през 1971 г. като фабрика „РИЛА-ЗСНМ“, част от металургичния гигант „Кремиковци“ АД.
+          Днес сме семейно предприятие на същото място.
+        {% endblocktranslate %}</p>
+        <ol class="timeline" aria-label="{% translate "Основни моменти от историята" %}">
+          {% for event in history %}
+            <li><span class="timeline__year">{{ event.year }}</span><p>{{ event.text }}</p></li>
+          {% endfor %}
+        </ol>
+      </div>
+
       {% comment %}Client names, figures and a testimonial are not confirmed by the client yet: the block is
          hidden until they are filled in (core.content.CLIENTS). Never invent them.{% endcomment %}
       {% if clients.names or clients.figures or clients.quote %}

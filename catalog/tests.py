@@ -125,7 +125,7 @@ class CustomExamplesTests(TestCase):
             self.make(f'Индивидуален {i}', is_custom=True)
         response = self.client.get('/produkti/')
         self.assertEqual(len(response.context['custom_examples']), 4)
-        self.assertContains(response, 'href="/proekti/realizirani/?vid=po-porachka"')
+        self.assertContains(response, 'href="/dovolni-klienti/#izraboteno"')
 
 
 class SpecSheetTests(TestCase):
@@ -166,6 +166,22 @@ class ProductColorTests(TestCase):
         self.assertContains(response, '--swatch: #1f5aa6')
         self.assertContains(response, 'value="Жълт"')
 
+    def test_catalog_says_containers_and_park_furniture_come_in_a_choice_of_colours(self):
+        page = self.client.get('/produkti/')
+        self.assertContains(page, 'Предлагат се в избор от гама цветове', count=2)
+
+    def test_every_product_but_two_offers_a_choice_of_colours_on_the_card(self):
+        without = {p.slug for p in Product.objects.all() if not (p.color_choices or p.color_on_request)}
+        self.assertEqual(without, {'parkovo-koshche-rila', 'parkovo-koshche-dzhentalmen'})
+        self.assertContains(self.client.get('/produkti/'), 'class="card__colours"',
+                            count=Product.objects.count() - len(without))
+
+    def test_colour_on_request_next_to_a_wheels_choice_is_not_called_another_colour(self):
+        product = Product.objects.select_related('category').get(slug='metalna-kofa')
+        response = self.client.get(product.get_absolute_url())
+        self.assertContains(response, 'Предлага се в цвят по ваш избор')
+        self.assertNotContains(response, 'Друг цвят')
+
     def test_colour_on_request_shows_a_note_without_swatches(self):
         product = Product.objects.select_related('category').get(slug='parkovo-koshche-rila-ii')
         response = self.client.get(product.get_absolute_url())
@@ -173,7 +189,7 @@ class ProductColorTests(TestCase):
         self.assertNotContains(response, 'name="product-color"')
 
     def test_products_without_colours_have_no_picker(self):
-        product = Product.objects.select_related('category').get(slug='sad-za-pepel')
+        product = Product.objects.select_related('category').get(slug='parkovo-koshche-rila')
         self.assertNotContains(self.client.get(product.get_absolute_url()), 'data-color-picker')
 
     def test_wheels_option_renders_as_text_chips(self):
@@ -251,6 +267,42 @@ class ResponsiveImageTests(TestCase):
                          f'{base % 800} 800w, {base % 1400} 1400w, {base % 2000} 1800w')
         with Image.open(Path(self.media.name) / (base % 2000).removeprefix('/media/')) as copy:
             self.assertEqual((copy.format, copy.width), ('WEBP', 1800))
+
+    def test_zoom_shows_every_pixel_from_a_lighter_file_and_leaves_the_original_alone(self):
+        image = self.add_photo('zoom.jpg', 1600)
+        original = Path(self.media.name) / image.image.name
+        Image.effect_noise((1600, 1200), 60).convert('RGB').save(original, quality=98)
+        before = original.read_bytes()
+        url = thumbs.zoom_url(image.image.name)
+        self.assertEqual(url, f'/media/thumbs/zoom/{image.image.name}.webp')
+        copy = Path(self.media.name) / url.removeprefix('/media/')
+        with Image.open(copy) as picture:
+            self.assertEqual((picture.format, picture.size), ('WEBP', (1600, 1200)))
+        self.assertLess(copy.stat().st_size, len(before))
+        self.assertEqual(original.read_bytes(), before)
+
+    def test_zoom_keeps_an_original_that_is_already_lighter(self):
+        image = self.add_photo('leka.jpg', 1600)
+        original = Path(self.media.name) / image.image.name
+        Image.effect_noise((1600, 1200), 60).convert('RGB').save(original, quality=5)
+        self.assertEqual(thumbs.zoom_url(image.image.name), f'/media/{image.image.name}')
+
+    def test_pdf_holds_a_print_sized_photo(self):
+        image = self.add_photo('pechat.jpg', 2000)
+        original = Path(self.media.name) / image.image.name
+        Image.effect_noise((2000, 1500), 60).convert('RGB').save(original, quality=95)
+        response = self.client.get(self.product.get_spec_sheet_url())
+        self.assertIn(b'/Width 1200', response.content)
+        self.assertNotIn(b'/Width 2000', response.content)
+        self.assertLess(len(response.content), original.stat().st_size)
+
+    def test_build_images_makes_every_copy_ahead(self):
+        image = self.add_photo('vsichki.jpg', 2000)
+        call_command('build_images', verbosity=0)
+        folders = {p.name for p in (Path(self.media.name) / 'thumbs').iterdir()}
+        self.assertEqual(folders, {'160', '320', '400', '800', '1200', '1400', '2000',
+                                   'zoom', 'print-1200', 'print-600'})
+        self.assertTrue(thumbs.print_path(image.image.name, 600).name.endswith('.jpg.jpg'))
 
     def test_small_photo_is_never_upscaled(self):
         image = self.add_photo('malka.jpg', 400)
@@ -404,9 +456,18 @@ class ImportedPlasticBinTests(TestCase):
         own, imported = 'Собствено производство в гр. Рила', 'Вносен продукт'
         page = self.client.get('/produkti/kofi-i-sadove/plastmasova-kofa-s-kolela/')
         self.assertContains(page, imported)
+        self.assertContains(page, 'Всякакъв текст по ваш избор върху кофата')
         for claim in (own, 'Сертифицирано качество', '"manufacturer"'):
             self.assertNotContains(page, claim)
         page = self.client.get('/produkti/kofi-i-sadove/metalna-kofa/')
         self.assertContains(page, own)
         self.assertContains(page, '"manufacturer"')
         self.assertNotContains(page, imported)
+
+
+class SuitableForTests(TestCase):
+    def test_every_product_says_what_it_is_for(self):
+        call_command('seed_content', verbosity=0)
+        self.assertFalse(Product.objects.filter(suitable_for_bg=''))
+        product = Product.objects.get(slug='sad-za-pepel')
+        self.assertContains(self.client.get(product.get_absolute_url()), 'Подходящо за:')

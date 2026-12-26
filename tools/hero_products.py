@@ -2,7 +2,7 @@
 Builds static/img/hero-products.webp: three real products on a transparent background,
 each with a "РИЛА-СНМ · 1971" sticker (the stickers are added here, not on the photos).
 
-    python tools/hero_products.py <folder with skip.png, rila2.png and bin.png cut-outs>
+    python tools/hero_products.py <folder with skip.png, plastic.png and bin.png cut-outs>
 
 The cut-outs are transparent PNGs cropped to the product.
 """
@@ -36,12 +36,12 @@ def sticker(width, height):
                 return font
             size -= 2
 
-    for text, name, max_h, centre in (
-        ('РИЛА-СНМ', 'Manrope-Bold.ttf', int(h * .26), .31),
-        ('1971', 'PlayfairDisplay-SemiBold.ttf', int(h * .38), .68),
-    ):
-        font = fit(text, name, int(w * .82), max_h)
-        d.text((w / 2, h * centre), text, font=font, fill=GREEN, anchor='mm')
+    # Manrope for the year too: Playfair's figures hang below the line and ran into the border.
+    # Each line is placed by its real outline, so both sit inside the frame with even margins.
+    for text, max_h, centre in (('РИЛА-СНМ', int(h * .23), .32), ('1971', int(h * .3), .66)):
+        font = fit(text, 'Manrope-Bold.ttf', int(w * .78), max_h)
+        l, t, r, b = font.getbbox(text)
+        d.text((w / 2 - (l + r) / 2, h * centre - (t + b) / 2), text, font=font, fill=GREEN)
     return art.resize((width, height), Image.LANCZOS)
 
 
@@ -102,16 +102,15 @@ def contact_shadow(canvas, product, x, y):
 
 
 def main(folder):
-    cut = {name: Image.open(Path(folder) / f'{name}.png').convert('RGBA') for name in ('skip', 'rila2', 'bin')}
+    cut = {name: Image.open(Path(folder) / f'{name}.png').convert('RGBA') for name in ('skip', 'plastic', 'bin')}
 
     skip = cut['skip']
-    layer = perspective(sticker(540, 300), [(826, 312), (1138, 298), (1138, 468), (826, 500)], skip.size)
+    layer = perspective(sticker(540, 300), [(752, 316), (1040, 303), (1040, 463), (752, 493)], skip.size)
     skip = apply(skip, layer)
 
-    rila2 = cut['rila2']
-    layer = Image.new('RGBA', rila2.size)
-    layer.alpha_composite(sticker(300, 205), ((rila2.width - 300) // 2, 465))
-    rila2 = apply(rila2, layer)
+    plastic = cut['plastic']
+    layer = perspective(sticker(540, 350), [(228, 690), (692, 752), (690, 1062), (240, 984)], plastic.size)
+    plastic = apply(plastic, layer)
 
     drum = cut['bin']
     wrapped = cylinder(sticker(320, 215), radius=200, sag=22)
@@ -119,12 +118,12 @@ def main(folder):
     layer.alpha_composite(wrapped, (313 - wrapped.width // 2, 465))
     drum = apply(drum, layer)
 
-    canvas = Image.new('RGBA', (1640, 1180))
+    canvas = Image.new('RGBA', (1760, 1180))
     # (product, height on the canvas, left edge, floor line): back to front.
     for product, height, left, floor in (
-        (skip, 790, 150, 950),
-        (rila2, 640, 20, 1120),
-        (drum, 790, 1220, 1110),
+        (skip, 790, 250, 950),
+        (plastic, 700, 20, 1120),
+        (drum, 790, 1320, 1110),
     ):
         scaled = product.resize((round(product.width * height / product.height), height), Image.LANCZOS)
         position = (left, floor - height)
@@ -133,8 +132,12 @@ def main(folder):
 
     box = canvas.getchannel('A').point(lambda v: 255 if v > 6 else 0).getbbox()
     canvas = canvas.crop(box)
+    canvas = canvas.resize((1600, round(canvas.height * 1600 / canvas.width)), Image.LANCZOS)
     out = BASE / 'static' / 'img' / 'hero-products.webp'
     canvas.save(out, quality=90, method=6)
+    for width in (800, 1200):   # lighter copies for phones and ordinary screens (srcset on the home page)
+        copy = canvas.resize((width, round(canvas.height * width / canvas.width)), Image.LANCZOS)
+        copy.save(out.with_name(f'hero-products-{width}.webp'), quality=90, method=6)
     print(out, canvas.size, out.stat().st_size // 1024, 'KB')
 
 

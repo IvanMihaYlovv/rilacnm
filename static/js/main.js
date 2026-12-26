@@ -86,33 +86,6 @@
   addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }, { passive: true });
   onScroll();
 
-  /* Dropdown: hover on desktop; tap and keyboard everywhere. */
-  $$('[data-dropdown]').forEach((dropdown) => {
-    const toggle = $('[data-dropdown-toggle]', dropdown);
-    const setOpen = (open) => {
-      dropdown.classList.toggle('is-open', open);
-      toggle.setAttribute('aria-expanded', String(open));
-    };
-    toggle.addEventListener('click', (e) => {
-      // e.detail is 0 for keyboard clicks; a mouse has already opened the menu by hovering.
-      if (finePointer && e.detail) return;
-      setOpen(!dropdown.classList.contains('is-open'));
-    });
-    if (finePointer) {
-      dropdown.addEventListener('pointerenter', () => setOpen(true));
-      dropdown.addEventListener('pointerleave', () => setOpen(false));
-    }
-    dropdown.addEventListener('focusout', (e) => {
-      if (e.relatedTarget && !dropdown.contains(e.relatedTarget)) setOpen(false);
-    });
-    document.addEventListener('click', (e) => { if (!dropdown.contains(e.target)) setOpen(false); });
-    document.addEventListener('keydown', (e) => {
-      if (e.key !== 'Escape' || !dropdown.classList.contains('is-open')) return;
-      setOpen(false);
-      toggle.focus();
-    });
-  });
-
   /* ------------------------------------------------------------------
      In-page anchors + "request a quote" buttons that preselect a product
   ------------------------------------------------------------------ */

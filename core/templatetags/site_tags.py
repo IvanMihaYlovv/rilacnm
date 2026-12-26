@@ -2,8 +2,7 @@ import re
 
 from django import template
 from django.templatetags.static import static
-from django.utils.html import conditional_escape, format_html
-from django.utils.safestring import mark_safe
+from django.utils.html import format_html
 
 from core import thumbs
 
@@ -29,6 +28,12 @@ def responsive(image, use):
     return format_html(' srcset="{}" sizes="{}"', value, sizes) if value else ''
 
 
+@register.simple_tag
+def zoom_url(picture):
+    """Full-size address of an uploaded picture (an image field) in its lightest form."""
+    return thumbs.zoom_url(picture.name)
+
+
 SCAN_COPIES = (('small', 240), ('480', 480), ('700', 700))
 
 
@@ -51,16 +56,6 @@ def money(value):
     if value is None:
         return ''
     return f'{value:,.2f}'.replace(',', ' ').replace('.', ',')
-
-
-COLOUR_PHRASE = 'в цветова гама по избор.'
-
-
-@register.filter
-def emphasize_colours(text):
-    """Wrap the "colour range of your choice" phrase in <strong class="lead-em"> so it stands out."""
-    escaped = conditional_escape(text)
-    return mark_safe(escaped.replace(COLOUR_PHRASE, f'<strong class="lead-em">{COLOUR_PHRASE}</strong>'))
 
 
 DRIVE_FILE = re.compile(r'^https://drive\.google\.com/file/d/([\w-]+)')
